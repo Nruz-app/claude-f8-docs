@@ -25,10 +25,10 @@ Por eso se guarda el override en `VTA_CAMBIO_FECHA_CONTABLE` (clave `a_numero_pa
 | `01_tabla_cambio_fecha_contable.sql` | Crea `VTA_CAMBIO_FECHA_CONTABLE` (override de fecha por paquete). |
 | `02_pkg_f8_cambia_fecha_contable_spec.sql` | Spec del package `PKG_F8_CAMBIA_FECHA_CONTABLE`. |
 | `03_pkg_f8_cambia_fecha_contable_body.sql` | Body: `prc_cambia_fecha_contable` y `fnc_get_fecha_contable`. |
-| `04_grants_sinonimos.sql` | `GRANT EXECUTE` al usuario app (se ejecuta aparte, reemplazando `USUARIO_APP`). |
+| `04_grants_sinonimos.sql` | `GRANT EXECUTE` (como dueño) y **sinónimo privado** (como DBA) para el usuario del exe. Se ejecuta aparte; valores en los bloques `-- EDITAR`. |
 | `05_pruebas.sql` | Solo lectura: verifica que el package compile y muestra los overrides y candidatos. |
 | `INSTALAR.sql` | Instala `01` → `02` → `03` (el `04` va aparte). |
-| `99_rollback.sql` | Rollback por partes (revocar grant, dropear package, dropear tabla). |
+| `99_rollback.sql` | Rollback por partes (quitar sinónimo y grant, dropear package, dropear tabla). |
 
 ## Cómo ejecutarlo
 
@@ -36,7 +36,7 @@ Conectado como el dueño de las tablas `VTA_*` (test/desarrollo/producción):
 
 1. `00_prechecks.sql` (solo lectura).
 2. `INSTALAR.sql` (o `01` → `02` → `03` en orden).
-3. `04_grants_sinonimos.sql` aparte, reemplazando `USUARIO_APP` por el usuario real de `[CONNECT]` (en test: `UINTRANETTS`).
+3. `04_grants_sinonimos.sql` aparte: bloque A como dueño (grant) y bloque B como DBA (sinónimo), con el usuario de `[CONNECT]` en `v_usuario` (en test: `UINTRANETTS`). El exe llama al package sin prefijo de esquema: **sin el sinónimo falla con PLS-00201** aunque tenga el grant (revisión del 02-12-2026).
 4. `05_pruebas.sql` (solo lectura) para confirmar `VALID` y revisar overrides.
 
 ## Qué revisar

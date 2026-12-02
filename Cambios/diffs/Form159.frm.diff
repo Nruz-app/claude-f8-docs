@@ -9,7 +9,7 @@
        Top             =   3840
        Visible         =   0   'False
        Width           =   1335
-@@ -568,6 +568,12 @@ Private Sub btnActFecha_Click()
+@@ -568,6 +568,12 @@
     Dim iRespuesta As Integer
     Dim contador As Integer
       
@@ -22,7 +22,7 @@
     Load FrmFechaContable
     FrmFechaContable.Show vbModal
     
-@@ -596,31 +602,44 @@ Private Sub btnActFecha_Click()
+@@ -596,31 +602,76 @@
           operacion = Grid1.TextMatrix(i, 2)
           estado = Grid1.TextMatrix(i, 14)
           Guid = Grid1.TextMatrix(i, 11)
@@ -61,6 +61,38 @@
              End If
 +         End If
 +         '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
++         '---INI---- xintec-nruz 02-12-2026 FCDVT-27: restaura operaciones no COMPENSA en CON ERROR EN SAP (como produccion) ----
++         If (Flg_Pais$ = "" And operacion <> "COMPENSA" And cmbEstado.Text = "CON ERROR EN SAP") Then
++            If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
++                resul = cambiarFechaContable(Guid, operacion, Format(Txtfechacontable.Text, "yyyymmdd"), paquete)
++                contador = contador + 1
++            End If
++         End If
++         '---FIN---- xintec-nruz 02-12-2026 FCDVT-27 ----
++         '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, todas las operaciones (en RC. tambien Fech Con. = N_IDPAREO) ----
++         If (Flg_Pais$ = "FACO") Then
++            fechContable = Format(Txtfechacontable.Text, "yyyymmdd")
++            If (cmbEstado.Text = "CON ERROR EN SAP") Then
++                If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
++                    resul = cambiarFechaContableFaco(cmbEstado.Text, paquete, Guid, fechContable)
++                    If (resul = True) Then
++                        contador = contador + 1
++                    End If
++                End If
++            ElseIf (cmbEstado.Text = "POR ENVIAR") Then
++                If (estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then
++                    resul = cambiarFechaContableFaco(cmbEstado.Text, paquete, Guid, fechContable)
++                    If (resul = True) Then
++                        contador = contador + 1
++                        Grid1.TextMatrix(i, 10) = Format(Txtfechacontable.Text, "dd/MM/yyyy")
++                        If (operacion = "RC.") Then
++                            Grid1.TextMatrix(i, 4) = fechContable
++                        End If
++                    End If
++                End If
++            End If
++         End If
++         '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
          
          Next i
          
@@ -75,7 +107,7 @@
          End If
          
          
-@@ -680,6 +699,11 @@ Private Sub btnEnviar_Click()
+@@ -680,6 +731,11 @@
  
  fechaVen = Grid1.TextMatrix(i, 9)
  fechCont = Grid1.TextMatrix(i, 10)
@@ -87,7 +119,25 @@
  Guid = Grid1.TextMatrix(i, 11)
  bp = Grid1.TextMatrix(i, 12)
  localResult = Grid1.TextMatrix(i, 13)
-@@ -781,11 +805,22 @@ Private Sub cmbEstado_Click()
+@@ -696,6 +752,17 @@
+ Else
+     marcado = Grid1.TextMatrix(i, 19)
+ End If
++'---INI---- xintec-nruz 02-12-2026 FCDVT-32: override fecha POR ENVIAR Colombia (tabla VTA_FACOCAMBIO_FECHA_CONTABLE) ----
++If (Flg_Pais$ = "FACO" And cmbEstado.Text = "POR ENVIAR" And estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then
++    fechOverride = obtenerFechaContableFaco(paquete)
++    If (Not IsNull(fechOverride)) Then
++        fechCont = fechOverride
++        If (operacion = "RC.") Then
++            pareo = Format(fechOverride, "yyyymmdd")
++        End If
++    End If
++End If
++'---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+ 'CCG xintec MAPE MPAM SPOR 28-04-2020
+ If ((Flg_Pais$ = "") Or (Flg_Pais$ = "FACO") Or (Flg_Pais$ = "PER") Or (Flg_Pais$ = "FAOR") Or (Flg_Pais$ = "FAIQ") Or (Flg_Pais$ = "HTPE") Or (Flg_Pais$ = "MPAM") Or (Flg_Pais$ = "MAPE") Or (Flg_Pais$ = "SPOR")) Then
+ 
+@@ -781,11 +848,22 @@
              End If
              
              If (Flg_Pais$ = "") Then
@@ -112,12 +162,24 @@
       Else
              'XINTEC CCG
              If (codOpera = 22 And estado = "CON ERROR EN SAP") Then
-@@ -798,11 +833,22 @@ Private Sub cmbEstado_Click()
+@@ -794,16 +872,45 @@
+                 btnEnviar.Enabled = True
+             End If
+     End If
++    '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, Actualiza Fecha en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
++    ElseIf (Flg_Pais$ = "FACO") Then
++        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
++            btnActFecha.Visible = True
++        Else
++            btnActFecha.Visible = False
++        End If
++        btnEnviar.Enabled = True
++    '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+     End If
  Else
      
      If (Flg_Pais$ = "") Then
 -        If (cmbEstado.Text = "CON ERROR EN SAP") Then
--            btnActFecha.Visible = True
 +        '---INI---- xintec-nruz 01-12-2026 FCDVT-27: fecha contable en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
 +        'If (cmbEstado.Text = "CON ERROR EN SAP") Then
 +        '    btnActFecha.Visible = True
@@ -130,18 +192,71 @@
 +            Else
 +                btnActFecha.Visible = False
 +            End If
++        Else
++            btnActFecha.Visible = False
++        End If
++        '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
++    End If
++    '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, Actualiza Fecha en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
++    If (Flg_Pais$ = "FACO") Then
++        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
+             btnActFecha.Visible = True
          Else
              btnActFecha.Visible = False
          End If
-+        '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
      End If
++    '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
      btnEnviar.Enabled = True
  End If
-@@ -2506,4 +2552,73 @@ Private Function cambiarFechaContable(ByVal Guid As String, ByVal operacion As String, ByVal FechaContable As String, ByVal paquete As String) As Boolean
+ 
+@@ -900,7 +1007,9 @@
+         
+         estado = cmbEstado.Text
+          
+-        If (estado = "CON ERROR EN SAP") Then
++        '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se reenvia la 22 CON ERROR EN SAP (antes If (estado = "CON ERROR EN SAP")) ----
++        If (estado = "CON ERROR EN SAP" And Flg_Pais$ <> "FACO") Then
++        '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+             btnEnviar.Enabled = False
+         Else
+             btnEnviar.Enabled = True
+@@ -1816,7 +1925,9 @@
+     End If
+ Else
+     'XINTEC CCG
+-    If (codOpera = 22 And cmbEstado.Text = "CON ERROR EN SAP") Then
++    '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se reenvia la 22 CON ERROR EN SAP (antes sin Flg_Pais$ <> "FACO") ----
++    If (codOpera = 22 And cmbEstado.Text = "CON ERROR EN SAP" And Flg_Pais$ <> "FACO") Then
++    '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+         btnEnviar.Enabled = False
+     Else
+         btnEnviar.Enabled = True
+@@ -1973,7 +2084,9 @@
+ Else
+     'CCG xintec HTPE || MAPE || MPAM || SPOR 28-04-2020
+     If (Flg_Pais$ = "FACO" Or Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "FAIQ" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "SPOR" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "MAPE") Then
+-        If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And codOpera <> 22)) Then
++        '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se marca tambien la 22 CON ERROR EN SAP (antes sin Or Flg_Pais$ = "FACO") ----
++        If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And (codOpera <> 22 Or Flg_Pais$ = "FACO"))) Then
++        '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+             If (hdTodos.Text = "T") Then
+                 hdTodos.Text = ""
+             Else
+@@ -2180,7 +2293,9 @@
+ '**********************
+ 'CCG xintec MAPE MPAM SPOR 28-04-2020
+ If (Flg_Pais$ = "FACO" Or Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "FAIQ" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "SPOR" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "MAPE") Then
+-    If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And codOpera <> 22)) Then
++    '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se marca tambien la 22 CON ERROR EN SAP (antes sin Or Flg_Pais$ = "FACO") ----
++    If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And (codOpera <> 22 Or Flg_Pais$ = "FACO"))) Then
++    '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+ 
+             With Grid1
+ 
+@@ -2506,4 +2621,144 @@
  
  End Function
  
--
 +'---INI---- xintec-nruz 01-12-2026 FCDVT-27: package nuevo PKG_F8_CAMBIA_FECHA_CONTABLE (grilla) ----
 +Private Function cambiarFechaContableNueva(ByVal estado As String, ByVal paquete As String, ByVal Guid As String, ByVal FechaContable As String) As Boolean
 +
@@ -212,3 +327,74 @@
 +End Function
 +'---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
 +
++'---INI---- xintec-nruz 02-12-2026 FCDVT-32: package PKG_F8_CAMBIA_FEC_CONT_FACO (Colombia) ----
++Private Function cambiarFechaContableFaco(ByVal estado As String, ByVal paquete As String, ByVal Guid As String, ByVal FechaContable As String) As Boolean
++
++Set conex = CreateObject("ADODB.Recordset")
++With conex
++    .ActiveConnection = Ado_Conn
++    .CursorLocation = adUseClient
++    .CursorType = adOpenForwardOnly
++    .LockType = adLockReadOnly
++End With
++
++ sq = "  call PKG_F8_CAMBIA_FEC_CONT_FACO.prc_cambia_fecha_contable('" & estado & "','" & paquete & "','" & Guid & "','" & FechaContable & "') "
++
++On Error GoTo oraerror
++ Call conex.Open(sq)
++
++Set conex.ActiveConnection = Nothing
++
++cambiarFechaContableFaco = True
++
++Exit Function
++
++oraerror:
++   Set conex.ActiveConnection = Nothing
++   SystemMsg = Err.Number & " " & Err.Description
++   frmLogOraError.Show 1
++   cambiarFechaContableFaco = False
++   Exit Function
++
++End Function
++
++' Devuelve la fecha corregida del paquete (Date) o Null si no hay correccion.
++' Si falla la consulta avisa con frmLogOraError y devuelve Null (se envia con la
++' fecha de la grilla).
++Private Function obtenerFechaContableFaco(ByVal paquete As String) As Variant
++
++obtenerFechaContableFaco = Null
++
++Set conex = CreateObject("ADODB.Recordset")
++With conex
++    .ActiveConnection = Ado_Conn
++    .CursorLocation = adUseClient
++    .CursorType = adOpenForwardOnly
++    .LockType = adLockReadOnly
++End With
++
++ sq = "  select PKG_F8_CAMBIA_FEC_CONT_FACO.fnc_get_fecha_contable('" & paquete & "') from dual "
++
++On Error GoTo oraerror
++ Call conex.Open(sq)
++
++If (Not conex.EOF) Then
++    If (Not IsNull(conex.Fields(0).Value)) Then
++        obtenerFechaContableFaco = conex.Fields(0).Value
++    End If
++End If
++
++Set conex.ActiveConnection = Nothing
++
++Exit Function
++
++oraerror:
++   Set conex.ActiveConnection = Nothing
++   SystemMsg = "No se pudo leer la fecha corregida del paquete " & paquete & ": " & Err.Number & " " & Err.Description
++   frmLogOraError.Show 1
++   obtenerFechaContableFaco = Null
++   Exit Function
++
++End Function
++'---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+ 

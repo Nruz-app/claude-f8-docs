@@ -9,9 +9,10 @@
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
--- 1) Revocar el grant al usuario de aplicacion
--- -- EDITAR: reemplazar USUARIO_APP por el usuario real.
+-- 1) Quitar el sinonimo (como DBA) y revocar el grant al usuario de aplicacion
+-- -- EDITAR: reemplazar USUARIO_APP por el usuario real (test: UINTRANETTS).
 -- ----------------------------------------------------------------------------
+-- DROP SYNONYM USUARIO_APP.PKG_F8_CAMBIA_FECHA_CONTABLE;
 -- REVOKE EXECUTE ON PKG_F8_CAMBIA_FECHA_CONTABLE FROM USUARIO_APP;
 
 -- ----------------------------------------------------------------------------

@@ -12,6 +12,18 @@ Historia: contabilidad de tesorería de Falabella Chile quiere **corregir la fec
 - BD: tabla `VTA_CAMBIO_FECHA_CONTABLE` y package `PKG_F8_CAMBIA_FECHA_CONTABLE` (`sql/FCDVT-27/`).
 - **HU-08.3 (período contable cerrado) y HU-08.4 (auditoría/log) NO se implementan** por decisión (el período cerrado aún no está definido con el negocio; para la auditoría se acordó no crear log).
 
+## Revisión del 02-12-2026
+
+Se revisó el diseño contra el clon (`PKG_FR_F8_INT_SAP` desa) y contra `Cambios/PROD/Form159.frm`:
+
+- **Correcto:** la tabla de overrides por `a_numero_paquete` (la fecha de POR ENVIAR es `sysdate`, el guid cambia por búsqueda y `vta_envioContab_fr` es temporal), el control de perfil, la columna del check según el estado, no re-buscar en POR ENVIAR y aplicar el override antes de `enviarSap`. Los scripts cumplen las convenciones de `docs/sql/`.
+- **Regresión corregida:** en producción, en `CON ERROR EN SAP`, el botón también procesaba las operaciones que **no** son `COMPENSA` (`cambiarFechaContable` → `PKG_FR_F8_INT_SAP.PRC_UPDATE_F8_FECHA_CONTABLE`, que en ese caso graba la fecha `yyyymmdd` en `N_IDPAREO`). El cambio del 01-12 lo había quitado. Se restauró igual que en producción (marca `xintec-nruz 02-12-2026 FCDVT-27`). En Chile la operación 22 en `CON ERROR EN SAP` sigue sin poder marcarse (`Grid1_Click`/`DblClick`, como en producción).
+- **Límites conocidos (no se corrigen, por decisión):** si `obtenerFechaContable` falla al enviar, el error se oculta y se envía la fecha de la grilla; el contador de "Se actualizaron N" suma aunque `cambiarFechaContableNueva` falle; y en POR ENVIAR, con una operación que no es `COMPENSA`, el botón se ve pero no hace nada ni avisa.
+- **Scripts:** `04_grants_sinonimos.sql` no creaba el sinónimo del usuario del exe (que llama al package sin esquema). Se agregó, con su `DROP SYNONYM` en `99_rollback.sql`.
+- **Recaudación (`REC.`):** en Chile `PRC_LOGCAB_F8` manda a SAP `D_FECHA_CONTABLE` también para la recaudación (la rama que usaría `N_IDPAREO` es inalcanzable). El camino restaurado graba `N_IDPAREO`, así que no cambia la fecha que recibe SAP; es lo mismo que hacía producción y queda como pendiente de negocio (`Requerimiento-FCDVT-27/09_RIESGOS_Y_PENDIENTES.md` §2).
+- Análisis completo, con evidencia y líneas: `Requerimiento-FCDVT-27/` (README + 01…11).
+- La misma historia para Colombia es **FCDVT-32** (`README_FCDVT-32.md`); comparte `Form159.frm`.
+
 ## Decisiones acordadas
 
 | Punto | Decisión |
@@ -69,7 +81,7 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 
 ## Despliegue
 
-1. Base: `sql/FCDVT-27/INSTALAR.sql` (01 + 02 + 03) y `04_grants_sinonimos.sql` aparte (grant al usuario app, en test `UINTRANETTS`).
+1. Base: `sql/FCDVT-27/INSTALAR.sql` (01 + 02 + 03) y `04_grants_sinonimos.sql` aparte (grant como dueño y sinónimo como DBA para el usuario del exe, en test `UINTRANETTS`; el sinónimo se agregó en la revisión del 02-12-2026: sin él, el exe falla con PLS-00201).
 2. Replicado en `Cambios/`: `archivos/Form159.frm`, `PROD/Form159.frm`, `diffs/Form159.frm.diff`, `README.md` y `MANIFIESTO.md5`.
 3. Copiar `Form159.frm` a producción (Windows-1252 con CRLF, sin convertir).
 4. Subir `Gversion` a `3.4.10` y `vta_parametros.vta_ultversion` de todos los países (pendiente general del proyecto).
@@ -95,3 +107,4 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 - 01-12-2026: implementación inicial (estados POR ENVIAR + CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL, solo compensaciones). HU-08.3 y HU-08.4 sin implementar por decisión.
 - 01-12-2026 (2): al verificar contra la base (desarrollo/test), se corrigió el diseño: `PRC_UPDATE_F8_FECHA_CONTABLE` solo sirve para "CON ERROR EN SAP"; para "POR ENVIAR" se agrega `VTA_CAMBIO_FECHA_CONTABLE` (clave `a_numero_paquete`) y el override se aplica al enviar (la grilla `vta_envioContab_fr` es temporal y `a_id_guid` de POR ENVIAR es `sys_guid()`).
 - 01-12-2026 (3): revisión de coherencia del exe (perfil, check por estado, sin re-búsqueda, override antes de `enviarSap`, tooltip) y de la base (estados del combo, largos de `a_numero_paquete`, paquetes con varias filas). Se documentan los límites y se agrega Q7 a `05_pruebas.sql`.
+- 02-12-2026: revisión (ver arriba); se restaura el camino de producción para las operaciones no `COMPENSA` en `CON ERROR EN SAP`. `Form159.frm` sigue en `Cambios/` junto con FCDVT-32.

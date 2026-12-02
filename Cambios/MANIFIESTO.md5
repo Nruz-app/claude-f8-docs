@@ -32,6 +32,9 @@
 # 2026-12-01: FCDVT-285: primer ButtonMenu INGZ "Ingreso de Cierres Z" del boton Z -> Form19 (CHI, permiso 16 sin script nuevo). ZLV/INGZMA/EXPZ pasan a 2/3/4.
 # 2026-12-01: FCDVT-27: Form159.frm - boton Actualiza Fecha en POR ENVIAR + CON ERROR EN SAP, perfiles ADM(9)/CTRCAJACENTRAL(-14), solo compensaciones (COMPENSA); package nuevo PKG_F8_CAMBIA_FECHA_CONTABLE que actualiza la fecha en la grilla (vta_envioContab_fr / sap_enviados_fr).
 # 2026-12-01 (2): FCDVT-27 corregido tras verificar la BD: PRC_UPDATE_F8_FECHA_CONTABLE solo sirve para CON ERROR EN SAP; para POR ENVIAR se agrega VTA_CAMBIO_FECHA_CONTABLE (clave a_numero_paquete) y el override se aplica al enviar (vta_envioContab_fr es temporal y a_id_guid de POR ENVIAR es sys_guid).
+# 2026-12-02: FCDVT-32: Form159 Colombia (fecha contable/envio, reenvio 22 CON ERROR) + restaura no-COMPENSA Chile (FCDVT-27)
+# 2026-12-02: FCDVT-32: Form159 + README
+# 2026-12-02: FCDVT-32: README tras revision
 26eeeb01e993eece2440ed9739a94562 *PROD/Form133.frm
 2085ea4112222392da1ebc26c523fa4b *PROD/Form159.frm
 0e1bfd0ce9c86e18f8913dbf2876c35d *PROD/Form43.frm
@@ -39,29 +42,35 @@ ee06d78d2d8afd28fa67a146643563e3 *PROD/MDIForm1.frm
 1f17838b52350b69ec28715cb3f267f5 *PROD/otros/Form172.frm
 2218417ba4b2ea3b8565a6158322004d *PROD/otros/Form173.frm
 d986352ffb4d9d10a509a8b6c0d83ed8 *PROD/recaudacion.vbp
-05dd498884c674f83980c9fb05f35713 *README.md
+65eb6b88cdf27b12ea734e446a2173d6 *README.md
 ed11df46050aa6909ecc3590bedc639b *archivos/Form133.frm
-d6de7c53cdf293e1e12e62e9a711802e *archivos/Form159.frm
-383aacb1fbdfbd430f6b4271b7c31a24 *archivos/Form174.frm
+56cf34a6df62a9ba7d45597db997cd75 *archivos/Form159.frm
+65dd8522ab3eec6ad868171d35d65c04 *archivos/Form159.frm.bak_FCDVT-27_pkg
+85980829374bf16650aa3a7fe9ed18dd *archivos/Form174.frm
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form174.frx
 c3d0ba87cb6034bf5e800b94e0d8e89f *archivos/Form175.frm
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form175.frx
 71ec3156f232f15d8087bd9d5b15f3f9 *archivos/Form176.frm
 822c27619635c39dfc3031443d165bf1 *archivos/Form176.frm.bak_FCDVT-259_fechas
 64ad88d2bca62693c9f7c57ec1dcaa3c *archivos/Form176.frm.bak_FCDVT-259_resumen
+daed396fe26195db4deb32c74ba95b50 *archivos/Form176.frm.bak_FCDVT-285
+b14ace09afc0e646ad59be9907a69116 *archivos/Form176.frm.bak_FCDVT-287
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form176.frx
 07270edec5550b04491ae977bc70f1b4 *archivos/Form43.frm
 a7921aa0b983512357bcb5ab56af71a0 *archivos/MDIForm1.frm
+0a5c4d9373ba579c52aa2aef34461ab5 *archivos/MDIForm1.frm.bak_FCDVT-285
+a9142f71f582477d29af54d49b616959 *archivos/MDIForm1.frm.bak_FCDVT-285_ingz
+03d1117efb07b75ea71a190cf0dfd945 *archivos/MDIForm1.frm.bak_FCDVT-287
 5dc1e839b3153014247ee4c8e822b7a3 *archivos/MDIForm1.frx
 27b61539585f68206cd8f42c3bbe9f67 *archivos/otros/Form172.frm
 ba54fb8660f25dede87d49e53eee00e7 *archivos/otros/Form173.frm
-aded8fd741d083bc90d645c414bb74b7 *diffs/Form133.frm.diff
-9871948a946391d69af9efafc37d0131 *diffs/Form159.frm.diff
+90ce46567e69d5ca536f89590ea6020e *diffs/Form133.frm.diff
+7b08f7b89942e0283e98ae874bad842d *diffs/Form159.frm.diff
 d21afcefabe56b5b61e4aff62705b6c5 *diffs/Form174.frm.diff
 b5dd8ecf0bd16696b8fa1a3200ee5ae6 *diffs/Form175.frm.diff
 3f494235b4891166b81dd30ab7edabab *diffs/Form176.frm.diff
-9ff28730bcf597f0023f917e07656680 *diffs/Form43.frm.diff
-af6973c308d777a92abf8380172dd250 *diffs/MDIForm1.frm.diff
-40b13fbcfa90c9a1af5dd42f186db862 *diffs/otros/Form172.frm.diff
-8b9a945af56bbacf31e445cf05be754b *diffs/otros/Form173.frm.diff
-8a2817c91354407ee902dd6a2eca279e *diffs/recaudacion.vbp.diff
+395ae16bf61748254ccd288e42465832 *diffs/Form43.frm.diff
+51e708409e6d6d73306cfb2cf4bb4d53 *diffs/MDIForm1.frm.diff
+31245db39f26275f44e5385276ee30c4 *diffs/otros/Form172.frm.diff
+8b3b12eb6d477767c8cf5c2a1a86ae5d *diffs/otros/Form173.frm.diff
+ccf8f8b22e8cdb393216ef259aef70f6 *diffs/recaudacion.vbp.diff
