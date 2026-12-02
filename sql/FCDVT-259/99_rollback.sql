@@ -24,12 +24,12 @@ select count(*) quedan_menu from VTA_FACOMENU where mnu_codigo = 461;
 select count(*) quedan_rel from VTA_FACORELPERMEN where mnu_codigo = 461;
 
 -- ---------------------------------------------------------------------
--- PARTE B - Quitar PKG_F8_EXPORTA_MASIVA_YZ (pasos 02 y 03)
+-- PARTE B - Quitar PKG_F8_EXPORTA_MASIVA_YZ_FACO (pasos 02 y 03)
 --      Con el package borrado, Exportar de Form176 muestra el error de
 --      Oracle. Form174 (Buscar / Cargar) no lo usa.
 -- ---------------------------------------------------------------------
--- drop package PKG_F8_EXPORTA_MASIVA_YZ;
+-- drop package PKG_F8_EXPORTA_MASIVA_YZ_FACO;
 -- Si se ejecuto 04 (como DBA):
---   drop synonym UINTRANETTS.PKG_F8_EXPORTA_MASIVA_YZ;    -- EDITAR
+--   drop synonym UINTRANETTS.PKG_F8_EXPORTA_MASIVA_YZ_FACO;    -- EDITAR
 -- select object_name, object_type, status from user_objects
---  where object_name = 'PKG_F8_EXPORTA_MASIVA_YZ';
+--  where object_name = 'PKG_F8_EXPORTA_MASIVA_YZ_FACO';

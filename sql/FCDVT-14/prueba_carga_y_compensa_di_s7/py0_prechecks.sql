@@ -7,7 +7,7 @@
 -- la usa), local 5, terminales 1 a 6, Y 1 en cada caja. Orden:
 --   1) Form174 (Ingreso del YYY Masivo): Buscar + Cargar
 --      carga_Y_compensa_v1.csv -> crea la Z y la Y 1 de las 6 cajas
---      (PKG_F8_GRABA_MASIVA_YZ REEMPLAZA lo que el terminal-dia tenga);
+--      (PKG_F8_GRABA_MASIVA_YZ_FACO REEMPLAZA lo que el terminal-dia tenga);
 --   2) Form133 (Carga Manual de Sobres) en T1 a T4 y T6 -> evalua la DI
 --      automatica (PKG_F8_COMPENSA_DI_CARGA, rango -1.000 a +20.000);
 --   3) Form174: Buscar + Cargar carga_Y_compensa_v2.csv (T5 y T6 con otro
@@ -21,8 +21,8 @@
 -- Cada consulta indica su resultado ESPERADO.
 -- =====================================================================
 
--- 1. Objetos de los tres paquetes. ESPERADO: PKG_F8_CARGA_MASIVA_YZ y
---    PKG_F8_GRABA_MASIVA_YZ (FCDVT-14), PKG_F8_COMPENSA_DI_CARGA
+-- 1. Objetos de los tres paquetes. ESPERADO: PKG_F8_CARGA_MASIVA_YZ_FACO y
+--    PKG_F8_GRABA_MASIVA_YZ_FACO (FCDVT-14), PKG_F8_COMPENSA_DI_CARGA
 --    (FSCC-12901) en PACKAGE y PACKAGE BODY VALID del duenio; sus tablas
 --    (VTA_FACOCARGA_YZ_DET/RES/LOG con sus secuencias,
 --    VTA_FACOLOG_COMPENSA_DI con la suya). PKG_F8_CIERRE_AUTO y
@@ -33,7 +33,7 @@
 --    revalida en el primer uso).
 select owner, object_name, object_type, status
   from all_objects
- where object_name in ('PKG_F8_CARGA_MASIVA_YZ', 'PKG_F8_GRABA_MASIVA_YZ',
+ where object_name in ('PKG_F8_CARGA_MASIVA_YZ_FACO', 'PKG_F8_GRABA_MASIVA_YZ_FACO',
                        'PKG_F8_COMPENSA_DI_CARGA',
                        'VTA_FACOCARGA_YZ_DET', 'VTA_FACOCARGA_YZ_RES',
                        'VTA_FACOCARGA_YZ_LOG', 'SEQ_VTA_FACOCARGA_YZ',

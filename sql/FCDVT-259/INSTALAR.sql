@@ -4,7 +4,7 @@
 -- xintec-nruz 16-11-2026
 --
 -- ANTES, y por separado: 00_prechecks.sql.
--- Requiere PKG_F8_CARGA_MASIVA_YZ (docs/sql/FCDVT-14, 03 y 04) instalado:
+-- Requiere PKG_F8_CARGA_MASIVA_YZ_FACO (docs/sql/FCDVT-14, 03 y 04) instalado:
 -- el body usa su c_encabezado.
 -- DESPUES, por separado: 04_grants_sinonimos.sql (si el exe usa otro
 -- usuario) y 05_pruebas.sql.
@@ -22,15 +22,15 @@
 set echo on feedback on serveroutput on
 whenever sqlerror exit failure rollback
 
-prompt ===== Paso 02: especificacion PKG_F8_EXPORTA_MASIVA_YZ (solo FACO) =====
-@02_pkg_f8_exporta_masiva_yz_spec.sql
-prompt ===== Paso 03: cuerpo PKG_F8_EXPORTA_MASIVA_YZ (solo FACO) =====
-@03_pkg_f8_exporta_masiva_yz_body.sql
+prompt ===== Paso 02: especificacion PKG_F8_EXPORTA_MASIVA_YZ_FACO (solo FACO) =====
+@02_pkg_f8_exporta_masiva_yz_faco_spec.sql
+prompt ===== Paso 03: cuerpo PKG_F8_EXPORTA_MASIVA_YZ_FACO (solo FACO) =====
+@03_pkg_f8_exporta_masiva_yz_faco_body.sql
 
 prompt ===== Estado (esperado: PACKAGE y PACKAGE BODY VALID; sin user_errors) =====
 select object_name, object_type, status from user_objects
- where object_name = 'PKG_F8_EXPORTA_MASIVA_YZ'
+ where object_name = 'PKG_F8_EXPORTA_MASIVA_YZ_FACO'
  order by object_type;
 select name, type, line, position, text from user_errors
- where name = 'PKG_F8_EXPORTA_MASIVA_YZ'
+ where name = 'PKG_F8_EXPORTA_MASIVA_YZ_FACO'
  order by type, sequence;

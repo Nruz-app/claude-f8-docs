@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#FCDVT-27] [SCCFIN][F8] HU-08 · Cambiar fecha contable previo al envío (Falabella CL)</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://falabella.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://falabella.atlassian.net/browse/FSCC-13183">FSCC-13183</a>)</span>
+                <h3 class="formtitle"><img src="https://falabella.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [FCDVT-27]&nbsp;<a href="https://falabella.atlassian.net/browse/FCDVT-27">[SCCFIN][F8] HU-08 · Cambiar fecha contable previo al envío (Falabella CL)</a>
+            <span class="subText">
+               Creada: 13/oct/26                   &nbsp;Actualizada: 01/dic/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">Ready for Dev</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/secure/BrowseProject.jspa?id=12126">Finance Control Ventas - Recaudacion</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                                        <a title="SCCFIN - 	Iniciativas SCC Finanzas"
+                href="https://falabella.atlassian.net/issues/?jql=project%3D12126%20AND%20%22component%22%3D20912%20ORDER%20BY%20priority%20ASC"
+            >SCCFIN</a>                        </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Principal:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Historia
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                id="word_reporter_712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3Ad846a4fa-bf70-4548-bf68-e037bfc6ab76">
+                    ext_lcalderonn
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                id="word_assignee_712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A905c47b9-eb83-41b9-80c2-05770e63d207">
+                    ext_nruz
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-2647311-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Tiempo empleado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Estimación original:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Adjuntos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-195134.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-195000.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-195012.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-195030.png &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+    
+
+
+            <tr><td bgcolor="#f0f0f0" width="20%" valign="top"><b>Subtareas:</b></td>
+    <td bgcolor="#ffffff" valign="top">
+        <table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            <tr bgcolor="#f0f0f0">
+                <td>
+                    <b>Clave</b><br/>
+                </td>
+                <td>
+                    <b>Resumen</b><br/>
+                </td>
+                <td>
+                    <b>Tipo</b><br/>
+                </td>
+                <td>
+                    <b>Estado</b><br/>
+                </td>
+                <td>
+                    <b>Persona asignada</b><br/>
+                </td>
+            </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-28">FCDVT-28</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-28">HU-08.1 · Cambiar la fecha contable d...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-29">FCDVT-29</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-29">HU-08.2 · Restringir el cambio de fec...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-30">FCDVT-30</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-30">HU-08.3 · Impedir una fecha contable ...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-31">FCDVT-31</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-31">HU-08.4 · Auditar los cambios de fech...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                    </table>
+    </td>
+</tr>
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Story Points:</b></td>
+                <td id="customfield_10032-2647311-value" class="value" bgcolor="#ffffff" width="80%">    5
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-2647311-value" class="value" bgcolor="#ffffff" width="80%">FCDVT Sprint 4</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <h3><a name="Historia"></a>Historia</h3>
+
+<p>Como contabilidad de tesorería de Falabella Chile, quiero corregir la fecha contable de los registros antes de enviarlos a SAP (sistema contable corporativo), para evitar el rechazo de SAP en el cierre de mes y no tener que esperar el error para corregir.</p>
+
+<h3><a name="Criteriosdeaceptaci%C3%B3n"></a>Criterios de aceptación</h3>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Escenario: fecha corregida antes del envío
+  Dado compensaciones de Falabella Chile en estado POR ENVIAR seleccionadas
+  Cuando el usuario actualiza la fecha contable y confirma
+  Entonces los registros quedan con la nueva fecha y se informa la cantidad actualizada
+
+Escenario: registros ya enviados
+  Dado registros en estado ENVIADO
+  Cuando el usuario intenta actualizar la fecha contable
+  Entonces el sistema no lo permite
+
+Escenario: período cerrado
+  Dado una fecha de un período contable cerrado
+  Cuando el usuario la ingresa
+  Entonces el sistema la rechaza
+
+Escenario: SAP recibe la fecha corregida
+  Dado registros con la fecha contable actualizada
+  Cuando se envían a SAP (sistema contable corporativo)
+  Entonces SAP recibe la fecha actualizada</pre>
+</div></div>
+
+<h3><a name="Historiashijas"></a>Historias hijas</h3>
+
+<ul>
+	<li>HU-08.1 · Cambiar la fecha contable de todo el envío filtrado</li>
+	<li>HU-08.2 · Restringir el cambio de fecha a los perfiles autorizados</li>
+	<li>HU-08.3 · Impedir una fecha contable en un período cerrado</li>
+	<li>HU-08.4 · Auditar los cambios de fecha contable</li>
+</ul>
+
+
+<h3><a name="Procesodellegadoinvolucrado"></a>Proceso del legado involucrado</h3>
+
+<p><b>Cierre general y contabilización</b>. Se inicia con: Días cuadrados y conciliados. Frecuencia: Diaria o por período. Participan: Tesorería central, contabilidad, F8, Oracle Financials, SAP (sistema contable corporativo).</p>
+
+<h3><a name="Pantallasinvolucradas"></a>Pantallas involucradas</h3>
+
+<ul>
+	<li>Envío Contable (Form159)</li>
+	<li>Selección Fecha Contable (FrmFechaContable)</li>
+</ul>
+
+
+<h3><a name="Tablasyobjetosdebasededatos"></a>Tablas y objetos de base de datos</h3>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Tabla u objeto</th>
+<th class='confluenceTh'>Columnas o detalle</th>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>VTA_ENVIOCONTAB</tt></td>
+<td class='confluenceTd'>d_fecha_contable, a_estado, a_operacion, a_numero_paquete, a_id_guid</td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>Paquetes de integración SAP</tt></td>
+<td class='confluenceTd'>PKG_F8_INT_SAP / PKG_FR_F8_INT_SAP</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<hr />
+
+<h3><a name="Diagramas%2Cevidenciasycontextot%C3%A9cnico"></a>Diagramas, evidencias y contexto técnico</h3>
+
+<p><b>Cómo se divide la historia padre</b></p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163039" alt="image-20261013-195000.png" width="970" style="border: 0px solid black" /></span></p>
+
+
+
+
+
+<hr />
+
+<h4><a name="Evidenciasdelnegocioycapturasdelsistema"></a>Evidencias del negocio y capturas del sistema</h4>
+
+<p>F8 · Envío Contable, operación Diferencia no Imputable, estado POR ENVIAR.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163040" alt="image-20261013-195012.png" width="550" style="border: 0px solid black" /></span></p>
+
+
+
+<hr />
+
+<h4><a name="DiagramasBPMNdelainiciativa"></a>Diagramas BPMN de la iniciativa</h4>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163041" alt="image-20261013-195030.png" width="970" style="border: 0px solid black" /></span></p>
+
+<h4><a name="Procesodellegadoinvolucrado"></a>Proceso del legado involucrado</h4>
+
+<p>Proceso : <b>Cierre general y contabilización</b></p>
+
+<p>Se inicia con ;Días cuadrados y conciliados</p>
+
+<p>Frecuencia :Diaria o por período</p>
+
+<p>Participan :Tesorería central, contabilidad, F8, Oracle Financials, SAP (sistema contable corporativo)</p>
+
+<hr />
+
+<p><b>Cierre general y contabilización · situación actual en el legado</b></p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163038" alt="image-20261013-195134.png" width="970" style="border: 0px solid black" /></span></p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generado a las Tue Dec 01 17:37:50 UTC 2026 por ext_nruz usando JIRA 1001.0.0-SNAPSHOT#100297-rev:4c5b7742497988c42e5ba404f90529bc2f992fb4.
+
+</body>
+</html>

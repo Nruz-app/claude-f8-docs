@@ -1,5 +1,5 @@
 -- =====================================================================
--- FCDVT-14 - Paso 98: limpia en TEST lo que grabo Cargar (PKG_F8_GRABA_MASIVA_YZ.prc_graba)
+-- FCDVT-14 - Paso 98: limpia en TEST lo que grabo Cargar (PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba)
 -- xintec-nruz 04-11-2026
 --
 -- Para repetir una prueba de Cargar. Por cada grupo GRABADO de la carga

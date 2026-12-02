@@ -1,6 +1,6 @@
 # FCDVT-14: archivos de prueba de Cargar (Form174)
 
-Creados el 04-11-2026. Prueban el botón **Cargar** de Form174 (`PKG_F8_GRABA_MASIVA_YZ.prc_graba`, pasos `04b`/`04c`) de punta a punta. La etapa Buscar se prueba con `../pruebas/`, que no graba.
+Creados el 04-11-2026. Prueban el botón **Cargar** de Form174 (`PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba`, pasos `04b`/`04c`) de punta a punta. La etapa Buscar se prueba con `../pruebas/`, que no graba.
 
 - **Formato:** el de `../FORMATO_CARGA_Y_FACO.md`: 56 columnas, `;`, ASCII y CRLF.
 - **Datos:** local 5, terminales 1 a 3, fechas del 20 al 23-10-2026. Esas fechas no las usan los otros CSV.

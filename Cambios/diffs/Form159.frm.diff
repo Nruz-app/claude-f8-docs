@@ -1,0 +1,214 @@
+--- PROD/Form159.frm
++++ NUEVO/Form159.frm
+@@ -33,7 +33,7 @@
+       Left            =   10080
+       Style           =   1  'Graphical
+       TabIndex        =   10
+-      ToolTipText     =   "Actualiza Fecha Contable Error SAP"
++      ToolTipText     =   "Actualiza Fecha Contable (POR ENVIAR o Error SAP)"
+       Top             =   3840
+       Visible         =   0   'False
+       Width           =   1335
+@@ -568,6 +568,12 @@ Private Sub btnActFecha_Click()
+    Dim iRespuesta As Integer
+    Dim contador As Integer
+      
++   '---INI---- xintec-nruz 01-12-2026 FCDVT-27: solo perfiles ADM (9) y CTRCAJACENTRAL (-14) ----
++   If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++      MsgBox "No tiene perfil autorizado para actualizar la fecha contable.", vbExclamation, "Acceso denegado"
++      Exit Sub
++   End If
++   '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
+    Load FrmFechaContable
+    FrmFechaContable.Show vbModal
+    
+@@ -596,31 +602,44 @@ Private Sub btnActFecha_Click()
+          operacion = Grid1.TextMatrix(i, 2)
+          estado = Grid1.TextMatrix(i, 14)
+          Guid = Grid1.TextMatrix(i, 11)
+-         marcado = Grid1.TextMatrix(i, 21)
++         If (cmbEstado.Text = "CON ERROR EN SAP") Then
++            marcado = Grid1.TextMatrix(i, 21)
++         Else
++            marcado = Grid1.TextMatrix(i, 19)
++         End If
+          
++         '---INI---- xintec-nruz 01-12-2026 FCDVT-27: solo compensaciones (COMPENSA), package nuevo ----
+          If (operacion = "COMPENSA") Then
+-            fechContable = Format(Txtfechacontable.Text, "dd/MM/yyyy")
+-         Else
+             fechContable = Format(Txtfechacontable.Text, "yyyymmdd")
+-         End If
+          
+          
+                     
+             If (Flg_Pais$ = "") Then
+                 If (cmbEstado.Text = "CON ERROR EN SAP") Then
+-                   ' If (estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then '
+                     If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
+-                     resul = cambiarFechaContable(Guid, operacion, fechContable, paquete)
+-                     contador = contador + 1
++                        resul = cambiarFechaContableNueva(cmbEstado.Text, paquete, Guid, fechContable)
++                        contador = contador + 1
++                    End If
++                ElseIf (cmbEstado.Text = "POR ENVIAR") Then
++                    If (estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then
++                        resul = cambiarFechaContableNueva(cmbEstado.Text, paquete, Guid, fechContable)
++                        contador = contador + 1
++                        Grid1.TextMatrix(i, 10) = Format(Txtfechacontable.Text, "dd/MM/yyyy")
+                     End If
+                 End If
+             End If
++         End If
++         '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
+         
+         Next i
+         
+         If (contador > 0) Then
+             MsgBox " Se actualizaron " & contador & "  Registros  "
+-            Call listarAsociacion("", 2)
++            '---INI---- xintec-nruz 01-12-2026 FCDVT-27: no re-buscar en POR ENVIAR (perderia la correccion) ----
++            If (cmbEstado.Text <> "POR ENVIAR") Then
++                Call listarAsociacion("", 2)
++            End If
++            '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
+         End If
+         
+         
+@@ -680,6 +699,11 @@ Private Sub btnEnviar_Click()
+ 
+ fechaVen = Grid1.TextMatrix(i, 9)
+ fechCont = Grid1.TextMatrix(i, 10)
++'---INI---- xintec-nruz 01-12-2026 FCDVT-27: override fecha contable POR ENVIAR (tabla nueva) ----
++If (operacion = "COMPENSA" And cmbEstado.Text = "POR ENVIAR") Then
++    fechCont = obtenerFechaContable(paquete, fechCont)
++End If
++'---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
+ Guid = Grid1.TextMatrix(i, 11)
+ bp = Grid1.TextMatrix(i, 12)
+ localResult = Grid1.TextMatrix(i, 13)
+@@ -781,11 +805,22 @@ Private Sub cmbEstado_Click()
+             End If
+             
+             If (Flg_Pais$ = "") Then
+-        If (cmbEstado.Text = "CON ERROR EN SAP") Then
+-            btnActFecha.Visible = True
++        '---INI---- xintec-nruz 01-12-2026 FCDVT-27: fecha contable en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
++        'If (cmbEstado.Text = "CON ERROR EN SAP") Then
++        '    btnActFecha.Visible = True
++        'Else
++        '    btnActFecha.Visible = False
++        'End If
++        If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
++            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++                btnActFecha.Visible = True
++            Else
++                btnActFecha.Visible = False
++            End If
+         Else
+             btnActFecha.Visible = False
+         End If
++        '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
+      Else
+             'XINTEC CCG
+             If (codOpera = 22 And estado = "CON ERROR EN SAP") Then
+@@ -798,11 +833,22 @@ Private Sub cmbEstado_Click()
+ Else
+     
+     If (Flg_Pais$ = "") Then
+-        If (cmbEstado.Text = "CON ERROR EN SAP") Then
+-            btnActFecha.Visible = True
++        '---INI---- xintec-nruz 01-12-2026 FCDVT-27: fecha contable en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
++        'If (cmbEstado.Text = "CON ERROR EN SAP") Then
++        '    btnActFecha.Visible = True
++        'Else
++        '    btnActFecha.Visible = False
++        'End If
++        If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
++            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++                btnActFecha.Visible = True
++            Else
++                btnActFecha.Visible = False
++            End If
+         Else
+             btnActFecha.Visible = False
+         End If
++        '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
+     End If
+     btnEnviar.Enabled = True
+ End If
+@@ -2506,4 +2552,73 @@ Private Function cambiarFechaContable(ByVal Guid As String, ByVal operacion As String, ByVal FechaContable As String, ByVal paquete As String) As Boolean
+ 
+ End Function
+ 
+-
++'---INI---- xintec-nruz 01-12-2026 FCDVT-27: package nuevo PKG_F8_CAMBIA_FECHA_CONTABLE (grilla) ----
++Private Function cambiarFechaContableNueva(ByVal estado As String, ByVal paquete As String, ByVal Guid As String, ByVal FechaContable As String) As Boolean
++
++Set conex = CreateObject("ADODB.Recordset")
++With conex
++    .ActiveConnection = Ado_Conn
++    .CursorLocation = adUseClient
++    .CursorType = adOpenForwardOnly
++    .LockType = adLockReadOnly
++End With
++
++ sq = "  call PKG_F8_CAMBIA_FECHA_CONTABLE.prc_cambia_fecha_contable('" & estado & "','" & paquete & "','" & Guid & "','" & FechaContable & "') "
++
++On Error GoTo oraerror
++ Call conex.Open(sq)
++
++Set conex.ActiveConnection = Nothing
++
++cambiarFechaContableNueva = True
++
++Exit Function
++
++oraerror:
++   Set conex.ActiveConnection = Nothing
++   SystemMsg = Err.Number & " " & Err.Description
++   frmLogOraError.Show 1
++   cambiarFechaContableNueva = False
++   Exit Function
++
++End Function
++'---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
++
++'---INI---- xintec-nruz 01-12-2026 FCDVT-27: override fecha contable POR ENVIAR (tabla nueva) ----
++Private Function obtenerFechaContable(ByVal paquete As String, ByVal fechActual As Variant) As Variant
++
++Set conex = CreateObject("ADODB.Recordset")
++With conex
++    .ActiveConnection = Ado_Conn
++    .CursorLocation = adUseClient
++    .CursorType = adOpenForwardOnly
++    .LockType = adLockReadOnly
++End With
++
++ sq = "  select PKG_F8_CAMBIA_FECHA_CONTABLE.fnc_get_fecha_contable('" & paquete & "') from dual "
++
++On Error GoTo oraerror
++ Call conex.Open(sq)
++
++If (Not conex.EOF) Then
++    If (IsNull(conex.Fields(0).Value)) Then
++        obtenerFechaContable = fechActual
++    Else
++        obtenerFechaContable = conex.Fields(0).Value
++    End If
++Else
++    obtenerFechaContable = fechActual
++End If
++
++Set conex.ActiveConnection = Nothing
++
++Exit Function
++
++oraerror:
++   Set conex.ActiveConnection = Nothing
++   obtenerFechaContable = fechActual
++   Exit Function
++
++End Function
++'---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
++

@@ -1,6 +1,6 @@
 --- PROD/Form174.frm
 +++ NUEVO/Form174.frm
-@@ -0,0 +1,1133 @@
+@@ -0,0 +1,1113 @@
 +VERSION 5.00
 +Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
 +Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
@@ -30,36 +30,6 @@
 +      TabIndex        =   0
 +      Top             =   0
 +      Width           =   3135
-+   End
-+   Begin VB.Label Label10 
-+      BackColor       =   &H00C0C0C0&
-+      Height          =   1245
-+      Left            =   13320
-+      TabIndex        =   2
-+      Top             =   -240
-+      Width           =   1065
-+   End
-+   Begin VB.Label Label11 
-+      BackColor       =   &H00C0C0C0&
-+      Height          =   9585
-+      Left            =   13920
-+      TabIndex        =   1
-+      Top             =   0
-+      Width           =   615
-+   End
-+   Begin VB.Image Image1 
-+      Height          =   810
-+      Left            =   1620
-+      Picture         =   "Form174.frx":1644
-+      Top             =   -210
-+      Width           =   13590
-+   End
-+   Begin VB.Image Image2 
-+      Height          =   1830
-+      Left            =   -150
-+      Picture         =   "Form174.frx":171C
-+      Top             =   -1230
-+      Width           =   4665
 +   End
 +   Begin VB.CommandButton Command4 
 +      BackColor       =   &H00A4E8CB&
@@ -101,7 +71,7 @@
 +      Left            =   7950
 +      MaskColor       =   &H00000080&
 +      Style           =   1  'Graphical
-+      TabIndex        =   0
++      TabIndex        =   3
 +      Top             =   1440
 +      Width           =   1695
 +   End
@@ -168,8 +138,8 @@
 +      TabIndex        =   11
 +      Top             =   3120
 +      Width           =   10605
-+      _ExtentX        =   18703
-+      _ExtentY        =   8114
++      _ExtentX        =   18706
++      _ExtentY        =   8123
 +      _Version        =   393216
 +      Cols            =   4
 +      FixedCols       =   0
@@ -197,6 +167,36 @@
 +      _ExtentY        =   847
 +      _Version        =   393216
 +   End
++   Begin VB.Label Label10 
++      BackColor       =   &H00C0C0C0&
++      Height          =   1245
++      Left            =   13320
++      TabIndex        =   2
++      Top             =   -240
++      Width           =   1065
++   End
++   Begin VB.Label Label11 
++      BackColor       =   &H00C0C0C0&
++      Height          =   9585
++      Left            =   13920
++      TabIndex        =   1
++      Top             =   0
++      Width           =   615
++   End
++   Begin VB.Image Image1 
++      Height          =   810
++      Left            =   1620
++      Picture         =   "Form174.frx":1644
++      Top             =   -210
++      Width           =   13590
++   End
++   Begin VB.Image Image2 
++      Height          =   1830
++      Left            =   -150
++      Picture         =   "Form174.frx":171C
++      Top             =   -1230
++      Width           =   4665
++   End
 +End
 +Attribute VB_Name = "Form174"
 +Attribute VB_GlobalNameSpace = False
@@ -205,7 +205,7 @@
 +Attribute VB_Exposed = False
 +'---INI---- xintec-nruz 20-10-2026 FCDVT-14: carga masiva de cierres Y (FACO) ----
 +Private mArchivoCsv As String   'ruta del CSV elegido; la usara el boton de carga
-+Private mCarga As Double        'xintec-nruz 30-10-2026 FCDVT-14: carga de PKG_F8_CARGA_MASIVA_YZ (la usara Cargar)
++Private mCarga As Double        'xintec-nruz 30-10-2026 FCDVT-14: carga de PKG_F8_CARGA_MASIVA_YZ_FACO (la usara Cargar)
 +
 +Private Sub Form_Load()
 +    NombreArchivo.Text = ""
@@ -237,7 +237,7 @@
 +        Exit Sub
 +    End If
 +    If LCase(Right(nomFile, 4)) <> ".csv" Then
-+        MsgBox "El archivo debe tener extensiín .csv", vbExclamation, Me.Caption
++        MsgBox "El archivo debe tener extensiï¿½n .csv", vbExclamation, Me.Caption
 +        Exit Sub
 +    End If
 +
@@ -246,7 +246,7 @@
 +    NombreArchivo.ToolTipText = nomFile
 +    '---INI---- xintec-nruz 22-10-2026 FCDVT-14: muestra en la grilla los registros del archivo ----
 +    Call LimpiaGrilla
-+    'xintec-nruz 02-11-2026 FCDVT-14: CargaGrillaCsv valida el archivo con PKG_F8_CARGA_MASIVA_YZ y muestra el resumen
++    'xintec-nruz 02-11-2026 FCDVT-14: CargaGrillaCsv valida el archivo con PKG_F8_CARGA_MASIVA_YZ_FACO y muestra el resumen
 +    Call CargaGrillaCsv(nomFile)
 +    '---FIN----
 +    Exit Sub
@@ -259,15 +259,17 @@
 +
 +'Encabezado del CSV de carga masiva de Y FACO (54 columnas, docs/FCDVT-14/FORMATO_CARGA_Y_FACO.md seccion 3).
 +'xintec-nruz 30-10-2026 FCDVT-14: 56 columnas, con TIPO (Y/Z) y TIPO_CARGA despues de CONT_REPOSICION (antes 54).
-+'Debe ser igual a PKG_F8_CARGA_MASIVA_YZ.c_encabezado.
++'Debe ser igual a PKG_F8_CARGA_MASIVA_YZ_FACO.c_encabezado.
 +'Lo usa Exportar Excel y lo usara Cargar para validar el archivo.
 +Private Function EncabezadoCsvY() As String
 +    Dim s As String
 +    'xintec-nruz 11-11-2026 FCDVT-10: en Tottus (SFCL) el encabezado sale de VTA_PAINT_Z (PKG_F8_CARGA_MASIVA_YZ_SFCL.fn_encabezado)
-+    If Flg_Pais$ = "SFCL" Then
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1: Chile (solo Z) el encabezado sale de VTA_PAINT_Z ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Or Flg_Pais$ = "SFCL" Then
 +        EncabezadoCsvY = EncabezadoBase()
 +        Exit Function
 +    End If
++    '---FIN----
 +    's = "FECHA;LOCAL;TERMINAL;NRO_Y;HORA;SECUENCIA;NUM_BOLETA;VENDEDOR;CONT_REPOSICION"
 +    s = "FECHA;LOCAL;TERMINAL;NRO_Y;HORA;SECUENCIA;NUM_BOLETA;VENDEDOR;CONT_REPOSICION;TIPO;TIPO_CARGA"
 +    s = s & ";VTA_MONTOBOL;VTA_MONTONCR;VTA_MONTOFAC;REC_MEFECTIVO;REC_MRECAUDAEFEC;REC_MCHKDIA"
@@ -281,52 +283,6 @@
 +    EncabezadoCsvY = s
 +End Function
 +
-+'xintec-nruz 03-11-2026 FCDVT-14: version CSV de Exportar Excel, reemplazada por la plantilla .xlsx (bloque siguiente)
-+''Boton Exportar Excel: guarda una plantilla CSV (;) lista para completar
-+'Private Sub Command2_Click()
-+'    Dim ruta As String, fila As String, i As Integer, nArch As Integer
-+'    On Error GoTo cancelado
-+'    CmDlog.CancelError = True
-+'    CmDlog.DialogTitle = "Guardar plantilla de carga masiva de Y"
-+'    CmDlog.Filter = "Archivos CSV (*.csv)|*.csv"
-+'    CmDlog.FilterIndex = 1
-+'    CmDlog.DefaultExt = "csv"
-+'    CmDlog.Flags = cdlOFNOverwritePrompt Or cdlOFNHideReadOnly Or cdlOFNPathMustExist
-+'    CmDlog.filename = "plantilla_carga_Y_FACO.csv"
-+'    CmDlog.ShowSave
-+'    ruta = Trim(CmDlog.filename)
-+'    On Error GoTo errArchivo
-+'    If ruta = "" Then Exit Sub
-+'    If LCase(Right(ruta, 4)) <> ".csv" Then ruta = ruta & ".csv"
-+'
-+'    'Fila de ejemplo: FECHA = dia anterior al servidor; identificacion vacia; 45 montos en 0
-+'    'fila = Format(DateAdd("d", -1, CDate(LeeFechaServidor)), "dd-mm-yyyy") & ";;;;;;;;"
-+'    'xintec-nruz 30-10-2026 FCDVT-14: TIPO = Y y TIPO_CARGA = INGRESAR (56 columnas)
-+'    fila = Format(DateAdd("d", -1, CDate(LeeFechaServidor)), "dd-mm-yyyy") & ";;;;;;;;" & ";Y;INGRESAR"
-+'    For i = 1 To 45
-+'        fila = fila & ";0"
-+'    Next i
-+'
-+'    nArch = FreeFile
-+'    Open ruta For Output As #nArch
-+'    Print #nArch, EncabezadoCsvY()
-+'    Print #nArch, fila
-+'    Close #nArch
-+'
-+'    If MsgBox("Plantilla guardada en:" & vbCrLf & ruta & vbCrLf & vbCrLf & _
-+'              "¿Desea abrirla en Excel?", vbQuestion + vbYesNo, Me.Caption) = vbYes Then
-+'        Shell "explorer.exe """ & ruta & """", vbNormalFocus
-+'    End If
-+'    Exit Sub
-+'cancelado:
-+'    'Cancelar en el dialogo (cdlCancel): no se hace nada
-+'    If Err.Number <> cdlCancel Then MsgBox "Error al elegir el archivo: " & Err.Description, vbCritical, Me.Caption
-+'    Exit Sub
-+'errArchivo:
-+'    Close
-+'    MsgBox "No se pudo guardar la plantilla: " & Err.Description, vbCritical, Me.Caption
-+'End Sub
-+'---FIN----
 +
 +'---INI---- xintec-nruz 03-11-2026 FCDVT-14: Exportar Excel genera una plantilla .xlsx con formato (antes CSV, comentado arriba) ----
 +'Hoja Carga: encabezado de 56 columnas (EncabezadoCsvY) con la glosa en un comentario, FECHA y HORA como texto,
@@ -396,7 +352,14 @@
 +    'Else
 +        'xlBook.Names.Add "ListaTipoCarga", "=Listas!$B$1:$B$1"
 +    'End If
-+    xlBook.Names.Add "ListaTipoCarga", "=Listas!$B$1:$B$1"
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1: Chile (solo Z) INGRESAR y MODIFICAR ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        xlLis.Cells(2, 2).Value = "MODIFICAR"
++        xlBook.Names.Add "ListaTipoCarga", "=Listas!$B$1:$B$2"
++    Else
++        xlBook.Names.Add "ListaTipoCarga", "=Listas!$B$1:$B$1"
++    End If
++    '---FIN----
 +
 +    'Hoja Carga, fila 1: encabezado tecnico (no se cambia) con la glosa en un comentario
 +    For i = 0 To UBound(vCols)
@@ -404,9 +367,9 @@
 +        'xintec-nruz 11-11-2026 FCDVT-10: en Tottus (SFCL) la glosa de los montos sale de VTA_PAINT_Z
 +        'xlHoja.Cells(1, i + 1).AddComment GlosaColumnaCsv(i + 1)
 +        If Flg_Pais$ = "SFCL" And i >= 11 Then
-+        'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia, vacío = 0 (antes INGRESAR: vacío = 0. MODIFICAR: vacío = no cambia.)
-+            'xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. INGRESAR: vacío = 0. MODIFICAR: vacío = no cambia."
-+            xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. Vacío = 0."
++        'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia, vacï¿½o = 0 (antes INGRESAR: vacï¿½o = 0. MODIFICAR: vacï¿½o = no cambia.)
++            'xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. INGRESAR: vacï¿½o = 0. MODIFICAR: vacï¿½o = no cambia."
++            xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. Vacï¿½o = 0."
 +        Else
 +            xlHoja.Cells(1, i + 1).AddComment GlosaColumnaCsv(i + 1)
 +        End If
@@ -442,27 +405,40 @@
 +        With xlHoja.Range(Choose(r, "B2:D2000", "F2:I2000", "L2:" & vUltCol & "2000")).Validation
 +            .Delete
 +            .Add 1, 1, 1, "-999999999999", "999999999999"
-+            .ErrorTitle = "Solo números enteros"
-+            .ErrorMessage = "Ingrese un número entero, sin decimales ni separador de miles (negativos con -)."
++            .ErrorTitle = "Solo nï¿½meros enteros"
++            .ErrorMessage = "Ingrese un nï¿½mero entero, sin decimales ni separador de miles (negativos con -)."
 +        End With
 +    Next r
 +
 +    'TIPO y TIPO_CARGA: listas
-+    With xlHoja.Range("J2:J2000").Validation
-+        .Delete
-+        .Add 3, 1, 1, "=ListaTipo"
-+        .ErrorTitle = "TIPO"
-+        .ErrorMessage = "Debe ser Y (cierre Y) o Z (cierre Z del terminal y fecha)."
-+    End With
-+    With xlHoja.Range("K2:K2000").Validation
-+        .Delete
-+        .Add 3, 1, 1, "=ListaTipoCarga"
-+        .ErrorTitle = "TIPO_CARGA"
-+        'xintec-nruz 11-11-2026 FCDVT-10: Tottus (SFCL) tambien MODIFICAR (antes "Debe ser INGRESAR.")
-+        'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia, solo INGRESAR (antes en SFCL "Debe ser INGRESAR o MODIFICAR.")
-+        '.ErrorMessage = IIf(Flg_Pais$ = "SFCL", "Debe ser INGRESAR o MODIFICAR.", "Debe ser INGRESAR.")
-+        .ErrorMessage = "Debe ser INGRESAR."
-+    End With
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1: Chile (solo Z) no tiene TIPO; TIPO_CARGA en columna I ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        With xlHoja.Range("I2:I2000").Validation
++            .Delete
++            .Add 3, 1, 1, "=ListaTipoCarga"
++            .ErrorTitle = "TIPO_CARGA"
++            .ErrorMessage = "Debe ser INGRESAR o MODIFICAR."
++        End With
++    Else
++    '---FIN----
++        With xlHoja.Range("J2:J2000").Validation
++            .Delete
++            .Add 3, 1, 1, "=ListaTipo"
++            .ErrorTitle = "TIPO"
++            .ErrorMessage = "Debe ser Y (cierre Y) o Z (cierre Z del terminal y fecha)."
++        End With
++        With xlHoja.Range("K2:K2000").Validation
++            .Delete
++            .Add 3, 1, 1, "=ListaTipoCarga"
++            .ErrorTitle = "TIPO_CARGA"
++            'xintec-nruz 11-11-2026 FCDVT-10: Tottus (SFCL) tambien MODIFICAR (antes "Debe ser INGRESAR.")
++            'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia, solo INGRESAR (antes en SFCL "Debe ser INGRESAR o MODIFICAR.")
++            '.ErrorMessage = IIf(Flg_Pais$ = "SFCL", "Debe ser INGRESAR o MODIFICAR.", "Debe ser INGRESAR.")
++            .ErrorMessage = "Debe ser INGRESAR."
++        End With
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1 ----
++    End If
++    '---FIN----
 +    'xintec-nruz 11-11-2026 FCDVT-10: hasta la ultima columna del pais (antes A1:BD1 fijo)
 +    'xlHoja.Range("A1:BD1").EntireColumn.AutoFit
 +    xlHoja.Range("A1:" & vUltCol & "1").EntireColumn.AutoFit
@@ -473,22 +449,22 @@
 +    vTexto(1) = ""
 +    vTexto(2) = "1. Complete la hoja Carga desde la fila 2: una fila por cada cierre Y y una fila Z por cada terminal y fecha."
 +    vTexto(3) = "2. El total de la Z (BOLETAS + N.CREDITO + FACTURA) debe ser igual a la suma de los totales de sus Y."
-+    vTexto(4) = "3. FECHA (dd-mm-yyyy, anterior a hoy) y HORA (HH:MM) ya tienen formato de texto: escríbalas tal cual."
-+    vTexto(5) = "4. Números y montos: enteros, sin decimales ni separador de miles; negativos con el signo menos. Vacío = 0."
-+    vTexto(6) = "5. TIPO (Y o Z) y TIPO_CARGA (INGRESAR) se eligen de la lista. En la fila Z, NRO_Y va vacío."
-+    vTexto(7) = "6. Pase el mouse sobre cada encabezado de la hoja Carga para ver qué dato va."
++    vTexto(4) = "3. FECHA (dd-mm-yyyy, anterior a hoy) y HORA (HH:MM) ya tienen formato de texto: escrï¿½balas tal cual."
++    vTexto(5) = "4. Numeros y montos: enteros, sin decimales ni separador de miles; negativos con el signo menos. Vacï¿½o = 0."
++    vTexto(6) = "5. TIPO (Y o Z) y TIPO_CARGA (INGRESAR) se eligen de la lista. En la fila Z, NRO_Y va vacï¿½o."
++    vTexto(7) = "6. Pase el mouse sobre cada encabezado de la hoja Carga para ver quï¿½ dato va."
 +    vTexto(8) = "7. No cambie ni mueva los encabezados de la fila 1 y no agregue columnas."
 +    vTexto(9) = "8. Para cargar: con la hoja Carga activa, Archivo > Guardar como > ""CSV (delimitado por comas) (*.csv)"". Acepte el aviso de que solo se guarda la hoja activa."
-+    vTexto(10) = "9. En F8 > botón Y > Ingreso del YYY Masivo > Buscar, elija ese archivo .csv."
++    vTexto(10) = "9. En F8 > botï¿½n Y > Ingreso del YYY Masivo > Buscar, elija ese archivo .csv."
 +    vTexto(11) = ""
-+    vTexto(12) = "Ejemplo (no se carga; solo muestra cómo se llena un terminal y fecha con su Z y dos Y):"
++    vTexto(12) = "Ejemplo (no se carga; solo muestra cï¿½mo se llena un terminal y fecha con su Z y dos Y):"
 +    'xintec-nruz 11-11-2026 FCDVT-10: textos de Tottus (SFCL): cuadratura con N.DEBITO y GUIA, Y1 automatica y MODIFICAR
 +    If Flg_Pais$ = "SFCL" Then
 +        vTexto(0) = "Plantilla de carga masiva de cierres Y y Z (Tottus Chile) - Ingreso del YYY Masivo"
 +        'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia: 1 Z y al menos 1 Y, Z = suma de las Y, solo INGRESAR (antes Y1 automatica y MODIFICAR)
 +        'vTexto(3) = "2. INGRESAR: el total de venta de la Z (BOLETAS + N.CREDITO + FACTURA + N.DEBITO + GUIA FACTURABLES) debe ser igual a la suma de sus Y. Una Z sin Y crea la Y1 automatica (copia de la Z)."
-+        'vTexto(5) = "4. Números y montos: enteros, sin decimales ni separador de miles; negativos con el signo menos. INGRESAR: vacío = 0. MODIFICAR: vacío = no cambia."
-+        'vTexto(6) = "5. TIPO (Y o Z) y TIPO_CARGA (INGRESAR o MODIFICAR) se eligen de la lista. En la fila Z, NRO_Y va vacío. MODIFICAR cambia solo los montos informados de una Z o Y (con su NRO_Y) que ya existe."
++        'vTexto(5) = "4. Nï¿½meros y montos: enteros, sin decimales ni separador de miles; negativos con el signo menos. INGRESAR: vacï¿½o = 0. MODIFICAR: vacï¿½o = no cambia."
++        'vTexto(6) = "5. TIPO (Y o Z) y TIPO_CARGA (INGRESAR o MODIFICAR) se eligen de la lista. En la fila Z, NRO_Y va vacï¿½o. MODIFICAR cambia solo los montos informados de una Z o Y (con su NRO_Y) que ya existe."
 +        vTexto(3) = "2. Cada terminal y fecha lleva 1 Z y al menos 1 Y. El total de la Z (BOLETAS + N.CREDITO + FACTURA + N.DEBITO + GUIA FACTURABLES) debe ser igual a la suma de los totales de sus Y."
 +    End If
 +    For i = 0 To 12
@@ -537,7 +513,7 @@
 +    Screen.MousePointer = vbDefault
 +
 +    If MsgBox("Plantilla guardada en:" & vbCrLf & ruta & vbCrLf & vbCrLf & _
-+              "Complétela y guárdela como CSV (delimitado por comas) para cargarla con Buscar." & vbCrLf & vbCrLf & _
++              "Completela y guardela como como CSV (delimitado por comas) para cargarla con Buscar." & vbCrLf & vbCrLf & _
 +              "¿Desea abrirla en Excel?", vbQuestion + vbYesNo, Me.Caption) = vbYes Then
 +        Shell "explorer.exe """ & ruta & """", vbNormalFocus
 +    End If
@@ -566,18 +542,18 @@
 +    Dim s As String, vG() As String
 +    Select Case n
 +        Case 1: GlosaColumnaCsv = "FECHA. Obligatoria. dd-mm-yyyy, anterior a hoy."
-+        Case 2: GlosaColumnaCsv = "LOCAL. Obligatorio. Número entero."
-+        Case 3: GlosaColumnaCsv = "TERMINAL. Obligatorio. Número entero."
-+        Case 4: GlosaColumnaCsv = "N° DE CIERRE DE Y. Opcional: vacío = el siguiente número. En la fila Z va vacío."
++        Case 2: GlosaColumnaCsv = "LOCAL. Obligatorio. Numero entero."
++        Case 3: GlosaColumnaCsv = "TERMINAL. Obligatorio. Numero entero."
++        Case 4: GlosaColumnaCsv = "N° DE CIERRE DE Y. Opcional: vacio = el siguiente numero. En la fila Z va vacï¿½o."
 +        Case 5: GlosaColumnaCsv = "HORA. Obligatoria. HH:MM (24 horas)."
-+        Case 6: GlosaColumnaCsv = "SECUENCIA. Obligatoria. Número entero."
-+        Case 7: GlosaColumnaCsv = "N° BOLETA. Obligatorio. Número entero."
-+        Case 8: GlosaColumnaCsv = "VENDEDOR. Obligatorio. Número entero."
-+        Case 9: GlosaColumnaCsv = "CONT. REPOSICION. Obligatorio. Número entero."
++        Case 6: GlosaColumnaCsv = "SECUENCIA. Obligatoria. Numero entero."
++        Case 7: GlosaColumnaCsv = "N° BOLETA. Obligatorio. Numero entero."
++        Case 8: GlosaColumnaCsv = "VENDEDOR. Obligatorio. Numero entero."
++        Case 9: GlosaColumnaCsv = "CONT. REPOSICION. Obligatorio. Numero entero."
 +        Case 10: GlosaColumnaCsv = "TIPO. Y = cierre Y; Z = cierre Z del terminal y fecha (una sola)."
 +        'xintec-nruz 11-11-2026 FCDVT-10: Tottus (SFCL) tambien MODIFICAR (antes solo "TIPO_CARGA. INGRESAR.")
 +        'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia, solo INGRESAR (antes en SFCL INGRESAR o MODIFICAR)
-+        'Case 11: GlosaColumnaCsv = IIf(Flg_Pais$ = "SFCL", "TIPO_CARGA. INGRESAR (reemplaza la Z y las Y del día) o MODIFICAR (cambia solo los montos informados; la Y con su NRO_Y).", "TIPO_CARGA. INGRESAR.")
++        'Case 11: GlosaColumnaCsv = IIf(Flg_Pais$ = "SFCL", "TIPO_CARGA. INGRESAR (reemplaza la Z y las Y del dï¿½a) o MODIFICAR (cambia solo los montos informados; la Y con su NRO_Y).", "TIPO_CARGA. INGRESAR.")
 +        Case 11: GlosaColumnaCsv = "TIPO_CARGA. INGRESAR."
 +        Case 12 To 56
 +            s = "BOLETAS|N.CREDITO (va en negativo)|FACTURA|EFECTIVO|EFECT.RECAUDACION|CHEQUES AL DIA|CHEQUE POSFECHADO"
@@ -589,103 +565,14 @@
 +            s = s & "|SELLOS VERDES|RECAUDACION|REVERSA RECAUDACION|CANJE DE PUNTOS|REV. CANJE DE PUNTOS|PAGO FACTURAS"
 +            s = s & "|REC. A TERCEROS|REV. REC. A TERCEROS|QUICKPAYCMR|QUICKPAYDEBITO|ECOMPAY|PUNTOS+PESOS"
 +            vG = Split(s, "|")
-+            GlosaColumnaCsv = vG(n - 12) & ". Monto entero, sin separador de miles. Vacío = 0."
++            GlosaColumnaCsv = vG(n - 12) & ". Monto entero, sin separador de miles. Vacio = 0."
 +        Case Else
 +            GlosaColumnaCsv = ""
 +    End Select
 +End Function
 +'---FIN----
 +
-+'---INI---- xintec-nruz 22-10-2026 FCDVT-14: grilla con los registros del CSV (Buscar) ----
-+'Grid1 muestra una fila por cada fila (Y) del CSV elegido: local, terminal, fecha de venta y
-+'monto total = TOTALES de la Y (BOLETAS + N.CREDITO + FACTURA, columnas 10 a 12 del CSV), el
-+'mismo vta_totalvta que calcula Form19Y. Solo muestra; no valida ni graba (eso lo hara Cargar).
-+'xintec-nruz 30-10-2026 FCDVT-14: version anterior (una fila por Y, sin validar), reemplazada por el bloque siguiente
-+'Private Sub LimpiaGrilla()
-+'    Dim i As Integer
-+'    Grid1.Clear
-+'    Grid1.Rows = 1
-+'    Grid1.Cols = 4
-+'    Grid1.TextMatrix(0, 0) = "Local"
-+'    Grid1.TextMatrix(0, 1) = "Terminal"
-+'    Grid1.TextMatrix(0, 2) = "Fecha Venta"
-+'    Grid1.TextMatrix(0, 3) = "Monto Total"
-+'    Grid1.ColWidth(0) = 1500
-+'    Grid1.ColWidth(1) = 1500
-+'    Grid1.ColWidth(2) = 2000
-+'    Grid1.ColWidth(3) = 2500
-+'    For i = 0 To 3
-+'        Grid1.FixedAlignment(i) = 4      'encabezado centrado
-+'    Next i
-+'    Grid1.ColAlignment(0) = 4
-+'    Grid1.ColAlignment(1) = 4
-+'    Grid1.ColAlignment(2) = 4
-+'    Grid1.ColAlignment(3) = 7            'monto a la derecha
-+'End Sub
-+'
-+'Private Sub CargaGrillaCsv(ByVal ruta As String)
-+'    Dim nArch As Integer, linea As String, vEncab As String
-+'    Dim c() As String
-+'    Dim nSaltadas As Long
-+'
-+'    On Error GoTo errArchivo
-+'    lblLoad.Visible = True
-+'    Screen.MousePointer = vbHourglass
-+'    DoEvents
-+'
-+'    nArch = FreeFile
-+'    Open ruta For Input As #nArch
-+'    If EOF(nArch) Then
-+'        Close #nArch
-+'        Screen.MousePointer = vbDefault
-+'        lblLoad.Visible = False
-+'        MsgBox "El archivo esta vacio", vbExclamation, Me.Caption
-+'        Exit Sub
-+'    End If
-+'
-+'    'Linea 1: encabezado de la plantilla (sin distinguir mayusculas; se tolera un ; final)
-+'    Line Input #nArch, vEncab
-+'    vEncab = UCase(Trim(vEncab))
-+'    If Right(vEncab, 1) = ";" Then vEncab = Left(vEncab, Len(vEncab) - 1)
-+'    If vEncab <> UCase(EncabezadoCsvY()) Then
-+'        Close #nArch
-+'        Screen.MousePointer = vbDefault
-+'        lblLoad.Visible = False
-+'        MsgBox "El archivo no tiene el encabezado de la plantilla de carga masiva de Y." & vbCrLf & _
-+'               "Use la plantilla que genera Exportar Excel.", vbExclamation, Me.Caption
-+'        Exit Sub
-+'    End If
-+'
-+'    'Una fila de la grilla por linea con datos; las vacias (o solo ;) se ignoran
-+'    nSaltadas = 0
-+'    Do While Not EOF(nArch)
-+'        Line Input #nArch, linea
-+'        If Trim(Replace(linea, ";", "")) <> "" Then
-+'            c = Split(linea, ";")
-+'            If UBound(c) < 11 Then
-+'                nSaltadas = nSaltadas + 1
-+'            Else
-+'                Grid1.AddItem Trim(c(1)) & vbTab & Trim(c(2)) & vbTab & Trim(c(0)) & vbTab & _
-+'                              Format(Val(c(9)) + Val(c(10)) + Val(c(11)), gFormat)
-+'            End If
-+'        End If
-+'    Loop
-+'    Close #nArch
-+'
-+'    Screen.MousePointer = vbDefault
-+'    lblLoad.Visible = False
-+'    If nSaltadas > 0 Then
-+'        MsgBox nSaltadas & " fila(s) del archivo tienen menos de 12 columnas y no se muestran.", vbExclamation, Me.Caption
-+'    End If
-+'    Exit Sub
-+'errArchivo:
-+'    Close
-+'    Screen.MousePointer = vbDefault
-+'    lblLoad.Visible = False
-+'    MsgBox "No se pudo leer el archivo: " & Err.Description, vbCritical, Me.Caption
-+'End Sub
-+'---FIN----
-+'---INI---- xintec-nruz 30-10-2026 FCDVT-14: Buscar valida el CSV en la base (PKG_F8_CARGA_MASIVA_YZ) ----
++'---INI---- xintec-nruz 30-10-2026 FCDVT-14: Buscar valida el CSV en la base (PKG_F8_CARGA_MASIVA_YZ_FACO) ----
 +'Cada linea del archivo se envia al package, que la separa, la valida y la guarda en
 +'VTA_FACOCARGA_YZ_DET (errores por fila y campo en VTA_FACOCARGA_YZ_LOG). Despues arma el
 +'resumen VTA_FACOCARGA_YZ_RES: una fila por fecha / local / terminal con la cantidad de Y,
@@ -696,6 +583,35 @@
 +'Columna 7 de la grilla (oculta): motivo del estado; se ve con doble clic.
 +Private Sub LimpiaGrilla()
 +    Dim i As Integer
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1: Chile (solo Z) grilla de 6 columnas ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        Grid1.Clear
++        Grid1.Rows = 1
++        Grid1.Cols = 6
++        Grid1.TextMatrix(0, 0) = "Local"
++        Grid1.TextMatrix(0, 1) = "Terminal"
++        Grid1.TextMatrix(0, 2) = "Fecha"
++        Grid1.TextMatrix(0, 3) = "Monto Total Z"
++        Grid1.TextMatrix(0, 4) = "Estado"
++        Grid1.TextMatrix(0, 5) = "Motivo"
++        Grid1.ColWidth(0) = 800
++        Grid1.ColWidth(1) = 900
++        Grid1.ColWidth(2) = 1200
++        Grid1.ColWidth(3) = 1700
++        Grid1.ColWidth(4) = 1400
++        Grid1.ColWidth(5) = 0               'motivo: oculto, se muestra con doble clic
++        For i = 0 To 5
++            Grid1.FixedAlignment(i) = 4      'encabezado centrado
++        Next i
++        Grid1.ColAlignment(0) = 4
++        Grid1.ColAlignment(1) = 4
++        Grid1.ColAlignment(2) = 4
++        Grid1.ColAlignment(3) = 7            'monto a la derecha
++        Grid1.ColAlignment(4) = 4
++        Call AjustaTamanoPais
++        Exit Sub
++    End If
++    '---FIN----
 +    Grid1.Clear
 +    Grid1.Rows = 1
 +    Grid1.Cols = 8
@@ -725,7 +641,31 @@
 +    Grid1.ColAlignment(4) = 7            'montos a la derecha
 +    Grid1.ColAlignment(5) = 7
 +    Grid1.ColAlignment(6) = 4
++    Call AjustaTamanoPais
 +End Sub
++
++'---INI---- xintec-nruz 25-11-2026: redimensiona form + grilla por pais ----
++Private Sub AjustaTamanoPais()
++    Dim i As Integer, suma As Long, anchoGrilla As Long, anchoCliente As Long
++    suma = 0
++    For i = 0 To Grid1.Cols - 1
++        suma = suma + Grid1.ColWidth(i)
++    Next i
++    anchoGrilla = suma + 450                        ' scrollbar vertical + bordes de celda
++    anchoCliente = Grid1.Left + anchoGrilla + 480   ' margen izq + grilla + margen der
++
++    Grid1.Width = anchoGrilla
++    Frame1.Width = anchoGrilla
++    'xintec-nruz 25-11-2026: frame angosto, Buscar/Cargar pasan debajo del textbox (lado a lado)
++    Command1.Left = Grid1.Left + 1920                ' "Buscar" alineado con el textbox
++    Command1.Top = 2400
++    Command4.Left = Command1.Left + Command1.Width + 120   ' "Cargar" al lado de "Buscar"
++    Command4.Top = 2400
++    Command3.Left = Grid1.Left + anchoGrilla - Command3.Width   ' "Salir" alineado a la derecha
++    Picture1.Left = Grid1.Left + anchoGrilla - 885              ' logo superior derecho pegado al borde
++    Me.Width = anchoCliente + (Me.Width - Me.ScaleWidth)        ' conserva el borde del formulario
++End Sub
++'---FIN----
 +
 +Private Sub CargaGrillaCsv(ByVal ruta As String)
 +    Dim nArch As Integer, linea As String
@@ -765,8 +705,8 @@
 +    Set cmd.ActiveConnection = Ado_Conn
 +    With cmd
 +        .CommandType = adCmdText
-+        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (Tottus: PKG_F8_CARGA_MASIVA_YZ_SFCL; antes PKG_F8_CARGA_MASIVA_YZ fijo)
-+        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ.prc_inicia(?, ?, ?, ?); END;"
++        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (Tottus: PKG_F8_CARGA_MASIVA_YZ_SFCL; antes PKG_F8_CARGA_MASIVA_YZ_FACO fijo)
++        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ_FACO.prc_inicia(?, ?, ?, ?); END;"
 +        .CommandText = "BEGIN " & PaqueteCargaYZ() & ".prc_inicia(?, ?, ?, ?); END;"
 +        .Parameters.Append .CreateParameter(, adVarChar, adParamInput, 20, Flg_Pais$)
 +        .Parameters.Append .CreateParameter(, adVarChar, adParamInput, 1000, Left(ruta, 1000))
@@ -784,9 +724,9 @@
 +    With cmd
 +        .CommandType = adCmdText
 +        'xintec-nruz 03-11-2026 FCDVT-14: multipais, el pais va primero (antes prc_inserta_linea(carga, linea, texto))
-+        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ.prc_inserta_linea(?, ?, ?); END;"
-+        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_CARGA_MASIVA_YZ fijo)
-+        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ.prc_inserta_linea(?, ?, ?, ?); END;"
++        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ_FACO.prc_inserta_linea(?, ?, ?); END;"
++        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_CARGA_MASIVA_YZ_FACO fijo)
++        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ_FACO.prc_inserta_linea(?, ?, ?, ?); END;"
 +        .CommandText = "BEGIN " & PaqueteCargaYZ() & ".prc_inserta_linea(?, ?, ?, ?); END;"
 +        .Parameters.Append .CreateParameter(, adVarChar, adParamInput, 20, Flg_Pais$)
 +        .Parameters.Append .CreateParameter(, adDouble, adParamInput, , mCarga)
@@ -811,9 +751,9 @@
 +    With cmd
 +        .CommandType = adCmdText
 +        'xintec-nruz 03-11-2026 FCDVT-14: multipais, el pais va primero (antes prc_procesa(carga, ok, err, lin))
-+        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ.prc_procesa(?, ?, ?, ?); END;"
-+        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_CARGA_MASIVA_YZ fijo)
-+        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ.prc_procesa(?, ?, ?, ?, ?); END;"
++        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ_FACO.prc_procesa(?, ?, ?, ?); END;"
++        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_CARGA_MASIVA_YZ_FACO fijo)
++        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ_FACO.prc_procesa(?, ?, ?, ?, ?); END;"
 +        .CommandText = "BEGIN " & PaqueteCargaYZ() & ".prc_procesa(?, ?, ?, ?, ?); END;"
 +        .Parameters.Append .CreateParameter(, adVarChar, adParamInput, 20, Flg_Pais$)
 +        .Parameters.Append .CreateParameter(, adDouble, adParamInput, , mCarga)
@@ -838,7 +778,7 @@
 +    lblLoad.Visible = False
 +    If Grid1.Rows = 1 Then
 +        'xintec-nruz 03-11-2026 FCDVT-14: tabla de log del pais (antes VTA_FACOCARGA_YZ_LOG fijo)
-+        MsgBox "Carga N° " & mCarga & ": el archivo no generó ningún resumen." & vbCrLf & _
++        MsgBox "Carga N°" & mCarga & ": el archivo no genero ningun resumen." & vbCrLf & _
 +               "Revise que el encabezado sea el de la plantilla (Exportar Excel)." & vbCrLf & _
 +               "Detalle en VTA_" & PrefijoCargaYZ() & "CARGA_YZ_LOG.", vbExclamation, Me.Caption
 +    Else
@@ -847,7 +787,7 @@
 +        MsgBox "Carga N° " & mCarga & vbCrLf & vbCrLf & _
 +               "Grupos cargados: " & vOk & vbCrLf & _
 +               "Grupos con error: " & vErr & vbCrLf & _
-+               "Líneas con error: " & vLinErr & vbCrLf & vbCrLf & _
++               "Lineas con error: " & vLinErr & vbCrLf & vbCrLf & _
 +               "Clic en una fila para ver el detalle del log." & vbCrLf & _
 +               "Detalle por fila y campo en VTA_" & PrefijoCargaYZ() & "CARGA_YZ_LOG.", _
 +               IIf(Val(vErr) > 0 Or Val(vLinErr) > 0, vbExclamation, vbInformation), Me.Caption
@@ -863,7 +803,7 @@
 +    Screen.MousePointer = vbDefault
 +    lblLoad.Visible = False
 +    If Not cmd Is Nothing Then Set cmd.ActiveConnection = Nothing
-+    'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_CARGA_MASIVA_YZ fijo)
++    'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_CARGA_MASIVA_YZ_FACO fijo)
 +    SystemMsg = "Problemas al validar el archivo en la base (" & PaqueteCargaYZ() & ", carga " & mCarga & ")"
 +    frmLogOraError.Show 1
 +    'Si el resumen alcanzo a crearse, muestra los grupos que quedaron PENDIENTE
@@ -876,22 +816,30 @@
 +End Function
 +
 +'---INI---- xintec-nruz 11-11-2026 FCDVT-10: carga masiva de Tottus (SFCL) con sus propios packages ----
-+'Package de Buscar del pais: FACO usa PKG_F8_CARGA_MASIVA_YZ y Tottus PKG_F8_CARGA_MASIVA_YZ_SFCL (mismas firmas)
++'Package de Buscar del pais: FACO usa PKG_F8_CARGA_MASIVA_YZ_FACO y Tottus PKG_F8_CARGA_MASIVA_YZ_SFCL (mismas firmas)
 +Private Function PaqueteCargaYZ() As String
-+    If Flg_Pais$ = "SFCL" Then
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1: Chile (solo Z) usa su propio package ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        PaqueteCargaYZ = "PKG_F8_CARGA_MASIVA_Z"
++    ElseIf Flg_Pais$ = "SFCL" Then
 +        PaqueteCargaYZ = "PKG_F8_CARGA_MASIVA_YZ_SFCL"
 +    Else
-+        PaqueteCargaYZ = "PKG_F8_CARGA_MASIVA_YZ"
++        PaqueteCargaYZ = "PKG_F8_CARGA_MASIVA_YZ_FACO"
 +    End If
++    '---FIN----
 +End Function
 +
-+'Package de Cargar del pais: FACO usa PKG_F8_GRABA_MASIVA_YZ y Tottus PKG_F8_GRABA_MASIVA_YZ_SFCL (mismas firmas)
++'Package de Cargar del pais: FACO usa PKG_F8_GRABA_MASIVA_YZ_FACO y Tottus PKG_F8_GRABA_MASIVA_YZ_SFCL (mismas firmas)
 +Private Function PaqueteGrabaYZ() As String
-+    If Flg_Pais$ = "SFCL" Then
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1: Chile (solo Z) usa su propio package ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        PaqueteGrabaYZ = "PKG_F8_GRABA_MASIVA_Z"
++    ElseIf Flg_Pais$ = "SFCL" Then
 +        PaqueteGrabaYZ = "PKG_F8_GRABA_MASIVA_YZ_SFCL"
 +    Else
-+        PaqueteGrabaYZ = "PKG_F8_GRABA_MASIVA_YZ"
++        PaqueteGrabaYZ = "PKG_F8_GRABA_MASIVA_YZ_FACO"
 +    End If
++    '---FIN----
 +End Function
 +
 +'Encabezado del CSV leido de la base (Tottus: conceptos de VTA_PAINT_Z). Vacio si no se pudo leer.
@@ -932,7 +880,7 @@
 +                       "where vta_localiz = '" & Flg_Pais$ & "' " & _
 +                       "and upper(trim(vta_cmp_asoc)) = '" & UCase(Replace(vColumna, "'", "")) & "'")
 +    If Not Consulta.EOF Then
-+        If Not IsNull(Consulta!glosa) Then GlosaPaintZ = Trim(Consulta!glosa)
++        If Not IsNull(Consulta!Glosa) Then GlosaPaintZ = Trim(Consulta!Glosa)
 +    End If
 +    Set Consulta.ActiveConnection = Nothing
 +    Exit Function
@@ -980,6 +928,39 @@
 +        .CursorType = adOpenForwardOnly
 +        .LockType = adLockReadOnly
 +    End With
++    '---INI---- xintec-nruz 23-11-2026 FCDVT-1: Chile (solo Z) lee VTA_CARGA_Z_RES (6 columnas) ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        sq = "select res_local, res_terminal, to_char(res_fecha, 'dd-mm-yyyy') fecha, " & _
++             "       nvl(res_total_z, 0) total_z, res_estado, res_mensaje " & _
++             "from   vta_carga_z_res " & _
++             "where  res_carga = " & CStr(vCarga) & " " & _
++             "order by res_fecha, res_local, res_terminal"
++        On Error GoTo oraerror
++        Call Consulta.Open(sq)
++        Do While Not Consulta.EOF
++            Grid1.AddItem Consulta!res_local & vbTab & Consulta!res_terminal & vbTab & Consulta!fecha & vbTab & _
++                          Format(Consulta!total_z, gFormat) & vbTab & Consulta!res_estado & vbTab & _
++                          IIf(IsNull(Consulta!res_mensaje), "", Consulta!res_mensaje)
++            If Consulta!res_estado <> "CARGADO" Then
++                Grid1.row = Grid1.Rows - 1
++                For c = 0 To 4
++                    Grid1.col = c
++                    If Consulta!res_estado = "ERROR" Then
++                        Grid1.CellBackColor = &HFF
++                        Grid1.CellForeColor = &H80000005
++                    ElseIf Consulta!res_estado = "GRABADO" Then
++                        Grid1.CellBackColor = &HA4E8CB
++                    Else
++                        Grid1.CellBackColor = &H80FFFF
++                    End If
++                Next c
++            End If
++            Consulta.MoveNext
++        Loop
++        Set Consulta.ActiveConnection = Nothing
++        Exit Sub
++    End If
++    '---FIN----
 +    'sq = "select res_local, res_terminal, to_char(res_fecha, 'dd-mm-yyyy') fecha, res_cant_y, " & _
 +    '     "       nvl(res_total_y, 0) total_y, nvl(res_total_z, 0) total_z, res_estado, res_mensaje " & _
 +    '     "from   vta_" & Flg_Pais$ & "carga_yz_res " & _
@@ -1021,7 +1002,7 @@
 +    Exit Sub
 +oraerror:
 +    Set Consulta.ActiveConnection = Nothing
-+    SystemMsg = "Problemas de comunicación con servidor al leer el resumen de la carga " & CStr(vCarga)
++    SystemMsg = "Problemas de comunicacion con servidor al leer el resumen de la carga " & CStr(vCarga)
 +    frmLogOraError.Show 1
 +End Sub
 +
@@ -1037,13 +1018,14 @@
 +    '       "Estado: " & Grid1.TextMatrix(Grid1.Row, 6) & vbCrLf & _
 +    '       Grid1.TextMatrix(Grid1.Row, 7), vbInformation, Me.Caption
 +    If mCarga <= 0 Then Exit Sub
++    'xintec-nruz 24-11-2026 FCDVT-1: columnas de estado/motivo segun pais (CHI = 6 columnas)
 +    Call Form175.MuestraLog(mCarga, Grid1.TextMatrix(Grid1.row, 2), Grid1.TextMatrix(Grid1.row, 0), _
-+                            Grid1.TextMatrix(Grid1.row, 1), Grid1.TextMatrix(Grid1.row, 6), _
-+                            Grid1.TextMatrix(Grid1.row, 7))
++                            Grid1.TextMatrix(Grid1.row, 1), Grid1.TextMatrix(Grid1.row, Grid1.Cols - 2), _
++                            Grid1.TextMatrix(Grid1.row, Grid1.Cols - 1))
 +End Sub
 +
 +'---INI---- xintec-nruz 04-11-2026 FCDVT-14: boton Cargar ----
-+'Graba los grupos CARGADO de la carga (mCarga) con PKG_F8_GRABA_MASIVA_YZ.prc_graba:
++'Graba los grupos CARGADO de la carga (mCarga) con PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba:
 +'libvta 'F8'/99 + zzz (+ termstat -1 si falta) para la Z y libvta 'Y' + zzz + termstaty -1
 +'para cada Y. REEMPLAZA la Z y las Y que el terminal-dia ya tenga (como Form19). El package
 +'hace commit por grupo: un grupo que falla queda en ERROR con el motivo y no deja nada a medias.
@@ -1058,7 +1040,7 @@
 +    End If
 +    nCargados = 0
 +    For r = 1 To Grid1.Rows - 1
-+        If Grid1.TextMatrix(r, 6) = "CARGADO" Then nCargados = nCargados + 1
++        If Grid1.TextMatrix(r, Grid1.Cols - 2) = "CARGADO" Then nCargados = nCargados + 1   'xintec-nruz 24-11-2026 FCDVT-1: col. estado segun pais (CHI = 6 columnas)
 +    Next r
 +    If nCargados = 0 Then
 +        MsgBox "La carga N° " & mCarga & " no tiene grupos CARGADO para grabar.", vbExclamation, Me.Caption
@@ -1067,15 +1049,15 @@
 +    End If
 +    'xintec-nruz 11-11-2026 FCDVT-10: en Tottus (SFCL) el aviso incluye MODIFICAR
 +    'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia: el mismo aviso que FACO (antes en SFCL con Y1 y MODIFICAR)
-+    'If MsgBox("Se grabarán " & nCargados & " cierre(s) de terminal (Z y sus Y) de la carga N° " & mCarga & "." & vbCrLf & vbCrLf & _
-+              'IIf(Flg_Pais$ = "SFCL", "INGRESAR: si un terminal ya tiene la Z o cierres Y ese día, se REEMPLAZAN por los del archivo (sin Y en el archivo, se crea la Y1)." & vbCrLf & "MODIFICAR: solo cambian los montos informados.", _
-+                  '"Si un terminal ya tiene la Z o cierres Y ese día, se REEMPLAZAN por los del archivo.") & vbCrLf & _
++    'If MsgBox("Se grabarï¿½n " & nCargados & " cierre(s) de terminal (Z y sus Y) de la carga Nï¿½ " & mCarga & "." & vbCrLf & vbCrLf & _
++              'IIf(Flg_Pais$ = "SFCL", "INGRESAR: si un terminal ya tiene la Z o cierres Y ese dï¿½a, se REEMPLAZAN por los del archivo (sin Y en el archivo, se crea la Y1)." & vbCrLf & "MODIFICAR: solo cambian los montos informados.", _
++                  '"Si un terminal ya tiene la Z o cierres Y ese dï¿½a, se REEMPLAZAN por los del archivo.") & vbCrLf & _
 +              '"Los grupos con error no se graban." & vbCrLf & vbCrLf & _
-+              '"¿Desea continuar?", vbQuestion + vbYesNo + vbDefaultButton2, Me.Caption) <> vbYes Then
-+    If MsgBox("Se grabarán " & nCargados & " cierre(s) de terminal (Z y sus Y) de la carga N° " & mCarga & "." & vbCrLf & vbCrLf & _
-+              "Si un terminal ya tiene la Z o cierres Y ese día, se REEMPLAZAN por los del archivo." & vbCrLf & _
++              '"ï¿½Desea continuar?", vbQuestion + vbYesNo + vbDefaultButton2, Me.Caption) <> vbYes Then
++    If MsgBox("Se grabaron " & nCargados & " cierre(s) de terminal (Z y sus Y) de la carga N° " & mCarga & "." & vbCrLf & vbCrLf & _
++              "Si un terminal ya tiene la Z o cierres Y ese dï¿½a, se REEMPLAZAN por los del archivo." & vbCrLf & _
 +              "Los grupos con error no se graban." & vbCrLf & vbCrLf & _
-+              "¿Desea continuar?", vbQuestion + vbYesNo + vbDefaultButton2, Me.Caption) <> vbYes Then
++              "ï¿½Desea continuar?", vbQuestion + vbYesNo + vbDefaultButton2, Me.Caption) <> vbYes Then
 +        Exit Sub
 +    End If
 +
@@ -1088,10 +1070,10 @@
 +    Set cmd.ActiveConnection = Ado_Conn
 +    With cmd
 +        .CommandType = adCmdText
-+        'xintec-nruz 04-11-2026 FCDVT-14: grabado en package propio (antes PKG_F8_CARGA_MASIVA_YZ.prc_graba)
-+        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ.prc_graba(?, ?, ?, ?, ?); END;"
-+        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (Tottus: PKG_F8_GRABA_MASIVA_YZ_SFCL; antes PKG_F8_GRABA_MASIVA_YZ fijo)
-+        '.CommandText = "BEGIN PKG_F8_GRABA_MASIVA_YZ.prc_graba(?, ?, ?, ?, ?); END;"
++        'xintec-nruz 04-11-2026 FCDVT-14: grabado en package propio (antes PKG_F8_CARGA_MASIVA_YZ_FACO.prc_graba)
++        '.CommandText = "BEGIN PKG_F8_CARGA_MASIVA_YZ_FACO.prc_graba(?, ?, ?, ?, ?); END;"
++        'xintec-nruz 11-11-2026 FCDVT-10: package del pais (Tottus: PKG_F8_GRABA_MASIVA_YZ_SFCL; antes PKG_F8_GRABA_MASIVA_YZ_FACO fijo)
++        '.CommandText = "BEGIN PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba(?, ?, ?, ?, ?); END;"
 +        .CommandText = "BEGIN " & PaqueteGrabaYZ() & ".prc_graba(?, ?, ?, ?, ?); END;"
 +        .Parameters.Append .CreateParameter(, adVarChar, adParamInput, 20, Flg_Pais$)
 +        .Parameters.Append .CreateParameter(, adDouble, adParamInput, , mCarga)
@@ -1109,7 +1091,7 @@
 +    Command4.Enabled = False
 +    Screen.MousePointer = vbDefault
 +    lblLoad.Visible = False
-+    MsgBox "Carga N° " & mCarga & vbCrLf & vbCrLf & _
++    MsgBox "Carga Nï¿½ " & mCarga & vbCrLf & vbCrLf & _
 +           "Grupos grabados: " & vOk & vbCrLf & _
 +           "Grupos no grabados: " & vErr & vbCrLf & vbCrLf & _
 +           "Clic en una fila para ver el detalle del log.", _
@@ -1119,14 +1101,12 @@
 +    Screen.MousePointer = vbDefault
 +    lblLoad.Visible = False
 +    If Not cmd Is Nothing Then Set cmd.ActiveConnection = Nothing
-+    'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_GRABA_MASIVA_YZ fijo)
++    'xintec-nruz 11-11-2026 FCDVT-10: package del pais (antes PKG_F8_GRABA_MASIVA_YZ_FACO fijo)
 +    SystemMsg = "Problemas al grabar los cierres en la base (" & PaqueteGrabaYZ() & ".prc_graba, carga " & mCarga & ")"
 +    frmLogOraError.Show 1
 +    'Muestra como quedo cada grupo (los ya grabados quedan GRABADO)
 +    Call LlenaGrillaResumen(mCarga)
 +End Sub
-+'---FIN---- xintec-nruz 04-11-2026 FCDVT-14: boton Cargar ----
-+'---FIN----
 +
 +'---INI---- xintec-nruz 20-10-2026 FSCC-12901: PRUEBA cierre diario desde Salir (temporal) ----
 +'Mientras no se programe nhal1, Salir ejecuta PKG_F8_CIERRE_DIARIO para FACO con la fecha

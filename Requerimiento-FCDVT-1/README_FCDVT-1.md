@@ -1,0 +1,97 @@
+# FCDVT-1 — HU-02 Ingreso masivo de cierres de caja F8 — Falabella Chile
+
+Documentación de análisis y diseño para que **otro agente (Claude Code) implemente** el requerimiento:
+scripts SQL en `sql/FCDVT-1/` y cambios VB6 en `FTEPROD/`.
+
+> **Estado de estos documentos:** escritos el 23-11-2026 leyendo el fuente VB6 en disco y los
+> adjuntos del ticket. **No se creó ni modificó ningún objeto de base de datos ni archivo `.frm/.bas/.vbp`.**
+> **No se ejecutó ninguna consulta**: el agente no tiene conexión a la base (sin VPN, `sqlplus` fuera del
+> PATH) y por regla del proyecto no ejecuta DDL/DML. Los datos duros que faltan se obtienen con
+> `11_SELECTS_VERIFICACION.sql` (solo lectura, lo corre el usuario).
+
+---
+
+## 1. Qué pide el ticket
+
+`FCDVT-1.doc` (export Jira, creado 07-10-2026, actualizado 16-11-2026, *Ready for Dev*, 8 story points,
+sprint FCDVT Sprint 3, informador `ext_lcalderonn`, asignado `ext_nruz`):
+
+- **Padre:** `FSCC-13183` [SCCFIN] Mejoras Legado F8 y Control de Ventas.
+- **Historia:** cargar y corregir **en forma masiva** los cierres Z desde un archivo, sin digitarlos uno a uno.
+- **Alcance por negocio (BPMN y DF):** HU-02 **Falabella Chile: solo Z**; HU-03 Tottus Chile: Z e Y;
+  HU-04 Falabella Colombia: Z e Y. **Este ticket es solo Falabella Chile (solo Z).**
+- **Subtareas** (todas “Tareas por hacer” al 16-11): FCDVT-2 (02.1 validar estructura), FCDVT-3 (02.2
+  validar cada cierre), FCDVT-4 (02.3 ingresar masivo), FCDVT-5 (02.4 modificar masivo), FCDVT-6
+  (02.5 cuadratura, **tachada** en el `.doc`), FCDVT-7 (02.6 reporte de errores), FCDVT-8 (02.7 log de
+  cargas), FCDVT-9 (02.8 identificar cierres de la carga masiva).
+- **Pantallas involucradas en el ticket:** Form7, Form26, **Form19** (ingreso de cierres de terminal),
+  Form78, Form33, y **Form171** (Carga Masiva de Compensaciones) como **patrón de referencia**.
+- **Tablas listadas:** `VTA_LIBVTA`, `VTA_ZZZ`, `VTA_ESTATUS`, `VTA_TERMSTAT`, `VTA_PAINT_Z`
+  (mapeo de conceptos), `VTA_LOG_ING_ZLV` (log existente de ingreso de Z).
+- **Actor:** analista de Control de Venta o Tesorería de Falabella Chile.
+- **Marca de auditoría:** los cierres cargados quedan identificados con el usuario **`C_MASIVA`**.
+
+### Adjuntos del ticket (en esta carpeta)
+
+| Archivo | Qué aporta |
+|---|---|
+| `FCDVT-1.doc` | Export HTML de Jira: historia, criterios de aceptación, subtareas, tablas |
+| `DF-SCC-vf_24.03.2025 Ingreso Cierre de caja F8 (3) (1).xlsx` | Documento funcional (DF): antecedentes, criterios, y la **propuesta de plantilla por negocio** (lista de conceptos de Falabella Chile) |
+| `DF-SCC-vf_24.03.2025 Ingreso Cierre de caja F8.numbers` | Mismo DF en formato Numbers (no legible sin iWork) |
+| `Mapa BPMN – Carga masiva de cierres (2).html` | Mapa interactivo: AS-IS y TO-BE de HU-02/03/04, tabla comparativa y **decisiones pendientes** |
+| `image-20261013-190854.png` | Imagen del ticket: división de la historia padre en HU-02/03/04 |
+| `Form174.png` | Captura de `Form174` (pantalla de carga masiva Y/Z de FCDVT-14), referencia visual |
+
+---
+
+## 2. Documentos de esta carpeta y en qué orden leerlos
+
+| # | Archivo | Para qué |
+|---|---|---|
+| 1 | `01_ALCANCE_Y_REGLAS_NEGOCIO.md` | Qué entra y qué no, criterios de aceptación, reglas de negocio y las decisiones que hay que confirmar |
+| 2 | `02_ESTADO_ACTUAL_CODIGO.md` | **AS-IS verificado línea por línea**: cómo graba hoy una Z el ingreso manual (`Form19`) y qué se puede reutilizar de `Form174/175` (FCDVT-14) |
+| 3 | `03_MAPA_PAIS_PREFIJO_Y_PERFILES.md` | `Flg_Pais$`/`PAIS$`, prefijo de tablas, Chile = `CHI` sin prefijo, `Form87` y el perfil con que se prueba |
+| 4 | `04_DISENO_FUNCIONAL_PANTALLA.md` | Pantalla propuesta, flujo Buscar/Cargar/Log, plantilla CSV/XLSX, columnas y mensajes |
+| 5 | `05_DISENO_TECNICO_BD.md` | Modelo de tablas, packages, firmas, transacción y reglas de grabado, columna por columna |
+| 6 | `06_PLAN_SCRIPTS_SQL.md` | Lista ordenada de scripts que hay que escribir, con precondiciones y convenciones |
+| 7 | `07_PLAN_FORMULARIOS_VB6.md` | Archivos a tocar/crear, marcas, respaldos, `.vbp`, `.frx`, `Cambios\`, manifiestos, `Gversion` |
+| 8 | `08_PLAN_PRUEBAS.md` | Casos por subtarea, datos de prueba, regresión y criterios de aceptación |
+| 9 | `09_RIESGOS_Y_PENDIENTES.md` | Decisiones abiertas, riesgos técnicos y cosas que **no** se deben tocar |
+| 10 | `10_HANDOFF_CLAUDE_CODE.md` | Traspaso: reglas del repo, orden de trabajo, checklist de aceptación |
+| 11 | `11_SELECTS_VERIFICACION.sql` | Consultas **de solo lectura** para confirmar los datos que faltan (no instala nada) |
+
+Regla de lectura: **`02` y `03` son hechos verificados**; todo lo que en `04`/`05` está marcado
+`PROPUESTA` es diseño a confirmar con el usuario antes de escribir código.
+
+---
+
+## 3. Resumen ejecutivo del análisis
+
+1. **Chile es `CHI` sin prefijo de tablas.** Todas las tablas de Falabella Chile se usan sin prefijo
+   (`VTA_LIBVTA`, `VTA_ZZZ`, `VTA_TERMSTAT`, `VTA_ESTATUS`, `VTA_TERMINALES`, `VTA_TEC_SEC`), y
+   `VTA_PAINT_Z` se filtra por `vta_localiz = 'CHI'`. Ver `03`.
+2. **El ingreso manual de una Z ya está resuelto en `Form19`** y la carga masiva debe replicarlo:
+   DELETE de la Z anterior → INSERT `LIBVTA` (F8/99) → INSERT `ZZZ` (una columna por concepto de
+   `VTA_PAINT_Z`) → INSERT `TERMSTAT` (-1) → `UPDATE ZZZ.rec_mdiferenciaz` + `UPDATE ESTATUS.vta_strecauda`.
+   Ningún paso usa transacción. Ver `02`.
+3. **Ya existe una implementación muy cercana**: `Form174` + `Form175` + `PKG_F8_CARGA_MASIVA_YZ` /
+   `PKG_F8_GRABA_MASIVA_YZ` (FCDVT-14, FACO) y sus gemelos `_SFCL` (FCDVT-10). El patrón
+   Buscar → validar en base → Cargar → log está probado y **sus tablas ya contemplan a Chile sin prefijo**
+   (`PrefijoCargaYZ()` devuelve `""` para `CHI`, y `Form175` ya lee `VTA_CARGA_YZ_LOG`).
+4. **La diferencia principal con FACO/SFCL**: Chile **no tiene Y**, no genera `TERMSTATY` y
+   **no bloquea por descuadre** en el ingreso manual (solo guarda la diferencia). El ticket, en cambio,
+   pide **rechazar** la fila descuadrada (DEC-023 del BPMN). Ver `01` §5.
+5. **Dos huecos que la carga masiva no puede dejar abiertos** y que el diseño propone cerrar:
+   - el `DELETE` de `Form19` **no borra la fila de `ZZZ`** del cierre reemplazado (basura acumulada);
+   - el ingreso manual **no deja rastro del usuario** salvo `TERMSTAT.ter_cerradopor` (que solo se crea si
+     falta la fila del día).
+
+---
+
+## 4. Lo que **no** hace este paquete de documentos
+
+- No crea ni altera objetos Oracle (tablas, secuencias, packages, menús, grants).
+- No modifica `Form19`, `Form174`, `MDIForm1` ni ningún `.frm/.bas/.vbp`.
+- No regenera manifiestos ni copia nada a `Cambios\` (eso se hace cuando exista el cambio real).
+- No reemplaza la revisión de negocio: las decisiones de `09_RIESGOS_Y_PENDIENTES.md` §2 las tiene que
+  confirmar el usuario antes de que Claude Code escriba los scripts.

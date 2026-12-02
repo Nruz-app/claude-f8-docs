@@ -1,0 +1,21 @@
+# MANIFIESTO FCDVT-27 - estado congelado: cambiar fecha contable previo al envio (Falabella Chile, Form159 + PKG_F8_CAMBIA_FECHA_CONTABLE)
+# Fecha: 2026-12-01. Form159: boton Actualiza Fecha en POR ENVIAR + CON ERROR EN SAP, perfiles ADM(9) y CTRCAJACENTRAL(-14), solo compensaciones (COMPENSA). POR ENVIAR: guarda la fecha corregida en VTA_CAMBIO_FECHA_CONTABLE (clave a_numero_paquete) y Form159 la aplica al enviar (override). CON ERROR EN SAP: actualiza sap_enviados_fr. HU-08.3 (periodo cerrado) y HU-08.4 (auditoria) NO se implementan por decision. Sin compilar.
+# Verificar desde la raiz del repo doc (Git Bash): grep -v '^#' MANIFIESTO_FCDVT-27.md5 | md5sum -c  (en esta copia el repo doc no esta bajo docs/: quitar el prefijo docs/ y resolver FTEPROD/ como ../../FTEPROD/)
+# Convencion: MD5 crudo del disco (Get-FileHash) para todo; texto con CRLF, binarios (.frx/.png/.doc) crudos.
+# Nota: docs/Cambios/README.md y docs/Cambios/MANIFIESTO.md5 tambien cambian por la replicacion de Form159.
+d6de7c53cdf293e1e12e62e9a711802e *FTEPROD/Form159.frm
+5a9bfc208cb39c15d1434221d2573422 *docs/README_FCDVT-27.md
+d716f48c9b0519e57cced5c7140a5d19 *docs/sql/FCDVT-27/00_prechecks.sql
+f69ceb7ef93a5ead5f934a9a79a524fb *docs/sql/FCDVT-27/00_LEEME.md
+ff8e8286bd66711d7cde3ff2f7c93110 *docs/sql/FCDVT-27/01_tabla_cambio_fecha_contable.sql
+9de996c7c76ac6eb1a8f59bafb19a694 *docs/sql/FCDVT-27/02_pkg_f8_cambia_fecha_contable_spec.sql
+db5a25309ae533ad2a8b03907e8ad8a4 *docs/sql/FCDVT-27/03_pkg_f8_cambia_fecha_contable_body.sql
+5e0ceaccc2e3a3a10b5e1b96a2be3bed *docs/sql/FCDVT-27/04_grants_sinonimos.sql
+f2054c90fbc11a4c2232fc1bbe7c1a2a *docs/sql/FCDVT-27/05_pruebas.sql
+2aba71424914c5485b610f1969b820eb *docs/sql/FCDVT-27/99_rollback.sql
+5c6000bd9610bfeb33f59f9056e63065 *docs/sql/FCDVT-27/INSTALAR.sql
+05dd498884c674f83980c9fb05f35713 *docs/Cambios/README.md
+92efcda5981216a32742a8bee8cf3bf1 *docs/Cambios/MANIFIESTO.md5
+d6de7c53cdf293e1e12e62e9a711802e *docs/Cambios/archivos/Form159.frm
+2085ea4112222392da1ebc26c523fa4b *docs/Cambios/PROD/Form159.frm
+9871948a946391d69af9efafc37d0131 *docs/Cambios/diffs/Form159.frm.diff

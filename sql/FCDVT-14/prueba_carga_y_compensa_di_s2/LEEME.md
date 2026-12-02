@@ -9,11 +9,11 @@ Modelo del 19-10-2026: la carga de sobres **no cierra la Y**. Por cada caja carg
 - la DI lleva la observación `COMPENSACION AUTOMATICA DI`;
 - la caja queda **Pendiente** (el cierre diario `PKG_F8_CIERRE_DIARIO`, o el cierre con CC, cierra las de Dif. Real 0).
 
-Y el modelo de FCDVT-14: **Cargar** (`PKG_F8_GRABA_MASIVA_YZ`) graba la Z (libvta `F8`/99 + zzz + termstat −1 si falta) y la Y (libvta `Y`/1 + zzz + **termstaty −1** con glosa `CARGA MASIVA DE CIERRE Y - CARGA <n>`), con cada campo en su columna. Tampoco cierra nada: la Y queda en estado −1, apta para que Form133 la evalúe. **OJO: Cargar REEMPLAZA** la Z y las Y de cada terminal-día, por eso el día tiene que estar limpio (py0).
+Y el modelo de FCDVT-14: **Cargar** (`PKG_F8_GRABA_MASIVA_YZ_FACO`) graba la Z (libvta `F8`/99 + zzz + termstat −1 si falta) y la Y (libvta `Y`/1 + zzz + **termstaty −1** con glosa `CARGA MASIVA DE CIERRE Y - CARGA <n>`), con cada campo en su columna. Tampoco cierra nada: la Y queda en estado −1, apta para que Form133 la evalúe. **OJO: Cargar REEMPLAZA** la Z y las Y de cada terminal-día, por eso el día tiene que estar limpio (py0).
 
 ## Requisitos (iguales a la sesión 1)
 
-- en test, `PKG_F8_CARGA_MASIVA_YZ`, `PKG_F8_GRABA_MASIVA_YZ` y `PKG_F8_COMPENSA_DI_CARGA` instalados y funcionando (los tres se validan en py0);
+- en test, `PKG_F8_CARGA_MASIVA_YZ_FACO`, `PKG_F8_GRABA_MASIVA_YZ_FACO` y `PKG_F8_COMPENSA_DI_CARGA` instalados y funcionando (los tres se validan en py0);
 - permiso 460 (`Ingreso de cierre de terminal Y masivo`) para el perfil del usuario de prueba, y el exe compilado con los cambios del exe de la sesión 1: no hay que recompilar nada para esta fecha;
 - **`Form174` no se cambió para esta fecha**: el botón Salir sigue con `vFechaPrueba = "20261102"` (sesiones 7 a 10 de FSCC-12901). Por eso **el cierre se hace con CC** ("Cerrar Terminal", ver la sección de cierre) y **no hay que presionar Salir durante la prueba** (actuaría sobre las sesiones 7 a 10). Para cerrar el 28-10 con Salir habría que cambiar `vFechaPrueba` a `"20261028"` en `FTEPROD/Form174.frm` (con respaldo `.bak`) y recompilar, como siempre.
 
@@ -82,7 +82,7 @@ Para verificar el cierre: CC (5/1, 5/2 y 5/4 `Cerrado`; 5/3 `Pendiente`) y py2 c
 Igual que en la sesión 1 (ver `../prueba_carga_y_compensa_di/LEEME.md`), con la fecha cambiada:
 
 - **No aparece la carga masiva en el botón Y:** falta el permiso 460 para el perfil (py0 consulta 3) o el exe no tiene la rama 460 de `MDIForm1`.
-- **`Buscar`/`Cargar` da error de Oracle:** falta instalar `PKG_F8_CARGA_MASIVA_YZ` o `PKG_F8_GRABA_MASIVA_YZ`; correr `../INSTALAR.sql`.
+- **`Buscar`/`Cargar` da error de Oracle:** falta instalar `PKG_F8_CARGA_MASIVA_YZ_FACO` o `PKG_F8_GRABA_MASIVA_YZ_FACO`; correr `../INSTALAR.sql`.
 - **Grupo en `ERROR` por cuadratura o montos:** releer el CSV (56 columnas, `;`, montos enteros); el motivo está en la grilla y en `VTA_FACOCARGA_YZ_LOG`.
 - **`Cargar` ERROR "tiene cierre(s) Y cerrado(s)" o "no se reemplaza":** alguna Y o Z del día está cerrada; py0 consultas 5 y 6 lo muestran antes.
 - **No aparece el mensaje de compensación:** el exe no tiene el `Form133` con `EjecutaCompensaDIFACO`, o la carga insertó 0 sobres ("Ya existen los registros": py0 consultas 7).

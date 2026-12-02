@@ -2,7 +2,7 @@
 -- FCDVT-259 - pruebas/d00: prechecks de SOLO LECTURA
 -- xintec-nruz 16-11-2026 (antes FCDVT-14/pruebas_descargar, Descargar Excel)
 --
--- Antes de probar Exportar de Form176 (PKG_F8_EXPORTA_MASIVA_YZ, pasos
+-- Antes de probar Exportar de Form176 (PKG_F8_EXPORTA_MASIVA_YZ_FACO, pasos
 -- 02 / 03) con los datos de esta carpeta:
 --   - 27-10-2026, local 5, terminales 1 a 3: dia CON cierres (d01 los carga);
 --   - 28-10-2026, local 5: dia SIN cierres.
@@ -52,14 +52,14 @@ select 'Y', to_char(ter_fecha, 'dd-mm-yyyy'), ter_terminal, ter_cierrey, ter_est
 prompt === 4. Packages (ESPERADO: los tres con PACKAGE y PACKAGE BODY VALID)
 select object_name, object_type, status
   from user_objects
- where object_name in ('PKG_F8_CARGA_MASIVA_YZ', 'PKG_F8_GRABA_MASIVA_YZ', 'PKG_F8_EXPORTA_MASIVA_YZ')
+ where object_name in ('PKG_F8_CARGA_MASIVA_YZ_FACO', 'PKG_F8_GRABA_MASIVA_YZ_FACO', 'PKG_F8_EXPORTA_MASIVA_YZ_FACO')
  order by 1, 2;
 
 prompt === 5. Errores de compilacion (ESPERADO: ninguna fila)
 select name, type, line, position, text
   from user_errors
- where name = 'PKG_F8_EXPORTA_MASIVA_YZ'
+ where name = 'PKG_F8_EXPORTA_MASIVA_YZ_FACO'
  order by type, sequence;
 
 prompt === 6. El package responde (ESPERADO: el encabezado de 56 columnas que empieza con FECHA;LOCAL;TERMINAL)
-select PKG_F8_EXPORTA_MASIVA_YZ.fn_encabezado encabezado from dual;
+select PKG_F8_EXPORTA_MASIVA_YZ_FACO.fn_encabezado encabezado from dual;

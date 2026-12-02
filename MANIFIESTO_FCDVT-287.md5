@@ -1,0 +1,49 @@
+# MANIFIESTO FCDVT-287 - estado congelado: Exportar los cierres Y y Z de Tottus Chile (SFCL) (Form176, permiso 461, PKG_F8_EXPORTA_MASIVA_YZ_SFCL en docs/sql/FCDVT-287)
+# Fecha: 2026-11-30. Form176 + MDIForm1 (EXPYZ/461) habilitados tambien para Tottus Chile (SFCL); scripts docs/sql/FCDVT-287 (00-05, 99, INSTALAR, pruebas) nuevos. Sin compilar ni ejecutar en la base.
+# Verificar desde la raiz del repo doc (Git Bash): grep -v '^#' docs/MANIFIESTO_FCDVT-287.md5 | md5sum -c  (en esta copia el repo doc no esta bajo docs/: quitar el prefijo docs/ y resolver FTEPROD/ como ../../FTEPROD/)
+# Convencion (igual que FCDVT-259): MD5 crudo del disco (Get-FileHash) para todo; texto con CRLF, binarios (.frx/.png/.doc) crudos.
+# 2026-11-30: docs/Cambios sincronizado completo desde FTEPROD (Form174/Form175 al dia con FCDVT-1 CHI y AjustaTamanoPais; Form176/MDIForm1 con FCDVT-287). El permiso 461 de SFCL va SOLO junto con el exe nuevo (con el exe anterior corta la carga de los permisos siguientes).
+# 2026-12-01: FCDVT-285 (boton Z de Chile) agrega el primer ButtonMenu INGZ "Ingreso de Cierres Z" a MDIForm1. Se recalculan FTEPROD/MDIForm1.frm, docs/Cambios/archivos/MDIForm1.frm, docs/Cambios/diffs/MDIForm1.frm.diff, docs/Cambios/README.md y docs/Cambios/MANIFIESTO.md5.
+daed396fe26195db4deb32c74ba95b50 *FTEPROD/Form176.frm
+b14ace09afc0e646ad59be9907a69116 *FTEPROD/Form176.frm.bak_FCDVT-287
+cc816b30965b9897e284bdf47ef0e79c *FTEPROD/Form176.frx
+a7921aa0b983512357bcb5ab56af71a0 *FTEPROD/MDIForm1.frm
+03d1117efb07b75ea71a190cf0dfd945 *FTEPROD/MDIForm1.frm.bak_FCDVT-287
+5dc1e839b3153014247ee4c8e822b7a3 *FTEPROD/MDIForm1.frx
+d06e5ba9f32460c930351560ee221365 *FTEPROD/Form174.frm
+cc816b30965b9897e284bdf47ef0e79c *FTEPROD/Form174.frx
+c3d0ba87cb6034bf5e800b94e0d8e89f *FTEPROD/Form175.frm
+cc816b30965b9897e284bdf47ef0e79c *FTEPROD/Form175.frx
+23ac6b1ffc2e53db7653314fe48a9544 *docs/README_FCDVT-287.md
+14e5aa2c6c9cddc7487eb0f14a9048bc *docs/CATALOGO_FORMULARIOS.md
+dfa1c9d7368a1a365fb9e98d46e2e8b2 *docs/sql/CLAUDE.md
+14abbd6eb15d56ad4bbd001ef870894a *docs/sql/FCDVT-287/00_LEEME.md
+fafa5051d58621f58f4dd55242b7c580 *docs/sql/FCDVT-287/00_prechecks.sql
+5b89364047e62aabda2f75542dc1e8a7 *docs/sql/FCDVT-287/01_menu_exporta_yz_sfcl.sql
+5ec053d829135864590203855dadbd38 *docs/sql/FCDVT-287/02_pkg_f8_exporta_masiva_yz_sfcl_spec.sql
+fbcdc1389519aaf81e8d5d0830ec0934 *docs/sql/FCDVT-287/03_pkg_f8_exporta_masiva_yz_sfcl_body.sql
+7271fe07a097a3300630513d0eff5e6b *docs/sql/FCDVT-287/04_grants_sinonimos.sql
+fbfb9fdc4fad95bbb007c84dc65b2e65 *docs/sql/FCDVT-287/05_pruebas.sql
+ee442d87662aa1b7633f3e47c625840c *docs/sql/FCDVT-287/99_rollback.sql
+31dc2af9761941adb923adb545fcdbf5 *docs/sql/FCDVT-287/INSTALAR.sql
+f201faddd92588c30c51488ccd0adca3 *docs/sql/FCDVT-287/pruebas/LEEME.md
+3e5da2c8e6908959a62cc484c3d47d17 *docs/sql/FCDVT-287/pruebas/p0_verifica_datos.sql
+d7b98c1a95930baabeaeb813785a2620 *docs/sql/FCDVT-287/pruebas/p1_simula_y_sin_z.sql
+a185148d0c9ff47f64d61548141e2940 *docs/sql/FCDVT-287/pruebas/p2_restaura_z.sql
+9ffb6263ea83b954b46ed7b3a55ae810 *docs/sql/FCDVT-287/pruebas/p3_verifica_recarga.sql
+6b6880e4586c1abbec347def0b3ef924 *docs/Cambios/README.md
+5961eb683268401f27f66546352a4643 *docs/Cambios/MANIFIESTO.md5
+d06e5ba9f32460c930351560ee221365 *docs/Cambios/archivos/Form174.frm
+c3d0ba87cb6034bf5e800b94e0d8e89f *docs/Cambios/archivos/Form175.frm
+daed396fe26195db4deb32c74ba95b50 *docs/Cambios/archivos/Form176.frm
+a7921aa0b983512357bcb5ab56af71a0 *docs/Cambios/archivos/MDIForm1.frm
+cc816b30965b9897e284bdf47ef0e79c *docs/Cambios/archivos/Form174.frx
+cc816b30965b9897e284bdf47ef0e79c *docs/Cambios/archivos/Form175.frx
+cc816b30965b9897e284bdf47ef0e79c *docs/Cambios/archivos/Form176.frx
+5dc1e839b3153014247ee4c8e822b7a3 *docs/Cambios/archivos/MDIForm1.frx
+1bbbd317f740ba31e190cf463cdf9bf4 *docs/Cambios/diffs/Form174.frm.diff
+b5dd8ecf0bd16696b8fa1a3200ee5ae6 *docs/Cambios/diffs/Form175.frm.diff
+9f97481e562c3c10b2358c9efc666385 *docs/Cambios/diffs/Form176.frm.diff
+af6973c308d777a92abf8380172dd250 *docs/Cambios/diffs/MDIForm1.frm.diff
+2ff05d87e8412694e1bccc6d922f14c8 *docs/Requerimiento-FCDVT-287/FCDVT-287.doc
+9aa4f12681f1df5098f1542c5d97da1c *docs/Requerimiento-FCDVT-287/image-20261116-123023.png

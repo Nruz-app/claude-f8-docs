@@ -6,7 +6,7 @@ Creados el 03-11-2026. Complementan `../ejemplo_carga_Y_FACO_20.csv` (todo cuadr
 
 - Formato: el de `../FORMATO_CARGA_Y_FACO.md` (56 columnas, `;`, ASCII, CRLF).
 - Datos: local 5, terminales 1 a 3 (vigentes en test) y fechas anteriores al 03-11-2026. En las filas que no prueban un campo, los montos están en 0, salvo BOLETAS y EFECTIVO.
-- Los resultados esperados se verificaron reproduciendo las reglas de `PKG_F8_CARGA_MASIVA_YZ` (`../04_pkg_carga_masiva_yz_body.sql`) sobre cada archivo.
+- Los resultados esperados se verificaron reproduciendo las reglas de `PKG_F8_CARGA_MASIVA_YZ_FACO` (`../04_pkg_carga_masiva_yz_faco_body.sql`) sobre cada archivo.
 - Cómo comparar: F8 ▸ botón Y ▸ "Ingreso del YYY Masivo" ▸ Buscar con el archivo. Después, `../06_pruebas.sql` con el número de carga que muestra el mensaje: la consulta 2 da el resumen (la grilla) y la consulta 3, el log.
 - "Líneas con error" del mensaje de Form174 = líneas en ERROR, con grupo o sin él.
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- FCDVT-259 - Paso 04: permisos y sinonimo de PKG_F8_EXPORTA_MASIVA_YZ
+-- FCDVT-259 - Paso 04: permisos y sinonimo de PKG_F8_EXPORTA_MASIVA_YZ_FACO
 -- para el usuario del exe F8 (FACO)
 -- xintec-nruz 16-11-2026 (antes en docs/sql/FCDVT-14/05_grants_sinonimos.sql)
 --
@@ -15,7 +15,7 @@ set serveroutput on
 declare
   v_usuario varchar2(30) := 'UINTRANETTS';   -- EDITAR: usuario del exe
 begin
-  execute immediate 'grant execute on PKG_F8_EXPORTA_MASIVA_YZ to ' || v_usuario;
+  execute immediate 'grant execute on PKG_F8_EXPORTA_MASIVA_YZ_FACO to ' || v_usuario;
   dbms_output.put_line('Grant dado a ' || v_usuario);
 end;
 /
@@ -25,13 +25,13 @@ declare
   v_usuario varchar2(30) := 'UINTRANETTS';   -- EDITAR: usuario del exe
   v_duenio  varchar2(30) := 'INTRANETTS';    -- EDITAR: duenio de las tablas
 begin
-  execute immediate 'create or replace synonym ' || v_usuario || '.PKG_F8_EXPORTA_MASIVA_YZ'
-                    || ' for ' || v_duenio || '.PKG_F8_EXPORTA_MASIVA_YZ';
-  dbms_output.put_line('Sinonimo ' || v_usuario || '.PKG_F8_EXPORTA_MASIVA_YZ');
+  execute immediate 'create or replace synonym ' || v_usuario || '.PKG_F8_EXPORTA_MASIVA_YZ_FACO'
+                    || ' for ' || v_duenio || '.PKG_F8_EXPORTA_MASIVA_YZ_FACO';
+  dbms_output.put_line('Sinonimo ' || v_usuario || '.PKG_F8_EXPORTA_MASIVA_YZ_FACO');
 end;
 /
 
 -- Verificacion (ESPERADO: el sinonimo del usuario del exe)
 select owner, synonym_name, table_owner, table_name
   from all_synonyms
- where table_name = 'PKG_F8_EXPORTA_MASIVA_YZ';
+ where table_name = 'PKG_F8_EXPORTA_MASIVA_YZ_FACO';

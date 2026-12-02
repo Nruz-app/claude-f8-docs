@@ -1,6 +1,40 @@
 --- PROD/MDIForm1.frm
 +++ NUEVO/MDIForm1.frm
-@@ -525,6 +525,27 @@
+@@ -2,7 +2,7 @@ VERSION 5.00
+ Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.2#0"; "mscomctl.ocx"
+ Begin VB.MDIForm MDIForm1 
+    BackColor       =   &H00C0C0C0&
+-   Caption         =   " Automático"
++   Caption         =   " Automï¿½tico"
+    ClientHeight    =   7245
+    ClientLeft      =   60
+    ClientTop       =   345
+@@ -443,13 +443,13 @@ Begin VB.MDIForm MDIForm1
+                   Object.Visible         =   0   'False
+                   Key             =   "FormulaZ"
+                   Object.Tag             =   "FormulaZ"
+-                  Text            =   "Formula de validación  Z"
++                  Text            =   "Formula de validaciï¿½n  Z"
+                EndProperty
+                BeginProperty ButtonMenu3 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+                   Key             =   "GroposProsegur"
+                   Object.Tag             =   "GroposProsegur"
+-                  Text            =   "Grupos de código de barra"
++                  Text            =   "Grupos de cï¿½digo de barra"
+                EndProperty
+             EndProperty
+          EndProperty
+@@ -517,7 +517,7 @@ Begin VB.MDIForm MDIForm1
+             Object.Visible         =   0   'False
+             Key             =   "GestiondeCheques"
+             Description     =   "GestiondeCheques"
+-            Object.ToolTipText     =   "Gestión de Cheques"
++            Object.ToolTipText     =   "Gestiï¿½n de Cheques"
+          EndProperty
+          BeginProperty Button15 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+             Object.Visible         =   0   'False
+@@ -525,6 +525,27 @@ Begin VB.MDIForm MDIForm1
              Description     =   "YYYY"
              Object.ToolTipText     =   "Ingreso del  YYY"
              Object.Width           =   1e-4
@@ -28,7 +62,285 @@
           EndProperty
           BeginProperty Button16 {66833FEA-8583-11D1-B16A-00C0F0283628} 
              Object.Visible         =   0   'False
-@@ -1448,6 +1469,24 @@
+@@ -532,13 +553,31 @@ Begin VB.MDIForm MDIForm1
+             Description     =   "zz"
+             Object.ToolTipText     =   "Ingreso de ZZ"
+             BeginProperty ButtonMenus {66833FEC-8583-11D1-B16A-00C0F0283628} 
+-               NumButtonMenus  =   1
++               NumButtonMenus  =   4
+                BeginProperty ButtonMenu1 {66833FEE-8583-11D1-B16A-00C0F0283628} 
++                  Object.Visible         =   0   'False
++                  Key             =   "INGZ"
++                  Object.Tag             =   "INGZ"
++                  Text            =   "Ingreso de Cierres Z"
++               EndProperty
++               BeginProperty ButtonMenu2 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+                   Key             =   "ZLV"
+                   Object.Tag             =   "ZLV"
+                   Text            =   "Ingreso Z LV"
+                EndProperty
++               BeginProperty ButtonMenu3 {66833FEE-8583-11D1-B16A-00C0F0283628} 
++                  Object.Visible         =   0   'False
++                  Key             =   "INGZMA"
++                  Object.Tag             =   "INGZMA"
++                  Text            =   "Ingreso Z Masivo"
++               EndProperty
++               BeginProperty ButtonMenu4 {66833FEE-8583-11D1-B16A-00C0F0283628} 
++                  Object.Visible         =   0   'False
++                  Key             =   "EXPZ"
++                  Object.Tag             =   "EXPZ"
++                  Text            =   "Exportar Cierres Z"
++               EndProperty
+             EndProperty
+          EndProperty
+          BeginProperty Button17 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+@@ -551,7 +590,7 @@ Begin VB.MDIForm MDIForm1
+             Object.Visible         =   0   'False
+             Key             =   "usd"
+             Description     =   "usd"
+-            Object.ToolTipText     =   "Gestión Dolares  y Euros"
++            Object.ToolTipText     =   "Gestiï¿½n Dolares  y Euros"
+          EndProperty
+          BeginProperty Button19 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+             Object.Visible         =   0   'False
+@@ -608,9 +647,9 @@ Begin VB.MDIForm MDIForm1
+          EndProperty
+          BeginProperty Button27 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+             Object.Visible         =   0   'False
+-            Key             =   "CuadraturaRecaudación"
+-            Object.ToolTipText     =   "Conciliación Recaudación"
+-            Object.Tag             =   "Conciliación Recaudación"
++            Key             =   "CuadraturaRecaudaciï¿½n"
++            Object.ToolTipText     =   "Conciliaciï¿½n Recaudaciï¿½n"
++            Object.Tag             =   "Conciliaciï¿½n Recaudaciï¿½n"
+             Style           =   5
+             Object.Width           =   1e-4
+             BeginProperty ButtonMenus {66833FEC-8583-11D1-B16A-00C0F0283628} 
+@@ -618,29 +657,29 @@ Begin VB.MDIForm MDIForm1
+                BeginProperty ButtonMenu1 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Key             =   "CargaDepositos"
+                   Object.Tag             =   "CargaDepositos"
+-                  Text            =   "Carga de Depósitos  bancarios"
++                  Text            =   "Carga de Depï¿½sitos  bancarios"
+                EndProperty
+                BeginProperty ButtonMenu2 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Key             =   "InfCuadratura"
+                   Object.Tag             =   "InfCuadratura"
+-                  Text            =   "Conciliación"
++                  Text            =   "Conciliaciï¿½n"
+                EndProperty
+                BeginProperty ButtonMenu3 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Key             =   "CompCuadra"
+                   Object.Tag             =   "CompCuadra"
+-                  Text            =   "Compensación Diferencia"
++                  Text            =   "Compensaciï¿½n Diferencia"
+                EndProperty
+                BeginProperty ButtonMenu4 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+-                  Key             =   "Ingresotesorería"
+-                  Object.Tag             =   "Ingresotesorería"
+-                  Text            =   "Ingreso Depositos Tesorería"
++                  Key             =   "Ingresotesorerï¿½a"
++                  Object.Tag             =   "Ingresotesorerï¿½a"
++                  Text            =   "Ingreso Depositos Tesorerï¿½a"
+                EndProperty
+                BeginProperty ButtonMenu5 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+                   Key             =   "Consultadeposito"
+                   Object.Tag             =   "Consultadeposito"
+-                  Text            =   "Consulta depósito"
++                  Text            =   "Consulta depï¿½sito"
+                EndProperty
+                BeginProperty ButtonMenu6 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+@@ -650,15 +689,15 @@ Begin VB.MDIForm MDIForm1
+                EndProperty
+                BeginProperty ButtonMenu7 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+-                  Key             =   "ConciliaciónBancaria"
+-                  Object.Tag             =   "ConciliaciónBancaria"
+-                  Text            =   "Conciliación Bancaria - Pareo  Manual"
++                  Key             =   "Conciliaciï¿½nBancaria"
++                  Object.Tag             =   "Conciliaciï¿½nBancaria"
++                  Text            =   "Conciliaciï¿½n Bancaria - Pareo  Manual"
+                EndProperty
+                BeginProperty ButtonMenu8 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+                   Key             =   "Despareo"
+                   Object.Tag             =   "Despareo"
+-                  Text            =   "Conciliación Bancaria - Despareo "
++                  Text            =   "Conciliaciï¿½n Bancaria - Despareo "
+                EndProperty
+                BeginProperty ButtonMenu9 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+@@ -742,19 +781,19 @@ Begin VB.MDIForm MDIForm1
+          BeginProperty Button29 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+             Object.Visible         =   0   'False
+             Key             =   "Cbarra"
+-            Object.ToolTipText     =   "Código de Barra"
++            Object.ToolTipText     =   "Cï¿½digo de Barra"
+             Style           =   5
+             BeginProperty ButtonMenus {66833FEC-8583-11D1-B16A-00C0F0283628} 
+                NumButtonMenus  =   2
+                BeginProperty ButtonMenu1 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Key             =   "Cbarra"
+-                  Object.Tag             =   "Código de Barra "
+-                  Text            =   "Código de Barra"
++                  Object.Tag             =   "Cï¿½digo de Barra "
++                  Text            =   "Cï¿½digo de Barra"
+                EndProperty
+                BeginProperty ButtonMenu2 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Key             =   "CCbarra"
+                   Object.Tag             =   "CCbarra"
+-                  Text            =   "Consulta Código Barra"
++                  Text            =   "Consulta Cï¿½digo Barra"
+                EndProperty
+             EndProperty
+          EndProperty
+@@ -781,7 +820,7 @@ Begin VB.MDIForm MDIForm1
+             Object.Visible         =   0   'False
+             Key             =   "Enviorecaudacion"
+             Description     =   "Enviorecaudacion"
+-            Object.ToolTipText     =   "Recaudación de sobres"
++            Object.ToolTipText     =   "Recaudaciï¿½n de sobres"
+             Style           =   5
+             Object.Width           =   1e-4
+             BeginProperty ButtonMenus {66833FEC-8583-11D1-B16A-00C0F0283628} 
+@@ -789,7 +828,7 @@ Begin VB.MDIForm MDIForm1
+                BeginProperty ButtonMenu1 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Key             =   "Enviorecaudacion"
+                   Object.Tag             =   "Enviorecaudacion"
+-                  Text            =   "Recaudación de sobres"
++                  Text            =   "Recaudaciï¿½n de sobres"
+                EndProperty
+                BeginProperty ButtonMenu2 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Key             =   "EnvioReca"
+@@ -859,7 +898,7 @@ Begin VB.MDIForm MDIForm1
+                BeginProperty ButtonMenu11 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+                   Key             =   "MantValidacion"
+-                  Text            =   "Mantenedor de Validación"
++                  Text            =   "Mantenedor de Validaciï¿½n"
+                EndProperty
+                BeginProperty ButtonMenu12 {66833FEE-8583-11D1-B16A-00C0F0283628} 
+                   Object.Visible         =   0   'False
+@@ -896,12 +935,12 @@ Begin VB.MDIForm MDIForm1
+             Object.Visible         =   0   'False
+             Key             =   "EstTerEnLinprd"
+             Description     =   "EstTerEnLinprd"
+-            Object.ToolTipText     =   "Depósitos"
++            Object.ToolTipText     =   "Depï¿½sitos"
+          EndProperty
+          BeginProperty Button35 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+             Key             =   "MantFechax"
+             Description     =   "Mantencion Fecha"
+-            Object.ToolTipText     =   "Mantención Fecha"
++            Object.ToolTipText     =   "Mantenciï¿½n Fecha"
+          EndProperty
+          BeginProperty Button36 {66833FEA-8583-11D1-B16A-00C0F0283628} 
+             Key             =   "EstZvc"
+@@ -1060,73 +1099,73 @@ Private Sub MDIForm_Load()
+    If PAIS$ = "CHI" Or PAIS$ = "" Then
+       pic_flg.Picture = pic_cl.Picture
+       Flg_Pais$ = ""
+-      Me.Caption = "  Automático - Chile - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Chile - " & PAIS$
+    ElseIf PAIS$ = "CMCL" Then
+       pic_flg.Picture = pic_cl.Picture
+     '  Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Chile - CMR - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Chile - CMR - " & PAIS$
+     ElseIf PAIS$ = "KFCL" Then
+       pic_flg.Picture = pic_cl.Picture
+     '  Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Chile - Procafecol - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Chile - Procafecol - " & PAIS$
+    ElseIf PAIS$ = "ARG" Then
+       pic_flg.Picture = pic_ar.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Argentina - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Argentina - " & PAIS$
+    'Xintec -21-03-2018 CS
+    ElseIf PAIS$ = "PER" Or PAIS$ = "SOPE" Or PAIS$ = "MAPE" Or PAIS$ = "SPOR" Or PAIS$ = "MPAM" Then
+      ' Flg_Pais$ = PAIS$
+       pic_flg.Picture = pic_pr.Picture
+-      Me.Caption = "  Automático - Perú - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Perï¿½ - " & PAIS$
+    'Fin Xintec CS
+    ElseIf PAIS$ = "FAOR" Then
+       'Flg_Pais$ = PAIS$
+       pic_flg.Picture = pic_pr.Picture
+-      Me.Caption = "  Automático -Saga Falabella Oriente - " & PAIS$
++      Me.Caption = "  Automï¿½tico -Saga Falabella Oriente - " & PAIS$
+     ElseIf PAIS$ = "FAIQ" Then
+       'Flg_Pais$ = PAIS$
+       pic_flg.Picture = pic_pr.Picture
+-      Me.Caption = "  Automático -Saga Falabella Iquitos - " & PAIS$
++      Me.Caption = "  Automï¿½tico -Saga Falabella Iquitos - " & PAIS$
+    ElseIf PAIS$ = "HTPE" Or PAIS$ = "HTOR" Or PAIS$ = "HTIQ" Then
+       'Flg_Pais$ = PAIS$
+       pic_flg.Picture = pic_pr.Picture
+-      Me.Caption = "  Automático - Tottus - Perú - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Tottus - Perï¿½ - " & PAIS$
+    ElseIf PAIS$ = "SFCL" Then
+       pic_flg.Picture = pic_cl.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Tottus - Chile - HTCL "
++      Me.Caption = "  Automï¿½tico - Tottus - Chile - HTCL "
+     ElseIf PAIS$ = "FACO" Then
+       pic_flg.Picture = pic_co.Picture
+     '  Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Colombia - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Colombia - " & PAIS$
+    ElseIf PAIS$ = "SOAR" Then
+       pic_flg.Picture = pic_ar.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Sodimac - Argentina - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Sodimac - Argentina - " & PAIS$
+    ElseIf PAIS$ = "SOUY" Then
+       pic_flg.Picture = pic_uy.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Sodimac - Uruguay - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Sodimac - Uruguay - " & PAIS$
+    ElseIf PAIS$ = "SPOR" Then
+       pic_flg.Picture = pic_pr.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Sodimac - Oriente - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Sodimac - Oriente - " & PAIS$
+    ElseIf PAIS$ = "MAPE" Then
+       pic_flg.Picture = pic_pr.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Maestro - Perú - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Maestro - Perï¿½ - " & PAIS$
+    ElseIf PAIS$ = "MPAM" Then
+       pic_flg.Picture = pic_pr.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Maestro - Amazonía - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Maestro - Amazonï¿½a - " & PAIS$
+    ElseIf PAIS$ = "SOPE" Then
+       pic_flg.Picture = pic_pr.Picture
+      ' Flg_Pais$ = PAIS$
+-      Me.Caption = "  Automático - Sodimac - Perú - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Sodimac - Perï¿½ - " & PAIS$
+    Else
+       pic_flg.Picture = pic_cl.Picture
+      ' Flg_Pais$ = ""
+-      Me.Caption = "  Automático - Chile - " & PAIS$
++      Me.Caption = "  Automï¿½tico - Chile - " & PAIS$
+    End If
+     
+     If PAIS$ = "ARG" Then
+@@ -1142,7 +1181,7 @@ Private Sub MDIForm_Load()
+    VARFECHAPROSEGUR = Fuctiondatoparam(3004, 1)
+    
+    VG_SW_Compensa = False
+-   VG_SW_Compensa = FuncBuscarOpcionCompensa(PERFILUSER, CtsCompensación)
++   VG_SW_Compensa = FuncBuscarOpcionCompensa(PERFILUSER, CtsCompensaciï¿½n)
+    VG_monto_maximo_sobre = Fuctiondatoparam(510, 1)
+      X = Validacliente_infor(CHPAIS$)
+    FormVariable.Show
+@@ -1448,6 +1487,45 @@ While Not BuscarPerfiles.EOF
     ElseIf ((Flg_Pais$ = "") And numero = 453) Then
          Me.Toolbar1.Buttons(27).Visible = valor
          Me.Toolbar1.Buttons(27).ButtonMenus(20).Visible = valor
@@ -43,19 +355,59 @@
 +        End If
 +   '---FIN----
 +   '---INI---- xintec-nruz 16-11-2026 FCDVT-259: permiso 461 Exportar Cierres Y y Z (submenu del boton Y, solo FACO) ----
-+   ElseIf (Flg_Pais$ = "FACO" And numero = 461) Then
++   '---INI---- xintec-nruz 30-11-2026 FCDVT-287: permiso 461 tambien para Tottus Chile (SFCL) ----
++   'ElseIf (Flg_Pais$ = "FACO" And numero = 461) Then
++   ElseIf ((Flg_Pais$ = "FACO" Or Flg_Pais$ = "SFCL") And numero = 461) Then
++   '---FIN---- xintec-nruz 30-11-2026 FCDVT-287 ----
 +        If valor Then
 +           Me.Toolbar1.Buttons(15).Visible = True
 +           Me.Toolbar1.Buttons(15).Style = tbrDropdown
 +           Me.Toolbar1.Buttons(15).ButtonMenus(3).Visible = True
 +        End If
 +   '---FIN----
++   '---INI---- xintec-nruz 23-11-2026 FCDVT-1: permiso 462 Ingreso de Z masivo (submenu del boton Z, solo CHI) ----
++   'xintec-nruz 01-12-2026 FCDVT-285: el submenu INGZMA pasa de ButtonMenus(2) a ButtonMenus(3) (el 1 es INGZ)
++   ElseIf ((Flg_Pais$ = "CHI" Or Flg_Pais$ = "") And numero = 462) Then
++        If valor Then
++           Me.Toolbar1.Buttons(16).Visible = True
++           Me.Toolbar1.Buttons(16).Style = tbrDropdown
++           Me.Toolbar1.Buttons(16).ButtonMenus(3).Visible = True
++        End If
++   '---FIN----
++   '---INI---- xintec-nruz 30-11-2026 FCDVT-285: permiso 463 Exportar Cierres Z (submenu del boton Z, solo CHI) ----
++   'xintec-nruz 01-12-2026 FCDVT-285: el submenu EXPZ pasa de ButtonMenus(3) a ButtonMenus(4) (1 = INGZ, 2 = ZLV, 3 = INGZMA)
++   ElseIf ((Flg_Pais$ = "CHI" Or Flg_Pais$ = "") And numero = 463) Then
++        If valor Then
++           Me.Toolbar1.Buttons(16).Visible = True
++           Me.Toolbar1.Buttons(16).Style = tbrDropdown
++           Me.Toolbar1.Buttons(16).ButtonMenus(4).Visible = True
++        End If
++   '---FIN----
     'MM: GDD9770
     ElseIf (numero = 422) Then
          If Flg_Pais$ = "FACO" Then
-@@ -1470,6 +1509,14 @@
-           Me.Toolbar1.Buttons(numero).ButtonMenus(1).Visible = valor
+@@ -1460,16 +1538,30 @@ While Not BuscarPerfiles.EOF
+       Me.Toolbar1.Buttons(numero).Visible = valor
+       'CK: 162715 - Agrega sub menu a la Z
+       If numero = 16 Then
+-        Is_user_z_tb = False 'MM: 166355 - Añadir nueva opción F8 - Ingreso de Z en TB
++        Is_user_z_tb = False 'MM: 166355 - Aï¿½adir nueva opciï¿½n F8 - Ingreso de Z en TB
+         If Flg_Pais$ = "MAPE" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "SPOR" Then
+-           'MM: 166355 - Añadir nueva opción F8 - Ingreso de Z en TB
++           'MM: 166355 - Aï¿½adir nueva opciï¿½n F8 - Ingreso de Z en TB
+            If CodigoPerfil = 8 Then
+              GetOpcionMenuIngresoZTB (CodigoPerfil)
+            End If
+           Me.Toolbar1.Buttons(numero).Style = tbrDropdown
+-          Me.Toolbar1.Buttons(numero).ButtonMenus(1).Visible = valor
++          Me.Toolbar1.Buttons(numero).ButtonMenus(2).Visible = valor
++        End If
++        '---INI---- xintec-nruz 01-12-2026 FCDVT-285: en Chile el boton Z pasa a submenu; el primer item (INGZ) abre Form19 ----
++        If (Flg_Pais$ = "CHI" Or Flg_Pais$ = "") And valor Then
++           Me.Toolbar1.Buttons(numero).Style = tbrDropdown
++           Me.Toolbar1.Buttons(numero).ButtonMenus(1).Visible = valor
          End If
++        '---FIN----
        End If
 +      '---INI---- xintec-nruz 20-10-2026 FCDVT-14: en FACO el boton Y (15) pasa a submenu ----
 +      'xintec-nruz 11-11-2026 FCDVT-10: tambien en Tottus (SFCL) el boton Y pasa a submenu (antes solo FACO)
@@ -68,7 +420,25 @@
        'CK: 162715 Fin
     End If
     If Flg_Pais$ = "SFCL" And numero = 27 Then
-@@ -1631,6 +1678,16 @@
+@@ -1497,7 +1589,7 @@ Exit Sub
+ salir:
+     
+     Set BuscarPerfiles.ActiveConnection = Nothing
+-    SystemMsg = "Problemas de comunicación con servidor, buscando información de perfiles " & numero
++    SystemMsg = "Problemas de comunicaciï¿½n con servidor, buscando informaciï¿½n de perfiles " & numero
+     frmLogOraError.Show 1
+     Exit Sub
+ End Sub
+@@ -1549,7 +1641,7 @@ Set Consulta.ActiveConnection = Nothing
+ Exit Function
+ salir:
+     Set Consulta.ActiveConnection = Nothing
+-    SystemMsg = "Problemas de comunicación con servidor   "
++    SystemMsg = "Problemas de comunicaciï¿½n con servidor   "
+     frmLogOraError.Show 1
+     Exit Function
+ End Function
+@@ -1631,6 +1723,16 @@ Private Sub Toolbar1_ButtonClick(ByVal Button As MSComctlLib.Button)
             Glocal = FormVariable.Combo1
             Form33.SetFocus
        Case "YYYY"
@@ -77,7 +447,7 @@
 +           'If Flg_Pais$ = "FACO" Then
 +           If Flg_Pais$ = "FACO" Or Flg_Pais$ = "SFCL" Then
 +              If Not Me.Toolbar1.Buttons(15).ButtonMenus(1).Visible Then
-+                 MsgBox "Use la flecha del botón para elegir la opción.", vbInformation
++                 MsgBox "Use la flecha del botï¿½n para elegir la opciï¿½n.", vbInformation
 +                 Exit Sub
 +              End If
 +           End If
@@ -85,7 +455,21 @@
             If Flg_Pais$ = "ARG" Or Flg_Pais$ = "SFCL" Or Flg_Pais$ = "FACO" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "HTPE" Then
                Form19Y.Show 1
             End If
-@@ -1879,6 +1936,29 @@
+@@ -1783,11 +1885,11 @@ Private Sub Toolbar1_ButtonMenuClick(ByVal ButtonMenu As MSComctlLib.ButtonMenu)
+             Form74.Show 1
+       Case "GroposProsegur"
+            Form80.Show 1
+-      Case "Ingresotesorería"
++      Case "Ingresotesorerï¿½a"
+            Form82.Show 1
+       Case "Consultadeposito"
+              Form84.Show 1
+-      Case "ConciliaciónBancaria"
++      Case "Conciliaciï¿½nBancaria"
+           Form83.Show 1
+       Case "pareo"
+            Form85.Show 1
+@@ -1879,10 +1981,57 @@ Private Sub Toolbar1_ButtonMenuClick(ByVal ButtonMenu As MSComctlLib.ButtonMenu)
              If FormVariable.lblEstado.Tag <> 1 And (ActiveForm Is Form3 Or ActiveForm Is Form3Y) Then
                FormVariable.ProcesoConsulta
             End If
@@ -96,7 +480,7 @@
 +              FormVariable.ProcesoConsulta
 +            End If
 +      Case "INGYMA"
-+            'MsgBox "Ingreso de cierre de terminal Y masivo: opción en construcción.", vbInformation
++            'MsgBox "Ingreso de cierre de terminal Y masivo: opciï¿½n en construcciï¿½n.", vbInformation
 +            'xintec-nruz 11-11-2026 FCDVT-10: Form174 tambien para Tottus (SFCL) (antes solo FACO)
 +            'If Flg_Pais$ = "FACO" Then
 +            If Flg_Pais$ = "FACO" Or Flg_Pais$ = "SFCL" Then
@@ -108,10 +492,48 @@
 +      '---FIN----
 +      '---INI---- xintec-nruz 16-11-2026 FCDVT-259: submenu EXPYZ del boton Y -> Form176 (solo FACO) ----
 +      Case "EXPYZ"
-+            If Flg_Pais$ = "FACO" Then
++            '---INI---- xintec-nruz 30-11-2026 FCDVT-287: tambien Tottus Chile (SFCL) ----
++            'If Flg_Pais$ = "FACO" Then
++            If Flg_Pais$ = "FACO" Or Flg_Pais$ = "SFCL" Then
++               Form176.Show 1
++            End If
++            '---FIN---- xintec-nruz 30-11-2026 FCDVT-287 ----
++      '---FIN----
++      '---INI---- xintec-nruz 01-12-2026 FCDVT-285: submenu INGZ del boton Z -> Form19 (solo CHI) ----
++      Case "INGZ"
++            If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++               Form19.Show 1
++            End If
++            If FormVariable.lblEstado.Tag <> 1 And (ActiveForm Is Form3 Or ActiveForm Is Form3Y) Then
++               FormVariable.ProcesoConsulta
++            End If
++      '---FIN----
++      '---INI---- xintec-nruz 23-11-2026 FCDVT-1: submenu INGZMA del boton Z -> Form174 (solo CHI) ----
++      Case "INGZMA"
++            If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++               Form174.Show 1
++            End If
++      '---FIN----
++      '---INI---- xintec-nruz 30-11-2026 FCDVT-285: submenu EXPZ del boton Z -> Form176 (solo CHI) ----
++      Case "EXPZ"
++            If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
 +               Form176.Show 1
 +            End If
 +      '---FIN----
  
        End Select
  End Sub
+-'MM: 166355 - Añadir nueva opción F8 - Ingreso de Z en TB
++'MM: 166355 - Aï¿½adir nueva opciï¿½n F8 - Ingreso de Z en TB
+ Function GetOpcionMenuIngresoZTB(CodigoPerfil As String)
+ Set Consulta = CreateObject("ADODB.Recordset")
+ With Consulta
+@@ -1912,7 +2061,7 @@ Set Consulta.ActiveConnection = Nothing
+ Exit Function
+ salir:
+     Set Consulta.ActiveConnection = Nothing
+-    SystemMsg = "Problemas de comunicación con servidor   "
++    SystemMsg = "Problemas de comunicaciï¿½n con servidor   "
+     frmLogOraError.Show 1
+     Exit Function
+ End Function

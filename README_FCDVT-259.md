@@ -2,7 +2,7 @@
 
 > **Estado (16-11-2026): implementado.** El exe sigue sin compilar; en base, la primera instalación en desarrollo dejó el body INVALID y ya está corregido — reinstalar `03` (ver Historial).
 > - **Exe:** se crearon `Form176.frm` y `Form176.frx` (Exportar Cierres Y y Z). En `MDIForm1.frm` se agregaron el submenú `EXPYZ` del botón Y y el permiso 461, y en `recaudacion.vbp` la línea `Form=Form176.frm`. `Form174.frm` volvió a la versión anterior al Descargar Excel. Todo está sincronizado en `docs/Cambios/`, sin compilar.
-> - **Base:** `docs/sql/FCDVT-259/` (menú 461 y `PKG_F8_EXPORTA_MASIVA_YZ` solo FACO). Escrito y revisado con `sql-lint`. Instalado el 16-11 en desarrollo: spec VALID, body INVALID (declaraciones de datos entre subprogramas, que 10.2 no acepta) y corregido en `03`.
+> - **Base:** `docs/sql/FCDVT-259/` (menú 461 y `PKG_F8_EXPORTA_MASIVA_YZ_FACO` solo FACO). Escrito y revisado con `sql-lint`. Instalado el 16-11 en desarrollo: spec VALID, body INVALID (declaraciones de datos entre subprogramas, que 10.2 no acepta) y corregido en `03`.
 > - En Jira: *Refining*, FCDVT Sprint 3, 3 story points.
 >
 > Fuente: `docs/Requerimiento-FCDVT-259/` (`FCDVT-259.doc` es la exportación HTML de Jira; `image-20261116-123023.png` es la maqueta). Relacionado con la carga masiva de **FCDVT-14** (`docs/README_FCDVT-14.md`; Form174 vuelve a cargar el CSV exportado).
@@ -27,7 +27,7 @@
 2. **Solo Colombia (FACO)**: el package deja de ser multipaís.
 3. **Fechas:** Fecha Inicio ≥ hoy − 2 días, Fecha Fin ≤ ayer y Fecha Fin ≥ Fecha Inicio. Hoy es la fecha del servidor. (Se pidió Fecha Fin ≤ hoy; tras la revisión quedó **hasta ayer**, porque Buscar de Form174 rechaza las fechas de hoy y el CSV no se podría volver a cargar.)
    - **Modificado el 17-11-2026 a pedido del usuario:** los calendarios abren con **ayer por defecto** y solo tienen tope superior ayer (**sin `MinDate`**), y el botón Exportar valida un **rango máximo de 3 días incluidos** entre Fecha Inicio y Fecha Fin (`Fin − Inicio ≤ 2`); se **quitó** el límite "Fecha Inicio ≥ hoy − 2". El mismo día se restauró el bloque de fechas del servidor que estaba comentado en la copia de `FTEPROD/` (con `mHoy` en 0, Exportar mostraba "hoy (30-12-1899)" y rechazaba todo). Ver `docs/Cambios/README.md` §2.7.
-4. **El botón Exportar llama a `PKG_F8_EXPORTA_MASIVA_YZ`**, ajustado a los filtros de la pantalla. Los scripts se trasladan de `docs/sql/FCDVT-14/` (04d/04e, nunca instalados) a `docs/sql/FCDVT-259/`.
+4. **El botón Exportar llama a `PKG_F8_EXPORTA_MASIVA_YZ_FACO`**, ajustado a los filtros de la pantalla. Los scripts se trasladan de `docs/sql/FCDVT-14/` (04d/04e, nunca instalados) a `docs/sql/FCDVT-259/`.
 5. **Z armada:** se mantiene. Un terminal-día con Y y sin Z en libvta (FACO cerrado solo con Y) sale con una Z = suma de sus Y, para que el CSV se pueda volver a cargar.
 6. **Menú:** permiso **461**, submenú "Exportar Cierres Y y Z" del botón Y (junto a "Ingreso del YYY Masivo"), con los mismos perfiles que el 460 (10 y 11).
 
@@ -58,9 +58,9 @@
   - en "Resultado" muestra la ruta en `lblArchivo` (la ruta completa también en su `ToolTipText`), el formato en `lblFormato` y el conteo en `lblCierres`: "N filas (T terminales · Y Y y Z Z)". T cuenta local-terminal distintos.
 - **Otros países:** avisa y deja Exportar deshabilitado. El menú, además, solo existe en FACO.
 
-### 4.2 `PKG_F8_EXPORTA_MASIVA_YZ` (solo FACO)
+### 4.2 `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (solo FACO)
 
-- `fn_encabezado` = `PKG_F8_CARGA_MASIVA_YZ.c_encabezado` (56 columnas).
+- `fn_encabezado` = `PKG_F8_CARGA_MASIVA_YZ_FACO.c_encabezado` (56 columnas).
 - `fn_lineas(p_local, p_terminal, p_fecha_ini, p_fecha_fin, p_grupo default null)`:
   - *pipelined*, sobre `VTA_FACOLIBVTA` (`'F8'`/`'Y'`, `vta_estado = 'A'`) + `VTA_FACOZZZ`;
   - local 0 = todos, terminal 0 = todos; el grupo filtra por `VTA_FACOLOCALES.vta_grupo`;
@@ -73,7 +73,7 @@
 ## 5. Pendientes
 
 1. **Reinstalar en desarrollo el `03` corregido e instalar en test:**
-   - `docs/sql/FCDVT-259/00_prechecks.sql` → `INSTALAR.sql` (02 y 03); requiere `PKG_F8_CARGA_MASIVA_YZ` de FCDVT-14;
+   - `docs/sql/FCDVT-259/00_prechecks.sql` → `INSTALAR.sql` (02 y 03); requiere `PKG_F8_CARGA_MASIVA_YZ_FACO` de FCDVT-14;
    - `01_menu_exporta_yz.sql` (permiso 461) **solo junto con el exe nuevo**: con el exe anterior corta la carga de los permisos siguientes;
    - `04` si el exe usa otro usuario;
    - `05_pruebas.sql`.

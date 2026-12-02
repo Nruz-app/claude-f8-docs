@@ -315,27 +315,32 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 '---INI---- xintec-nruz 16-11-2026 FCDVT-259: Exportar Cierres Y y Z (plantilla de carga), solo Colombia (FACO) ----
+'xintec-nruz 30-11-2026 FCDVT-287: habilitado tambien para Tottus Chile (SFCL, PKG_F8_EXPORTA_MASIVA_YZ_SFCL).
 'Exporta a CSV las Z y las Y grabadas de un rango de fechas, un local (0 = todos) y un terminal (0 = todos),
 'con el formato de la plantilla de carga de Form174 (mismas columnas y orden), para volver a cargarlas con Buscar.
-'Base: PKG_F8_EXPORTA_MASIVA_YZ (docs/sql/FCDVT-259/02 y 03): fn_encabezado y fn_lineas.
+'Base: PKG_F8_EXPORTA_MASIVA_YZ_FACO (docs/sql/FCDVT-259/02 y 03): fn_encabezado y fn_lineas.
+'xintec-nruz 30-11-2026 FCDVT-287: Tottus Chile (SFCL) usa PKG_F8_EXPORTA_MASIVA_YZ_SFCL (docs/sql/FCDVT-287/02 y 03); mismo formulario y mismos filtros.
 'Regla de fechas (hoy = fecha del servidor): Fecha Fin <= hoy - 1 (ayer), Fecha Fin >= Fecha Inicio y
 'rango maximo de 3 dias entre Fecha Inicio y Fecha Fin (dias incluidos), sin limite hacia atras.
 'xintec-nruz 17-11-2026 FCDVT-259: antes "Fecha Inicio >= hoy - 2 dias" y calendarios limitados a hoy - 2..ayer.
 'xintec-nruz 16-11-2026 FCDVT-259: Fecha Fin hasta ayer (antes hasta hoy): Buscar de Form174 rechaza las fechas de hoy y el CSV no se podria volver a cargar.
-'Se abre desde MDIForm1, boton Y > submenu EXPYZ (permiso 461).
+'Se abre desde MDIForm1: boton Y > submenu EXPYZ (permiso 461, FACO/SFCL) o boton Z > submenu EXPZ (permiso 463, CHI).
 Private mHoy As Date            'fecha del servidor al abrir la pantalla
-Private mHabilitado As Boolean  'solo FACO
+Private mHabilitado As Boolean  'FACO, SFCL o CHI (solo Z)
 
 Private Sub Form_Load()
     lblArchivo.Caption = "Archivo: (sin exportar)"
     lblArchivo.ToolTipText = ""
     lblCierres.Caption = "Cierres exportados: -"
-    mHabilitado = (Flg_Pais$ = "FACO")
+    '---INI---- xintec-nruz 30-11-2026 FCDVT-287: tambien Tottus Chile (SFCL) ----
+    'mHabilitado = (Flg_Pais$ = "FACO")
+    mHabilitado = (Flg_Pais$ = "FACO" Or Flg_Pais$ = "SFCL" Or Flg_Pais$ = "CHI" Or Flg_Pais$ = "")
     If Not mHabilitado Then
         Command1.Enabled = False
-        MsgBox "Opción disponible solo para Falabella Colombia.", vbExclamation, Me.Caption
+        MsgBox "Opción disponible solo para Falabella Colombia, Tottus Chile y Falabella Chile.", vbExclamation, Me.Caption
         Exit Sub
     End If
+    '---FIN---- xintec-nruz 30-11-2026 FCDVT-287 ----
     '---INI---- xintec-nruz 17-11-2026 FCDVT-259: calendarios con la fecha de ayer por defecto ----
     mHoy = FechaServidor()
     'Rango permitido en los calendarios: maximo ayer. Primero el maximo y despues el valor,
@@ -409,11 +414,13 @@ Private Sub LeeTerminales()
         .CursorType = adOpenForwardOnly
         .LockType = adLockReadOnly
     End With
+    '---INI---- xintec-nruz 30-11-2026 FCDVT-285: LeeTerminales CHI sin prefijo ----
     sq = "select ter_terminal " & _
-         "from   vta_" & Flg_Pais$ & "terminales " & _
+         "from   vta_" & IIf(Flg_Pais$ = "CHI", "", Flg_Pais$) & "terminales " & _
          "where  ter_local = " & vLocal & " " & _
          "  and  (ter_fechabaja >= to_date('" & Format(DTPicker1.Value, "yyyymmdd") & "', 'yyyymmdd') or ter_fechabaja is null) " & _
          "order by ter_terminal "
+    '---FIN---- xintec-nruz 30-11-2026 FCDVT-285 ----
     On Error GoTo oraerror
     Call Consulta.Open(sq)
     Do While Not Consulta.EOF
@@ -492,11 +499,11 @@ Private Sub Command1_Click()
         lblArchivo.Caption = "Archivo: (no se generó)"
         lblArchivo.ToolTipText = ""
         lblCierres.Caption = "Cierres exportados: 0"
-        MsgBox "No existen cierres Y/Z para los filtros seleccionados", vbInformation, Me.Caption
+        MsgBox IIf(EsSoloZ(), "No existen cierres Z para los filtros seleccionados", "No existen cierres Y/Z para los filtros seleccionados"), vbInformation, Me.Caption
         Exit Sub
     End If
 
-    'Conteo para el resultado: terminales (local-terminal distintos), Y y Z (campo 10 = TIPO)
+    'Conteo para el resultado: terminales (local-terminal distintos) y, en FACO/SFCL, Y y Z (campo 10 = TIPO); en Chile (solo Z) no hay columna TIPO
     vClaves = "|"
     For i = 1 To n
         vCampos = Split(vLineas(i), ";")
@@ -506,7 +513,7 @@ Private Sub Command1_Click()
                 vClaves = vClaves & vClave & "|"
                 nTerm = nTerm + 1
             End If
-            If vCampos(9) = "Z" Then
+            If EsSoloZ() Or vCampos(9) = "Z" Then
                 nZ = nZ + 1
             Else
                 nY = nY + 1
@@ -516,12 +523,12 @@ Private Sub Command1_Click()
 
     On Error GoTo cancelado
     CmDlog.CancelError = True
-    CmDlog.DialogTitle = "Exportar cierres Y y Z (plantilla de carga)"
+    CmDlog.DialogTitle = IIf(EsSoloZ(), "Exportar cierres Z (plantilla de carga)", "Exportar cierres Y y Z (plantilla de carga)")
     CmDlog.Filter = "Archivos CSV (*.csv)|*.csv"
     CmDlog.FilterIndex = 1
     CmDlog.DefaultExt = "csv"
     CmDlog.Flags = cdlOFNOverwritePrompt Or cdlOFNHideReadOnly Or cdlOFNPathMustExist
-    CmDlog.filename = "carga_Y_compensa_" & Format(vIni, "ddmmyyyy") & "_" & Format(vFin, "ddmmyyyy") & ".csv"
+    CmDlog.filename = IIf(EsSoloZ(), "carga_Z_compensa_", "carga_Y_compensa_") & Format(vIni, "ddmmyyyy") & "_" & Format(vFin, "ddmmyyyy") & ".csv"
     CmDlog.ShowSave
     ruta = Trim(CmDlog.filename)
     If ruta = "" Then Exit Sub
@@ -542,7 +549,7 @@ Private Sub Command1_Click()
 
     lblArchivo.Caption = "Archivo: " & ruta
     lblArchivo.ToolTipText = ruta
-    lblCierres.Caption = "Cierres exportados: " & n & " filas (" & nTerm & " terminales · " & nY & " Y y " & nZ & " Z)"
+    lblCierres.Caption = "Cierres exportados: " & n & " filas (" & nTerm & " terminales · " & IIf(EsSoloZ(), nZ & " Z", nY & " Y y " & nZ & " Z") & ")"
     MsgBox "Archivo generado:" & vbCrLf & ruta, vbInformation, Me.Caption
     Exit Sub
 
@@ -560,7 +567,23 @@ errArchivo:
     MsgBox "No se pudo generar el archivo CSV: " & vErr, vbCritical, Me.Caption
 End Sub
 
-'Encabezado de la plantilla de carga (PKG_F8_EXPORTA_MASIVA_YZ.fn_encabezado). Vacio si no se pudo leer.
+'Paquete de exportacion segun el pais (FCDVT-287): cada pais tiene su propio package.
+Private Function PaqueteExportaYZ() As String
+    If Flg_Pais$ = "SFCL" Then
+        PaqueteExportaYZ = "PKG_F8_EXPORTA_MASIVA_YZ_SFCL"
+    ElseIf Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
+        PaqueteExportaYZ = "PKG_F8_EXPORTA_MASIVA_Z"
+    Else
+        PaqueteExportaYZ = "PKG_F8_EXPORTA_MASIVA_YZ_FACO"
+    End If
+End Function
+
+'FCDVT-285: Chile exporta solo Z (la plantilla no tiene columna TIPO ni NRO_Y)
+Private Function EsSoloZ() As Boolean
+    EsSoloZ = (Flg_Pais$ = "CHI" Or Flg_Pais$ = "")
+End Function
+
+'Encabezado de la plantilla de carga (PaqueteExportaYZ.fn_encabezado). Vacio si no se pudo leer.
 Private Function EncabezadoExporta() As String
     Dim Consulta As Object
     EncabezadoExporta = ""
@@ -572,14 +595,14 @@ Private Function EncabezadoExporta() As String
         .LockType = adLockReadOnly
     End With
     On Error GoTo oraerror
-    Call Consulta.Open("select PKG_F8_EXPORTA_MASIVA_YZ.fn_encabezado encab from dual")
+    Call Consulta.Open("select " & PaqueteExportaYZ() & ".fn_encabezado encab from dual")
     If Not Consulta.EOF Then EncabezadoExporta = IIf(IsNull(Consulta!encab), "", Consulta!encab)
     Set Consulta.ActiveConnection = Nothing
     Exit Function
 oraerror:
     Set Consulta.ActiveConnection = Nothing
     Screen.MousePointer = vbDefault
-    SystemMsg = "Problemas al leer el encabezado de la plantilla (PKG_F8_EXPORTA_MASIVA_YZ.fn_encabezado)"
+    SystemMsg = "Problemas al leer el encabezado de la plantilla (" & PaqueteExportaYZ() & ".fn_encabezado)"
     frmLogOraError.Show 1
 End Function
 
@@ -599,7 +622,7 @@ Private Function LeeExporta(ByVal vLocal As Long, ByVal vTerm As Long, ByVal vIn
         .LockType = adLockReadOnly
     End With
     sq = "select column_value linea " & _
-         "from   table(PKG_F8_EXPORTA_MASIVA_YZ.fn_lineas(" & vLocal & ", " & vTerm & ", " & _
+         "from   table(" & PaqueteExportaYZ() & ".fn_lineas(" & vLocal & ", " & vTerm & ", " & _
          "to_date('" & Format(vIni, "yyyymmdd") & "', 'yyyymmdd'), " & _
          "to_date('" & Format(vFin, "yyyymmdd") & "', 'yyyymmdd'), " & vGrupo & "))"
     On Error GoTo oraerror
@@ -617,7 +640,7 @@ Private Function LeeExporta(ByVal vLocal As Long, ByVal vTerm As Long, ByVal vIn
 oraerror:
     Set Consulta.ActiveConnection = Nothing
     Screen.MousePointer = vbDefault
-    SystemMsg = "Problemas al leer los cierres Y/Z (PKG_F8_EXPORTA_MASIVA_YZ.fn_lineas)"
+    SystemMsg = "Problemas al leer los cierres Y/Z (" & PaqueteExportaYZ() & ".fn_lineas)"
     frmLogOraError.Show 1
 End Function
 

@@ -7,7 +7,7 @@ Armada el 12-11-2026 sobre la fecha de venta **11-11-2026**, que está libre: ni
 
 ## Respuesta esperada (según el código)
 
-`PKG_F8_GRABA_MASIVA_YZ.pr_graba_grupo` (`../04c_pkg_f8_graba_masiva_yz_body.sql`) **reemplaza** por terminal-día:
+`PKG_F8_GRABA_MASIVA_YZ_FACO.pr_graba_grupo` (`../04c_pkg_f8_graba_masiva_yz_faco_body.sql`) **reemplaza** por terminal-día:
 
 - Borra la zzz de los techkeys, la libvta `F8`/`Y` y **todas** las termstaty del día, y vuelve a grabar lo del archivo nuevo (la Y queda en −1).
 - Solo rechaza el grupo si la Z o alguna Y del día está **cerrada** (estado 1 o 2), con el mensaje "no se reemplaza".
@@ -29,7 +29,7 @@ En Form3Y, Dif. Real = Dif. de Caja − Compensación (`pr_cuadratura` de `PKG_F
 
 ## Requisitos (iguales a la sesión 6)
 
-- En test, `PKG_F8_CARGA_MASIVA_YZ`, `PKG_F8_GRABA_MASIVA_YZ` y `PKG_F8_COMPENSA_DI_CARGA` instalados y funcionando (py0 valida los tres).
+- En test, `PKG_F8_CARGA_MASIVA_YZ_FACO`, `PKG_F8_GRABA_MASIVA_YZ_FACO` y `PKG_F8_COMPENSA_DI_CARGA` instalados y funcionando (py0 valida los tres).
 - Permiso 460 para el perfil del usuario de prueba. El exe ya tiene los cambios: no hay que recompilar.
 - **`Form174` no se cambió**: el botón Salir sigue con `vFechaPrueba = "20261102"`. **No hay que presionar Salir** durante la prueba; el cierre se hace con CC.
 - **No ejecutar el cron de cierre diario** (FSCC-12901) sobre el 11-11-2026 durante la prueba.

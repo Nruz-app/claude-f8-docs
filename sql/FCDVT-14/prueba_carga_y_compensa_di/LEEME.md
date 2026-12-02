@@ -9,12 +9,12 @@ Modelo del 19-10-2026: la carga de sobres **no cierra la Y**. Por cada caja carg
 - la DI lleva la observación `COMPENSACION AUTOMATICA DI`;
 - la caja queda **Pendiente** (el cierre diario `PKG_F8_CIERRE_DIARIO`, o el cierre con CC, cierra las de Dif. Real 0).
 
-Y el modelo de FCDVT-14: **Cargar** (`PKG_F8_GRABA_MASIVA_YZ`) graba la Z (libvta `F8`/99 + zzz + termstat −1 si falta) y la Y (libvta `Y`/1 + zzz + **termstaty −1** con glosa `CARGA MASIVA DE CIERRE Y - CARGA <n>`), igual que Form19Y pero con cada campo en su columna. Tampoco cierra nada: la Y queda en estado −1, apta para que Form133 la evalúe. **OJO: Cargar REEMPLAZA** la Z y las Y de cada terminal-día, por eso el día tiene que estar limpio (py0).
+Y el modelo de FCDVT-14: **Cargar** (`PKG_F8_GRABA_MASIVA_YZ_FACO`) graba la Z (libvta `F8`/99 + zzz + termstat −1 si falta) y la Y (libvta `Y`/1 + zzz + **termstaty −1** con glosa `CARGA MASIVA DE CIERRE Y - CARGA <n>`), igual que Form19Y pero con cada campo en su columna. Tampoco cierra nada: la Y queda en estado −1, apta para que Form133 la evalúe. **OJO: Cargar REEMPLAZA** la Z y las Y de cada terminal-día, por eso el día tiene que estar limpio (py0).
 
 ## Requisitos
 
-- en test, `PKG_F8_CARGA_MASIVA_YZ`, `PKG_F8_GRABA_MASIVA_YZ` y `PKG_F8_COMPENSA_DI_CARGA` instalados y funcionando (los tres se validan en py0);
-- permiso 460 (`Ingreso de cierre de terminal Y masivo`) para el perfil del usuario de prueba (10 y 11 en test), y el exe compilado con los cambios de **los dos** requerimientos: `FTEPROD/Form174.frm` (Buscar con `PKG_F8_CARGA_MASIVA_YZ`, botón **Cargar** con `PKG_F8_GRABA_MASIVA_YZ` y botón **Salir** con `vFechaPrueba` de FSCC-12901) y `FTEPROD/Form133.frm` (`EjecutaCompensaDIFACO`);
+- en test, `PKG_F8_CARGA_MASIVA_YZ_FACO`, `PKG_F8_GRABA_MASIVA_YZ_FACO` y `PKG_F8_COMPENSA_DI_CARGA` instalados y funcionando (los tres se validan en py0);
+- permiso 460 (`Ingreso de cierre de terminal Y masivo`) para el perfil del usuario de prueba (10 y 11 en test), y el exe compilado con los cambios de **los dos** requerimientos: `FTEPROD/Form174.frm` (Buscar con `PKG_F8_CARGA_MASIVA_YZ_FACO`, botón **Cargar** con `PKG_F8_GRABA_MASIVA_YZ_FACO` y botón **Salir** con `vFechaPrueba` de FSCC-12901) y `FTEPROD/Form133.frm` (`EjecutaCompensaDIFACO`);
 - **`Form174` no se cambió para esta fecha**: el botón Salir sigue con `vFechaPrueba = "20261102"` (sesiones 7 a 10 de FSCC-12901). Por eso **el cierre de esta sesión se hace con CC** ("Cerrar Terminal", ver la sección de cierre), no con Salir, y **no hay que presionar Salir durante la prueba** (actuaría sobre las sesiones 7 a 10). Si algún día se quiere cerrar el 29-10 con Salir (y probar el cron), hay que cambiar `vFechaPrueba` a `"20261029"` en `FTEPROD/Form174.frm` (con respaldo `.bak`, como en las sesiones anteriores) y recompilar.
 
 ## Datos (fecha 29-10-2026, Y 1, local 5)
@@ -82,7 +82,7 @@ Para verificar el cierre: CC (5/1, 5/2 y 5/4 `Cerrado`; 5/3 `Pendiente`) y py2 c
 ## Si algo falla
 
 - **No aparece la carga masiva en el botón Y:** falta el permiso 460 para el perfil (py0 consulta 3) o el exe no tiene la rama 460 de `MDIForm1` (un exe anterior con la fila 460 cargada además corta los permisos restantes; ver `../00_LEEME.md`).
-- **`Buscar`/`Cargar` da error de Oracle:** falta instalar `PKG_F8_CARGA_MASIVA_YZ` (03/04) o `PKG_F8_GRABA_MASIVA_YZ` (04b/04c); correr `../INSTALAR.sql`.
+- **`Buscar`/`Cargar` da error de Oracle:** falta instalar `PKG_F8_CARGA_MASIVA_YZ_FACO` (03/04) o `PKG_F8_GRABA_MASIVA_YZ_FACO` (04b/04c); correr `../INSTALAR.sql`.
 - **Grupo en `ERROR` por cuadratura o montos:** releer el CSV (56 columnas, `;`, montos enteros). El mensaje en la grilla (doble clic) dice el motivo, y hay log por línea en `VTA_FACOCARGA_YZ_LOG`.
 - **`Cargar` ERROR "tiene cierre(s) Y cerrado(s)" o "no se reemplaza":** alguna Y o Z del día está cerrada; py0 consultas 5 y 6 lo muestran antes (por eso es obligatorio pasarlo).
 - **No aparece el mensaje de compensación:** el exe no tiene el `Form133` con `EjecutaCompensaDIFACO`, o la carga insertó 0 sobres ("Ya existen los registros": los sobres ya estaban cargados; py0 consultas 7).

@@ -97,7 +97,7 @@ prompt ===     test: 5 filas desde el 30-10 (02 no las vuelve a crear) + el pack
 select object_name, object_type from user_objects
  where object_name in ('VTA_FACOCARGA_YZ_DET', 'VTA_FACOCARGA_YZ_RES', 'VTA_FACOCARGA_YZ_LOG',
                        'SEQ_VTA_FACOCARGA_YZ', 'SEQ_VTA_FACOCARGA_YZ_LOG',
-                       'PKG_F8_CARGA_MASIVA_YZ');
+                       'PKG_F8_CARGA_MASIVA_YZ_FACO');
 
 prompt === 14. Terminales del local 5 vigentes al 14/15/16-10-2026 (CSV de ejemplo: 1, 2 y 3; el 99 no debe salir)
 select ter_local, ter_terminal, ter_fechalta, ter_fechabaja from vta_facoterminales

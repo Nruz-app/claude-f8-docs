@@ -2,7 +2,7 @@
 -- FCDVT-14 - pruebas_cargar/c00: prechecks de SOLO LECTURA
 -- xintec-nruz 04-11-2026
 --
--- Antes de probar Cargar (Form174 + PKG_F8_GRABA_MASIVA_YZ) con los CSV de
+-- Antes de probar Cargar (Form174 + PKG_F8_GRABA_MASIVA_YZ_FACO) con los CSV de
 -- esta carpeta: local 5, terminales 1 a 3, fechas 20, 21, 22 y 23-10-2026.
 --   1) los terminales deben estar vigentes en esas fechas;
 --   2) lo ideal es que esas fechas NO tengan cierres (libvta F8/Y, termstaty):
@@ -49,5 +49,5 @@ select 'Y', to_char(ter_fecha, 'dd-mm-yyyy'), ter_terminal, ter_cierrey, ter_est
 prompt === 4. Packages instalados (los dos VALID)
 select object_name, object_type, status
   from user_objects
- where object_name in ('PKG_F8_CARGA_MASIVA_YZ', 'PKG_F8_GRABA_MASIVA_YZ')
+ where object_name in ('PKG_F8_CARGA_MASIVA_YZ_FACO', 'PKG_F8_GRABA_MASIVA_YZ_FACO')
  order by 1, 2;

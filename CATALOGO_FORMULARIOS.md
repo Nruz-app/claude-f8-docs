@@ -16,7 +16,7 @@ Movido desde `CLAUDE.md` §5 el 16-11-2026. El nombre `FormNNN` no indica la fun
   - `Form19Y` ingreso de cierres Y;
   - `Form174` ingreso masivo de cierres Y y Z desde CSV (FCDVT-14 para FACO, FCDVT-10 para `SFCL`); botón Y ▸ submenú `INGYMA`, permiso 460. Buscar valida y muestra el resumen por terminal-día; Cargar graba en libvta, zzz y termstat(y). Detalle y estado en `docs/README_FCDVT-14.md` y `docs/README_FCDVT-10.md`;
   - `Form175` detalle del log de un grupo de esa carga (clic en la grilla de `Form174`; `docs/README_FCDVT-14.md` §5.6);
-  - `Form176` exportar cierres Y y Z a CSV con el formato de la plantilla de carga, para volver a cargarlos en `Form174` (FCDVT-259, solo FACO); botón Y ▸ submenú `EXPYZ`, permiso 461. Filtros local/terminal (0 = todos) y rango de fechas (de hoy − 2 a ayer); usa `PKG_F8_EXPORTA_MASIVA_YZ`. Detalle en `docs/README_FCDVT-259.md`;
+  - `Form176` exportar cierres Y y Z a CSV con el formato de la plantilla de carga, para volver a cargarlos en `Form174` (FCDVT-259 para FACO, FCDVT-287 para `SFCL`); botón Y ▸ submenú `EXPYZ`, permiso 461. Filtros local/terminal (0 = todos) y rango de fechas (ayer por defecto y tope ayer, máximo 3 días incluidos); usa `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (FACO) y `PKG_F8_EXPORTA_MASIVA_YZ_SFCL` (SFCL). Detalle en `docs/README_FCDVT-259.md` y `docs/README_FCDVT-287.md`;
   - `Form20` reapertura, `Form52` cierre general del local, `Form39` fecha histórica, `Form150` mantención de la fecha de actualización del libro de ventas.
 - **Compensaciones y regularizaciones**:
   - diferencias de caja: `Form4` compensación de diferencia de caja, `Form17` compensación de cierre Y, `Form51`, `Form6` distribución de diferencias por VC, `Form59` compensación de cuadratura;

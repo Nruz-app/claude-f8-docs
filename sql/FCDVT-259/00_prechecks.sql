@@ -2,7 +2,7 @@
 -- FCDVT-259 - Paso 00: prechecks de SOLO LECTURA (FACO)
 -- xintec-nruz 16-11-2026
 --
--- Antes de 01 (permiso de menu 461) y de 02/03 (PKG_F8_EXPORTA_MASIVA_YZ).
+-- Antes de 01 (permiso de menu 461) y de 02/03 (PKG_F8_EXPORTA_MASIVA_YZ_FACO).
 -- Ejecutar conectado como el duenio de las tablas VTA_* (test: INTRANETTS).
 -- =====================================================================
 
@@ -13,17 +13,17 @@ select r.per_codigo, r.rel_estado from VTA_FACORELPERMEN r where r.mnu_codigo = 
 prompt === 2. Perfiles FACO con el permiso 460 (Ingreso del YYY Masivo, Form174); 01 da el 461 a 10 y 11
 select r.per_codigo, r.rel_estado from VTA_FACORELPERMEN r where r.mnu_codigo = 460 order by 1;
 
-prompt === 3. Dependencia: PKG_F8_CARGA_MASIVA_YZ (FCDVT-14) con spec VALID (02/03 usan su c_encabezado)
+prompt === 3. Dependencia: PKG_F8_CARGA_MASIVA_YZ_FACO (FCDVT-14) con spec VALID (02/03 usan su c_encabezado)
 select object_name, object_type, status
   from user_objects
- where object_name in ('PKG_F8_CARGA_MASIVA_YZ', 'PKG_F8_EXPORTA_MASIVA_YZ')
+ where object_name in ('PKG_F8_CARGA_MASIVA_YZ_FACO', 'PKG_F8_EXPORTA_MASIVA_YZ_FACO')
  order by 1, 2;
 
 prompt === 4. Encabezado de la plantilla FACO (ESPERADO: 56 columnas, empieza con FECHA;LOCAL;TERMINAL;NRO_Y)
 -- Una constante de package no se puede leer desde SQL (PLS-221): se muestra con dbms_output
 set serveroutput on
 begin
-  dbms_output.put_line(PKG_F8_CARGA_MASIVA_YZ.c_encabezado);
+  dbms_output.put_line(PKG_F8_CARGA_MASIVA_YZ_FACO.c_encabezado);
 end;
 /
 

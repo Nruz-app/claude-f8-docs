@@ -5,7 +5,7 @@
 -- Version anterior (solo FACO, DDL estatico, la instalada en test el 30-10):
 --   anterior_2026-11-03/02_tablas_carga_yz.sql
 --
--- Las usa PKG_F8_CARGA_MASIVA_YZ (pasos 03 y 04), llamado desde
+-- Las usa PKG_F8_CARGA_MASIVA_YZ_FACO (pasos 03 y 04), llamado desde
 -- Form174 (botones Buscar y Cargar). Para el prefijo <P> crea:
 --   VTA_<P>CARGA_YZ_DET : una fila por linea del CSV, ya separada y tipada
 --   VTA_<P>CARGA_YZ_RES : resumen por fecha / local / terminal (grilla)
@@ -162,7 +162,7 @@ create table VTA_{P}CARGA_YZ_LOG (
   crea('SEQ_VTA_' || v_p || 'CARGA_YZ_LOG', 'SEQUENCE',
        'create sequence SEQ_VTA_{P}CARGA_YZ_LOG start with 1 increment by 1 nocache nocycle');
 
-  execute immediate replace(q'[comment on table VTA_{P}CARGA_YZ_DET is 'FCDVT-14 Carga masiva Y/Z: lineas del CSV (PKG_F8_CARGA_MASIVA_YZ)']', '{P}', v_p);
+  execute immediate replace(q'[comment on table VTA_{P}CARGA_YZ_DET is 'FCDVT-14 Carga masiva Y/Z: lineas del CSV (PKG_F8_CARGA_MASIVA_YZ_FACO)']', '{P}', v_p);
   execute immediate replace(q'[comment on table VTA_{P}CARGA_YZ_RES is 'FCDVT-14 Carga masiva Y/Z: resumen por fecha, local y terminal (grilla de Form174). Estados PENDIENTE / ERROR / CARGADO']', '{P}', v_p);
   execute immediate replace(q'[comment on table VTA_{P}CARGA_YZ_LOG is 'FCDVT-14 Carga masiva Y/Z: log por carga, fila y campo']', '{P}', v_p);
 end;

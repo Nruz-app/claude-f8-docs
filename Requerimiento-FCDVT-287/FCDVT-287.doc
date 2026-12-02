@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#FCDVT-287] [SCCFIN][F8] HU04-EXT · Exportar los cierres Y y Z en el formato de la plantilla de carga · Tottus Chile</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://falabella.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <h3 class="formtitle">
+                        [FCDVT-287]&nbsp;<a href="https://falabella.atlassian.net/browse/FCDVT-287">[SCCFIN][F8] HU04-EXT · Exportar los cierres Y y Z en el formato de la plantilla de carga · Tottus Chile</a>
+            <span class="subText">
+               Creada: 30/nov/26                   &nbsp;Actualizada: 30/nov/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">Refining</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/secure/BrowseProject.jspa?id=12126">Finance Control Ventas - Recaudacion</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+    
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Historia
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                id="word_reporter_712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3Ad846a4fa-bf70-4548-bf68-e037bfc6ab76">
+                    ext_lcalderonn
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                id="word_assignee_712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A905c47b9-eb83-41b9-80c2-05770e63d207">
+                    ext_nruz
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-3048308-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+        
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Story Points:</b></td>
+                <td id="customfield_10032-3048308-value" class="value" bgcolor="#ffffff" width="80%">    2
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-3048308-value" class="value" bgcolor="#ffffff" width="80%">FCDVT Sprint 4</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p><b>Historia:</b> Como analista de Control de Venta o de Tesorería de Tottus Chile, quiero exportar a un archivo CSV los cierres Y y Z de un rango de fechas, local y terminal, con la misma estructura de la plantilla de carga masiva, para bajar esa información y volver a cargarla en la carga masiva de cierres sin armar el archivo a mano.</p>
+
+<p><b>Pantalla:</b> filtros Local (0 = todos), Terminal (0 = todos), Fecha Inicio y Fecha Fin, igual que en Consultas de Cuadratura, y los botones <b>Exportar</b> y <b>Salir</b>. Se adjunta la maqueta propuesta (por validar).</p>
+
+<p><b>Criterios de aceptación</b></p>
+
+<p>gherkin</p>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Escenario: exportar los cierres Y y Z de un local y un día
+  Dado que el local 5 de Tottus Chile tiene el 12-11-2026 los terminales 1 a 6 con un cierre Y y su Z cada uno
+  Y el analista elige Local 5, Terminal 0 (todos), Fecha Inicio 12-11-2026 y Fecha Fin 12-11-2026
+  Cuando presiona «Exportar»
+  Entonces se descarga un archivo CSV con la fila de títulos de la plantilla de carga y 12 filas de datos (6 Y y 6 Z)
+  Y cada fila trae las columnas de identificación de la plantilla (de FECHA a TIPO_CARGA) seguidas de los montos por concepto, en el mismo orden de la plantilla
+
+Escenario: identificación de las Y y del Z
+  Dado un terminal con varias Y y su Z en el día
+  Cuando el analista lo exporta
+  Entonces cada Y trae su número en NRO_Y y el Z deja NRO_Y vacía
+  Y las filas se ordenan por local, terminal, primero las Y y luego el Z, y por hora
+
+Escenario: el archivo exportado se puede volver a cargar
+  Dado un archivo exportado desde esta pantalla, sin cambios
+  Cuando el analista lo sube en la carga masiva de cierres de Tottus Chile
+  Entonces la validación de estructura no informa diferencias de formato
+
+Escenario: filtros sin cierres
+  Dado que el terminal 9 del local 5 no tiene cierres el 12-11-2026
+  Cuando el analista exporta con esos filtros
+  Entonces se muestra «No existen cierres Y/Z para los filtros seleccionados» y no se genera archivo
+
+Escenario: rango de fechas inválido
+  Dado Fecha Inicio 13-11-2026 y Fecha Fin 12-11-2026
+  Cuando el analista presiona «Exportar»
+  Entonces se informa que la Fecha Fin no puede ser anterior a la Fecha Inicio y no se genera archivo</pre>
+</div></div>
+
+<p><b>Formato del archivo:</b> una fila por cierre; fechas DD-MM-AAAA; montos enteros sin separador de miles.</p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generado a las Mon Nov 30 13:29:32 UTC 2026 por ext_nruz usando JIRA 1001.0.0-SNAPSHOT#100297-rev:fdede1109e2d0cab741e6895506e4801abde54ad.
+
+</body>
+</html>

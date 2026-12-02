@@ -2,7 +2,7 @@
 -- FCDVT-14 - Paso 06: consultas de solo lectura del resultado de una carga
 -- xintec-nruz 30-10-2026 / 03-11-2026 (estado CARGADO, antes PROCESADO;
 --   tablas FACO: para otro pais cambiar VTA_FACO* por VTA_<pfx>*)
--- xintec-nruz 04-11-2026: consultas 6 a 9, lo que graba Cargar (PKG_F8_GRABA_MASIVA_YZ.prc_graba)
+-- xintec-nruz 04-11-2026: consultas 6 a 9, lo que graba Cargar (PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba)
 -- La carga la hace Form174 (Buscar y Cargar). Reemplazar el numero de carga
 -- (y en 6 a 9 la fecha y el local) en las lineas marcadas EDITAR (el MsgBox
 -- de Form174 lo informa; o usar la consulta 1 para ver las ultimas).
@@ -76,7 +76,7 @@ select d.det_fecha, d.det_local, d.det_terminal,
  order by 1, 2, 3;
 
 -- ---------------------------------------------------------------------
--- Lo que grabo Cargar (PKG_F8_GRABA_MASIVA_YZ.prc_graba). EDITAR fecha y local en cada consulta.
+-- Lo que grabo Cargar (PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba). EDITAR fecha y local en cada consulta.
 -- ---------------------------------------------------------------------
 prompt === 6. libvta del dia: Z ('F8'/99) e Y por terminal
 select l.vta_terminal, l.vta_tiporeg, count(*) filas,

@@ -9,6 +9,7 @@
 # 2026-10-28 (2): CC (Form43) muestra los terminales sin venta tambien con 0-TODOS y Terminal 0 (FuncStrPivote, sin compilar); se agregan Form43.frm.bak_FCDVT-56_todos y los archivos de Form43 en docs/Cambios/. Respaldo docs/respaldos/FCDVT-56_2026-10-28_cc-todos.zip
 # 2026-11-03: FSCC-12901 prueba_test7; actualizados solo los MD5 de Form174.frm (vFechaPrueba = 20261102) y de los indices cambiados
 # 2026-11-03 (2): se registran los MD5 de los cambios del 30-10 y 02-11 que no estaban en el manifiesto: CLAUDE.md FTEPROD/Form43.frm docs/Cambios/MANIFIESTO.md5 docs/Cambios/README.md docs/Cambios/archivos/Form43.frm docs/Cambios/diffs/Form43.frm.diff docs/sql/CLAUDE.md 
+# 2026-12-01: FCDVT-285 (boton Z de Chile) agrega el primer ButtonMenu INGZ a MDIForm1 y actualiza docs/Cambios/README.md y docs/Cambios/MANIFIESTO.md5. Solo se recalculan esas dos entradas de docs/Cambios.
 63422b24cc0c80107745a7ceb3fd69d3 *CLAUDE.md
 76e9746e380e341756fd909c77c46bdc *FTEPROD/Form174.frm
 5a66e210bf9dac154f87b78bf4db8b59 *FTEPROD/Form174.frm.bak_FCDVT-14_Grilla
@@ -19,8 +20,8 @@ cc816b30965b9897e284bdf47ef0e79c *FTEPROD/Form174.frx
 ef03a18643b1b5b185af1bd173184a60 *FTEPROD/Form43.frm.bak_FCDVT-56
 2f634df1f52a301a54f44764979d3087 *FTEPROD/Form43.frm.bak_FCDVT-56_todos
 add8ab0140aa8606387519d64024515e *FTEPROD/Form43.frx
-237f136d2e2bee3345cf55e44ad0d7e2 *docs/Cambios/MANIFIESTO.md5
-52b4b4ad08fe911aa7047e6b1a2d855d *docs/Cambios/README.md
+5961eb683268401f27f66546352a4643 *docs/Cambios/MANIFIESTO.md5
+6b6880e4586c1abbec347def0b3ef924 *docs/Cambios/README.md
 07270edec5550b04491ae977bc70f1b4 *docs/Cambios/archivos/Form43.frm
 395ae16bf61748254ccd288e42465832 *docs/Cambios/diffs/Form43.frm.diff
 2d3a2c129472432938acd0b8c193f2f6 *docs/README_FCDVT-56.md

@@ -1,0 +1,35 @@
+# MANIFIESTO FCDVT-285 - estado congelado: Exportar los cierres Z de Falabella Chile (CHI) (Form176, permiso 463, PKG_F8_EXPORTA_MASIVA_Z en docs/sql/FCDVT-285)
+# Fecha: 2026-11-30. Form176 + MDIForm1 (EXPZ/463) habilitados para Falabella Chile (CHI, solo Z); scripts docs/sql/FCDVT-285 (00-05, 99, INSTALAR, pruebas) nuevos. Sin compilar ni ejecutar en la base.
+# Verificar desde la raiz del repo doc (Git Bash): grep -v '^#' docs/MANIFIESTO_FCDVT-285.md5 | md5sum -c  (en esta copia el repo doc no esta bajo docs/: quitar el prefijo docs/ y resolver FTEPROD/ como ../../FTEPROD/)
+# Convencion (igual que FCDVT-259/287): MD5 crudo del disco (Get-FileHash) para todo; texto con CRLF, binarios (.frx/.png/.doc) crudos.
+# 2026-11-30: Form176 (mHabilitado CHI, PaqueteExportaYZ CHI y EsSoloZ) y MDIForm1 (ButtonMenu3 EXPZ del boton Z, permiso 463) para Falabella Chile (solo Z). El permiso 463 va SOLO junto con el exe nuevo. docs/Cambios sincronizado (archivos, diffs, README y MANIFIESTO).
+# 2026-11-30 (correccion): Form176.LeeTerminales normaliza CHI -> vacio (VTA_TERMINALES sin prefijo) y comentario del encabezado corregido.
+# 2026-12-01: MDIForm1 gana el primer ButtonMenu INGZ "Ingreso de Cierres Z" del boton Z -> Form19 (CHI, permiso 16, sin script nuevo). ZLV/INGZMA/EXPZ pasan a 2/3/4. Respaldo FTEPROD/MDIForm1.frm.bak_FCDVT-285_ingz. docs/Cambios y READMEs actualizados.
+6bc97250000f09b6bcb5e4f643554c39 *FTEPROD/Form176.frm
+daed396fe26195db4deb32c74ba95b50 *FTEPROD/Form176.frm.bak_FCDVT-285
+cc816b30965b9897e284bdf47ef0e79c *FTEPROD/Form176.frx
+a7921aa0b983512357bcb5ab56af71a0 *FTEPROD/MDIForm1.frm
+0a5c4d9373ba579c52aa2aef34461ab5 *FTEPROD/MDIForm1.frm.bak_FCDVT-285
+a9142f71f582477d29af54d49b616959 *FTEPROD/MDIForm1.frm.bak_FCDVT-285_ingz
+5dc1e839b3153014247ee4c8e822b7a3 *FTEPROD/MDIForm1.frx
+415b9613804bedcee64ef1224281a0d6 *docs/README_FCDVT-285.md
+c12ef955b2f8cdadf553e09fcd695d0f *docs/sql/FCDVT-285/00_LEEME.md
+cd9eccc3efb4755769536130ab9c09d4 *docs/sql/FCDVT-285/00_prechecks.sql
+38f33df8e3bcc0675716a078141009aa *docs/sql/FCDVT-285/01_menu_exporta_z.sql
+990a836879da3395e3e758e53e666636 *docs/sql/FCDVT-285/02_pkg_f8_exporta_masiva_z_spec.sql
+4d0d65e7ebb07b88798df7df2b40fdee *docs/sql/FCDVT-285/03_pkg_f8_exporta_masiva_z_body.sql
+0f756b6f4e11f36a25f4986db5fdc22a *docs/sql/FCDVT-285/04_grants_sinonimos.sql
+e437b3549696c5587e19e9300c8e70f2 *docs/sql/FCDVT-285/05_pruebas.sql
+8e835f9ccc811a042f0e27c110af573c *docs/sql/FCDVT-285/99_rollback.sql
+c534e81a9d82dbe1e7fa71c4a7a1d0a5 *docs/sql/FCDVT-285/INSTALAR.sql
+81bd54ceccbe5fb66e8024ba8984cf33 *docs/sql/FCDVT-285/pruebas/LEEME.md
+3d2b0feb3757da372c00a0a18f58f1ec *docs/sql/FCDVT-285/pruebas/p0_verifica_datos.sql
+0b6d54c9f02b1b249b8805b4be04ae42 *docs/sql/FCDVT-285/pruebas/p1_verifica_recarga.sql
+6b6880e4586c1abbec347def0b3ef924 *docs/Cambios/README.md
+5961eb683268401f27f66546352a4643 *docs/Cambios/MANIFIESTO.md5
+6bc97250000f09b6bcb5e4f643554c39 *docs/Cambios/archivos/Form176.frm
+a7921aa0b983512357bcb5ab56af71a0 *docs/Cambios/archivos/MDIForm1.frm
+4c9ad5a5f9ae5e210ddd98572de4c08a *docs/Cambios/diffs/Form176.frm.diff
+af6973c308d777a92abf8380172dd250 *docs/Cambios/diffs/MDIForm1.frm.diff
+2f702e8a59aa7b74b13b9ed46874c13e *docs/Requerimiento-FCDVT-285/FCDVT-285.doc
+9aa4f12681f1df5098f1542c5d97da1c *docs/Requerimiento-FCDVT-285/image-20261116-123023.png

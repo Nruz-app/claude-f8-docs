@@ -4,7 +4,7 @@ Plantilla: [`plantilla_carga_Y_FACO.csv`](plantilla_carga_Y_FACO.csv). Índice d
 
 **Alcance:** solo **inserción** (`TIPO_CARGA = INGRESAR`) de cierres Y y de su Z de **Falabella Colombia (FACO)**. Update (`MODIFICAR`) y otros países quedan fuera.
 
-> 30-10-2026: el archivo pasa de 54 a **56 columnas** (se agregan `TIPO` y `TIPO_CARGA` después de `CONT_REPOSICION`, como en el DF-SCC) y lleva, por cada terminal-día, sus Y **y una fila Z**. El botón Buscar de Form174 lo valida con `PKG_F8_CARGA_MASIVA_YZ` (§6.2).
+> 30-10-2026: el archivo pasa de 54 a **56 columnas** (se agregan `TIPO` y `TIPO_CARGA` después de `CONT_REPOSICION`, como en el DF-SCC) y lleva, por cada terminal-día, sus Y **y una fila Z**. El botón Buscar de Form174 lo valida con `PKG_F8_CARGA_MASIVA_YZ_FACO` (§6.2).
 
 ## 1. Por qué no se usa la grilla del DF-SCC
 
@@ -174,7 +174,7 @@ Son las mismas que hace hoy Form19Y, más las que pide el requerimiento. La fila
 
 ### 6.2 Qué valida hoy el botón Buscar (30-10-2026)
 
-Form174 envía cada línea a `PKG_F8_CARGA_MASIVA_YZ` (`docs/sql/FCDVT-14/02` a `04`), que valida 1, 2, 3, 6, 7, 8, 9 y 10 y arma el resumen por terminal-día:
+Form174 envía cada línea a `PKG_F8_CARGA_MASIVA_YZ_FACO` (`docs/sql/FCDVT-14/02` a `04`), que valida 1, 2, 3, 6, 7, 8, 9 y 10 y arma el resumen por terminal-día:
 
 | Estado | Cuándo |
 |---|---|
@@ -196,7 +196,7 @@ Cada error queda en `VTA_FACOCARGA_YZ_LOG` con su línea, campo, valor y motivo.
 | Cuadratura | No valida en FACO | Total Z = suma de los totales de las Y del terminal-día (§6.7) |
 | Obligatorios, fecha < servidor, Z no cerrada | Sí | Igual |
 
-## 7. Qué graba Cargar (`PKG_F8_GRABA_MASIVA_YZ.prc_graba`, 04-11-2026)
+## 7. Qué graba Cargar (`PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba`, 04-11-2026)
 
 Por cada grupo CARGADO (terminal-día), en una sola transacción: si algo falla, no queda nada a medias y el grupo pasa a ERROR con el motivo.
 
