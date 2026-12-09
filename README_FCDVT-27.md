@@ -30,7 +30,7 @@ Se revisó el diseño contra el clon (`PKG_FR_F8_INT_SAP` desa) y contra `Cambio
 |---|---|
 | Estados | `POR ENVIAR` + `CON ERROR EN SAP` |
 | Filas | solo las marcadas (V) |
-| Perfil autorizado | hardcodeado: `PERFIL_USER_ADM` (9) y `PERFIL_USER_CTRCAJACENTRAL` (-14) |
+| Perfil autorizado | hardcodeado: `PERFIL_USER_ADM` (9) y `PERFIL_USER_CTRCAJACENTRAL` (-14); desde el 03-12-2026 también `PERFIL_USER_DIEZ` (10) |
 | Operación | solo compensaciones (`a_operacion = 'COMPENSA'`) |
 | POR ENVIAR | se guarda el override en `VTA_CAMBIO_FECHA_CONTABLE` (clave `a_numero_paquete`) y el exe lo aplica al enviar |
 | CON ERROR EN SAP | se actualiza `sap_enviados_fr.d_fecha_contable` (por `a_id_guid` + `a_numero_paquete`) |
@@ -51,11 +51,11 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 
 ## Cambios en el exe
 
-`FTEPROD/Form159.frm` (Envío Contable). Marcas `xintec-nruz 01-12-2026 FCDVT-27` (código anterior comentado):
+`FTEPROD/Form159.frm` (Envío Contable). Marcas `xintec-nruz 01-12-2026 FCDVT-27` y, del 03-12-2026, `FCDVT-27`/`FCDVT-32` para el perfil DIEZ (10) (código anterior comentado):
 
 | Bloque | Dónde | Cambio |
 |---|---|---|
-| Perfil autorizado | `btnActFecha_Click` | si el perfil no es ADM ni CTRCAJACENTRAL → "Acceso denegado" y sale |
+| Perfil autorizado | `btnActFecha_Click` | si el perfil no es ADM, CTRCAJACENTRAL ni DIEZ (10) → "Acceso denegado" y sale |
 | Check según estado | `btnActFecha_Click` | `marcado` = col 21 (`CON ERROR EN SAP`) o 19 (`POR ENVIAR`) |
 | Solo compensaciones | `btnActFecha_Click` | solo `operacion = "COMPENSA"`; fecha en `yyyymmdd` |
 | Bucle | `btnActFecha_Click` | `CON ERROR EN SAP`: filas `estado = "CON ERROR EN SAP"` marcadas. `POR ENVIAR`: filas no `ENVIADO` marcadas + refresca `Grid1` en memoria |
@@ -63,6 +63,7 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 | Función nueva | `cambiarFechaContableNueva(estado, paquete, guid, fecha)` | llama a `PKG_F8_CAMBIA_FECHA_CONTABLE.prc_cambia_fecha_contable` (la función `cambiarFechaContable` vieja no se toca) |
 | Override al enviar | `btnEnviar_Click` | para `COMPENSA` en `POR ENVIAR`, `obtenerFechaContable(paquete, fechCont)` reemplaza `fechCont` con la fecha corregida de la tabla antes de `enviarSap` |
 | Visibilidad | `cmbEstado_Click` (dos ramas) | `btnActFecha` en `POR ENVIAR` y `CON ERROR EN SAP`, solo Chile y solo a los perfiles autorizados |
+| Visibilidad tras buscar | `btnBuscar_Click` | al terminar `listarAsociacion` llama a `cmbEstado_Click` para recalcular la visibilidad; antes solo cambiaba al tocar el combo Estado (03-12-2026) |
 | Tooltip | diseñador de `btnActFecha` | pasa de "Actualiza Fecha Contable Error SAP" a "Actualiza Fecha Contable (POR ENVIAR o Error SAP)" |
 
 `FrmFechaContable.frm` y `recaudacion.vbp` ya incluyen lo necesario; no cambian.
@@ -91,7 +92,7 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 
 ## Qué probar
 
-- Chile, perfil ADM: filtrar Envío Contable por `POR ENVIAR` con una operación de compensación, marcar filas y "Actualiza Fecha" → avisa la cantidad, la grilla muestra la fecha nueva y al "Enviar" SAP recibe la fecha corregida.
+- Chile, perfil ADM (o DIEZ 10 desde el 03-12-2026): filtrar Envío Contable por `POR ENVIAR` con una operación de compensación, marcar filas y "Actualiza Fecha" → avisa la cantidad, la grilla muestra la fecha nueva y al "Enviar" SAP recibe la fecha corregida.
 - Chile, `CON ERROR EN SAP` (compensación): se mantiene la corrección.
 - Perfil sin permiso: no ve el botón; si lo invoca, "Acceso denegado".
 - SFCL/FACO y operaciones no-COMPENSA: el botón no aparece / no cambia nada.
@@ -108,3 +109,5 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 - 01-12-2026 (2): al verificar contra la base (desarrollo/test), se corrigió el diseño: `PRC_UPDATE_F8_FECHA_CONTABLE` solo sirve para "CON ERROR EN SAP"; para "POR ENVIAR" se agrega `VTA_CAMBIO_FECHA_CONTABLE` (clave `a_numero_paquete`) y el override se aplica al enviar (la grilla `vta_envioContab_fr` es temporal y `a_id_guid` de POR ENVIAR es `sys_guid()`).
 - 01-12-2026 (3): revisión de coherencia del exe (perfil, check por estado, sin re-búsqueda, override antes de `enviarSap`, tooltip) y de la base (estados del combo, largos de `a_numero_paquete`, paquetes con varias filas). Se documentan los límites y se agrega Q7 a `05_pruebas.sql`.
 - 02-12-2026: revisión (ver arriba); se restaura el camino de producción para las operaciones no `COMPENSA` en `CON ERROR EN SAP`. `Form159.frm` sigue en `Cambios/` junto con FCDVT-32.
+- 03-12-2026: se autoriza también el perfil `PERFIL_USER_DIEZ` (10) — visibilidad en `cmbEstado_Click` y guard de `btnActFecha_Click` —, en Chile y en Colombia; la regla de perfiles pasa a 9 / -14 / 10. Sin cambios en la base (el control es solo del exe). Detalle en `Cambios/README.md` §2.8.
+- 03-12-2026 (2): `btnBuscar_Click` recalcula la visibilidad de `btnActFecha` (llamada a `cmbEstado_Click` después de `listarAsociacion`): antes el botón solo se reevaluaba al tocar el combo Estado, así que en `POR ENVIAR` no aparecía tras "Buscar" aunque el perfil estuviera autorizado.

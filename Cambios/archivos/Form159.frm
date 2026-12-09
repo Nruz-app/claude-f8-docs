@@ -30,7 +30,7 @@ Begin VB.Form Form159
       BackColor       =   &H00A4E8CB&
       Caption         =   "&Actualiza Fecha"
       Height          =   375
-      Left            =   10080
+      Left            =   9720
       Style           =   1  'Graphical
       TabIndex        =   10
       ToolTipText     =   "Actualiza Fecha Contable (POR ENVIAR o Error SAP)"
@@ -152,7 +152,7 @@ Begin VB.Form Form159
       BackColor       =   &H00A4E8CB&
       Caption         =   "&Excel"
       Height          =   375
-      Left            =   8880
+      Left            =   7680
       Style           =   1  'Graphical
       TabIndex        =   9
       ToolTipText     =   "Buscar según criterio seleccionado"
@@ -163,7 +163,7 @@ Begin VB.Form Form159
       BackColor       =   &H00A4E8CB&
       Caption         =   "&Enviar"
       Height          =   375
-      Left            =   6360
+      Left            =   5400
       Style           =   1  'Graphical
       TabIndex        =   8
       ToolTipText     =   "Buscar según criterio seleccionado"
@@ -174,7 +174,7 @@ Begin VB.Form Form159
       BackColor       =   &H00A4E8CB&
       Caption         =   "&Buscar"
       Height          =   375
-      Left            =   3480
+      Left            =   3000
       Style           =   1  'Graphical
       TabIndex        =   7
       ToolTipText     =   "Buscar según criterio seleccionado"
@@ -251,7 +251,7 @@ Begin VB.Form Form159
          _ExtentX        =   5953
          _ExtentY        =   661
          _Version        =   393216
-         Format          =   143196161
+         Format          =   147783681
          CurrentDate     =   43335
       End
       Begin MSComCtl2.DTPicker dtpFechIni 
@@ -263,7 +263,7 @@ Begin VB.Form Form159
          _ExtentX        =   5953
          _ExtentY        =   661
          _Version        =   393216
-         Format          =   143196161
+         Format          =   147783681
          CurrentDate     =   43335
       End
       Begin VB.Label lblLocal 
@@ -569,13 +569,17 @@ Private Sub btnActFecha_Click()
    Dim contador As Integer
      
    '---INI---- xintec-nruz 01-12-2026 FCDVT-27: solo perfiles ADM (9) y CTRCAJACENTRAL (-14) ----
-   If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
+   'If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
+   '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
+   '---INI---- xintec-nruz 03-12-2026 FCDVT-27/FCDVT-32: agrega perfil DIEZ (10) ----
+   If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
+   '---FIN---- xintec-nruz 03-12-2026 FCDVT-27/FCDVT-32 ----
       MsgBox "No tiene perfil autorizado para actualizar la fecha contable.", vbExclamation, "Acceso denegado"
       Exit Sub
    End If
    '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
-   Load FrmFechaContable
-   FrmFechaContable.Show vbModal
+   Load Form177
+   Form177.Show vbModal
    
    ' fechContable = Txtfechacontable.Text '
   
@@ -687,6 +691,9 @@ End Sub
 
 Private Sub btnBuscar_Click()
     Call listarAsociacion("", 1)
+    '---INI---- xintec-nruz 03-12-2026 FCDVT-27: recalcula la visibilidad de Actualiza Fecha tras Buscar (no depende de tocar Estado) ----
+    Call cmbEstado_Click
+    '---FIN---- xintec-nruz 03-12-2026 FCDVT-27 ----
 End Sub
 Private Sub btnEnviar_Click()
 Dim resul As Boolean
@@ -855,7 +862,10 @@ If (cmbOpera.Text <> "") Then
         '    btnActFecha.Visible = False
         'End If
         If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
-            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
+            '---INI---- xintec-nruz 03-12-2026 FCDVT-27: agrega perfil DIEZ (10) ----
+            'If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
+            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
+            '---FIN---- xintec-nruz 03-12-2026 FCDVT-27 ----
                 btnActFecha.Visible = True
             Else
                 btnActFecha.Visible = False
@@ -874,7 +884,10 @@ If (cmbOpera.Text <> "") Then
     End If
     '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, Actualiza Fecha en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
     ElseIf (Flg_Pais$ = "FACO") Then
-        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
+        '---INI---- xintec-nruz 03-12-2026 FCDVT-32: agrega perfil DIEZ (10) ----
+        'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
+        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
+        '---FIN---- xintec-nruz 03-12-2026 FCDVT-32 ----
             btnActFecha.Visible = True
         Else
             btnActFecha.Visible = False
@@ -892,7 +905,10 @@ Else
         '    btnActFecha.Visible = False
         'End If
         If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
-            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
+            '---INI---- xintec-nruz 03-12-2026 FCDVT-27: agrega perfil DIEZ (10) ----
+            'If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
+            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
+            '---FIN---- xintec-nruz 03-12-2026 FCDVT-27 ----
                 btnActFecha.Visible = True
             Else
                 btnActFecha.Visible = False
@@ -904,7 +920,10 @@ Else
     End If
     '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, Actualiza Fecha en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
     If (Flg_Pais$ = "FACO") Then
-        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
+        '---INI---- xintec-nruz 03-12-2026 FCDVT-32: agrega perfil DIEZ (10) ----
+        'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
+        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
+        '---FIN---- xintec-nruz 03-12-2026 FCDVT-32 ----
             btnActFecha.Visible = True
         Else
             btnActFecha.Visible = False
@@ -1783,15 +1802,15 @@ End If
 On Error GoTo oraerror
 Call conex.Open(sq)
 
-canfilas = conex.RecordCount
+canFilas = conex.RecordCount
 
 cantidadRegistro = 0
 montototalIni = 0
 
-If (canfilas > 0) Then
+If (canFilas > 0) Then
 
 
-For i = 0 To canfilas - 1
+For i = 0 To canFilas - 1
 
     paquete = conex.Fields(0).Value
     operacion = conex.Fields(1).Value
@@ -1808,7 +1827,7 @@ For i = 0 To canfilas - 1
     localResult = conex.Fields(12).Value
     estado = conex.Fields(13).Value
     descripcion = conex.Fields(14).Value
-    numDepo = conex.Fields(15).Value
+    numdepo = conex.Fields(15).Value
     numPareo = conex.Fields(16).Value
     tipoGrou = conex.Fields(17).Value
     
@@ -1864,7 +1883,7 @@ For i = 0 To canfilas - 1
     Grid1.TextMatrix(fila, 13) = localResult
     Grid1.TextMatrix(fila, 14) = estado
     Grid1.TextMatrix(fila, 15) = descripcion
-    Grid1.TextMatrix(fila, 16) = numDepo
+    Grid1.TextMatrix(fila, 16) = numdepo
     Grid1.TextMatrix(fila, 17) = numPareo
     Grid1.TextMatrix(fila, 18) = tipoGrou
     If (cmbEstado.Text = "CON EXITO EN SAP" Or cmbEstado.Text = "CON ERROR EN SAP") Then
@@ -2120,60 +2139,60 @@ Set apexcel = CreateObject("Excel.application")
 apexcel.Workbooks.Add
 Set newSheet = apexcel.Worksheets.Add
 newSheet.Name = "Buscar"
-apexcel.cells(1, 1).Value = "Asociacion Tienda"
+apexcel.Cells(1, 1).Value = "Asociacion Tienda"
 
-apexcel.cells(3, 1).Value = Grid1.TextMatrix(0, 1)
-apexcel.cells(3, 2).Value = Grid1.TextMatrix(0, 2)
-apexcel.cells(3, 3).Value = Grid1.TextMatrix(0, 3)
-apexcel.cells(3, 4).Value = Grid1.TextMatrix(0, 4)
-apexcel.cells(3, 5).Value = Grid1.TextMatrix(0, 5)
-apexcel.cells(3, 6).Value = Grid1.TextMatrix(0, 6)
-apexcel.cells(3, 7).Value = Grid1.TextMatrix(0, 7)
-apexcel.cells(3, 8).Value = Grid1.TextMatrix(0, 8)
-apexcel.cells(3, 9).Value = Grid1.TextMatrix(0, 9)
-apexcel.cells(3, 10).Value = Grid1.TextMatrix(0, 10)
-apexcel.cells(3, 11).Value = Grid1.TextMatrix(0, 11)
-apexcel.cells(3, 12).Value = Grid1.TextMatrix(0, 12)
-apexcel.cells(3, 13).Value = Grid1.TextMatrix(0, 13)
-apexcel.cells(3, 14).Value = Grid1.TextMatrix(0, 14)
-apexcel.cells(3, 15).Value = Grid1.TextMatrix(0, 15)
-apexcel.cells(3, 16).Value = Grid1.TextMatrix(0, 16)
-apexcel.cells(3, 17).Value = Grid1.TextMatrix(0, 17)
-apexcel.cells(3, 18).Value = Grid1.TextMatrix(0, 18)
+apexcel.Cells(3, 1).Value = Grid1.TextMatrix(0, 1)
+apexcel.Cells(3, 2).Value = Grid1.TextMatrix(0, 2)
+apexcel.Cells(3, 3).Value = Grid1.TextMatrix(0, 3)
+apexcel.Cells(3, 4).Value = Grid1.TextMatrix(0, 4)
+apexcel.Cells(3, 5).Value = Grid1.TextMatrix(0, 5)
+apexcel.Cells(3, 6).Value = Grid1.TextMatrix(0, 6)
+apexcel.Cells(3, 7).Value = Grid1.TextMatrix(0, 7)
+apexcel.Cells(3, 8).Value = Grid1.TextMatrix(0, 8)
+apexcel.Cells(3, 9).Value = Grid1.TextMatrix(0, 9)
+apexcel.Cells(3, 10).Value = Grid1.TextMatrix(0, 10)
+apexcel.Cells(3, 11).Value = Grid1.TextMatrix(0, 11)
+apexcel.Cells(3, 12).Value = Grid1.TextMatrix(0, 12)
+apexcel.Cells(3, 13).Value = Grid1.TextMatrix(0, 13)
+apexcel.Cells(3, 14).Value = Grid1.TextMatrix(0, 14)
+apexcel.Cells(3, 15).Value = Grid1.TextMatrix(0, 15)
+apexcel.Cells(3, 16).Value = Grid1.TextMatrix(0, 16)
+apexcel.Cells(3, 17).Value = Grid1.TextMatrix(0, 17)
+apexcel.Cells(3, 18).Value = Grid1.TextMatrix(0, 18)
 
 If (cmbEstado.Text = "CON EXITO EN SAP" Or cmbEstado.Text = "CON ERROR EN SAP") Then
-    apexcel.cells(3, 19).Value = Grid1.TextMatrix(0, 19)
-    apexcel.cells(3, 20).Value = Grid1.TextMatrix(0, 20)
+    apexcel.Cells(3, 19).Value = Grid1.TextMatrix(0, 19)
+    apexcel.Cells(3, 20).Value = Grid1.TextMatrix(0, 20)
 
 End If
 
 d = 4
 For i = 1 To Grid1.Rows - 1
 
-    apexcel.cells(i + 3, 1).Value = Grid1.TextMatrix(i, 1)
-    apexcel.cells(i + 3, 2).Value = Grid1.TextMatrix(i, 2)
-    apexcel.cells(i + 3, 3).Value = Grid1.TextMatrix(i, 3)
-    apexcel.cells(i + 3, 4).Value = Grid1.TextMatrix(i, 4)
-    apexcel.cells(i + 3, 5).Value = Grid1.TextMatrix(i, 5)
-    apexcel.cells(i + 3, 6).Value = Grid1.TextMatrix(i, 6)
-    apexcel.cells(i + 3, 7).Value = Grid1.TextMatrix(i, 7)
+    apexcel.Cells(i + 3, 1).Value = Grid1.TextMatrix(i, 1)
+    apexcel.Cells(i + 3, 2).Value = Grid1.TextMatrix(i, 2)
+    apexcel.Cells(i + 3, 3).Value = Grid1.TextMatrix(i, 3)
+    apexcel.Cells(i + 3, 4).Value = Grid1.TextMatrix(i, 4)
+    apexcel.Cells(i + 3, 5).Value = Grid1.TextMatrix(i, 5)
+    apexcel.Cells(i + 3, 6).Value = Grid1.TextMatrix(i, 6)
+    apexcel.Cells(i + 3, 7).Value = Grid1.TextMatrix(i, 7)
     MontoPun = Grid1.TextMatrix(i, 8)
     Monto = Replace(MontoPun, ".", "")
-    apexcel.cells(i + 3, 8).Value = Monto
-    apexcel.cells(i + 3, 9).Value = Grid1.TextMatrix(i, 9)
-    apexcel.cells(i + 3, 10).Value = Grid1.TextMatrix(i, 10)
-    apexcel.cells(i + 3, 11).Value = Grid1.TextMatrix(i, 11)
-    apexcel.cells(i + 3, 12).Value = Grid1.TextMatrix(i, 12)
-    apexcel.cells(i + 3, 13).Value = Grid1.TextMatrix(i, 13)
-    apexcel.cells(i + 3, 14).Value = Grid1.TextMatrix(i, 14)
-    apexcel.cells(i + 3, 15).Value = Grid1.TextMatrix(i, 15)
-    apexcel.cells(i + 3, 16).Value = Grid1.TextMatrix(i, 16)
-    apexcel.cells(i + 3, 17).Value = Grid1.TextMatrix(i, 17)
-    apexcel.cells(i + 3, 18).Value = Grid1.TextMatrix(i, 18)
+    apexcel.Cells(i + 3, 8).Value = Monto
+    apexcel.Cells(i + 3, 9).Value = Grid1.TextMatrix(i, 9)
+    apexcel.Cells(i + 3, 10).Value = Grid1.TextMatrix(i, 10)
+    apexcel.Cells(i + 3, 11).Value = Grid1.TextMatrix(i, 11)
+    apexcel.Cells(i + 3, 12).Value = Grid1.TextMatrix(i, 12)
+    apexcel.Cells(i + 3, 13).Value = Grid1.TextMatrix(i, 13)
+    apexcel.Cells(i + 3, 14).Value = Grid1.TextMatrix(i, 14)
+    apexcel.Cells(i + 3, 15).Value = Grid1.TextMatrix(i, 15)
+    apexcel.Cells(i + 3, 16).Value = Grid1.TextMatrix(i, 16)
+    apexcel.Cells(i + 3, 17).Value = Grid1.TextMatrix(i, 17)
+    apexcel.Cells(i + 3, 18).Value = Grid1.TextMatrix(i, 18)
     'apexcel.cells(i + 3, 4).Value = Format(Trim(Grid1.TextMatrix(i, 6)), "dd-mm-yyyy")
     If (cmbEstado.Text = "CON EXITO EN SAP" Or cmbEstado.Text = "CON ERROR EN SAP") Then
-        apexcel.cells(i + 3, 19).Value = Grid1.TextMatrix(i, 19)
-        apexcel.cells(i + 3, 20).Value = Grid1.TextMatrix(i, 20)
+        apexcel.Cells(i + 3, 19).Value = Grid1.TextMatrix(i, 19)
+        apexcel.Cells(i + 3, 20).Value = Grid1.TextMatrix(i, 20)
     End If
 Next i
 
@@ -2471,9 +2490,9 @@ sq = sq & " and sa.sap_coddif = " & codOpera
 
 Call con.Open(sq)
 
-canfilas = con.RecordCount
+canFilas = con.RecordCount
 
-If (canfilas > 0) Then
+If (canFilas > 0) Then
     validar = True
 Else
     validar = False
@@ -2576,9 +2595,9 @@ sq = " select * from sap_enviados2_aux "
 
 Call con.Open(sq)
 
-canfilas = con.RecordCount
+canFilas = con.RecordCount
 
-If (canfilas > 0) Then
+If (canFilas > 0) Then
     validarAux = True
 Else
     validarAux = False

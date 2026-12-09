@@ -82,7 +82,7 @@ hr.fullcontent
                 <h3 class="formtitle"><img src="https://falabella.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
                         [FCDVT-27]&nbsp;<a href="https://falabella.atlassian.net/browse/FCDVT-27">[SCCFIN][F8] HU-08 · Cambiar fecha contable previo al envío (Falabella CL)</a>
             <span class="subText">
-               Creada: 13/oct/26                   &nbsp;Actualizada: 01/dic/26
+               Creada: 13/oct/26                   &nbsp;Actualizada: 04/dic/26
 
                                             </span>
             </h3>
@@ -90,7 +90,7 @@ hr.fullcontent
     </tr>
     <tr>
         <td width="20%"><b>Estado:</b></td>
-        <td width="80%">Ready for Dev</td>
+        <td width="80%">In Dev</td>
     </tr>
     <tr>
         <td width="20%"><b>Proyecto:</b></td>
@@ -377,7 +377,7 @@ hr.fullcontent
         <td id="descriptionArea">
             <h3><a name="Historia"></a>Historia</h3>
 
-<p>Como contabilidad de tesorería de Falabella Chile, quiero corregir la fecha contable de los registros antes de enviarlos a SAP (sistema contable corporativo), para evitar el rechazo de SAP en el cierre de mes y no tener que esperar el error para corregir.</p>
+<p>Como contabilidad de tesorería de Falabella Chile, quiero corregir la (fecha contable y fecha de envió) de los registros antes de enviarlos a SAP (sistema contable corporativo), para evitar el rechazo de SAP en el cierre de mes y no tener que esperar el error para corregir.</p>
 
 <h3><a name="Criteriosdeaceptaci%C3%B3n"></a>Criterios de aceptación</h3>
 
@@ -392,10 +392,11 @@ Escenario: registros ya enviados
   Cuando el usuario intenta actualizar la fecha contable
   Entonces el sistema no lo permite
 
-Escenario: período cerrado
-  Dado una fecha de un período contable cerrado
-  Cuando el usuario la ingresa
-  Entonces el sistema la rechaza
+Escenario: Al actualizar la fecha
+Dado que los registros tienen una fecha incorrecta
+Cuando el usuario actualiza la fecha
+Entonces solo puedo seleccionar una fecha dentro del mes actual, hasta fin de mes, y la fecha contable debe ser distinta a la fecha de venta
+
 
 Escenario: SAP recibe la fecha corregida
   Dado registros con la fecha contable actualizada
@@ -430,8 +431,8 @@ Escenario: SAP recibe la fecha corregida
 <div class='table-wrap'>
 <table class='confluenceTable'><tbody>
 <tr>
-<th class='confluenceTh'>Tabla u objeto</th>
-<th class='confluenceTh'>Columnas o detalle</th>
+<th class='confluenceTh'><b>Tabla u objeto</b></th>
+<th class='confluenceTh'><b>Columnas o detalle</b></th>
 </tr>
 <tr>
 <td class='confluenceTd'><tt>VTA_ENVIOCONTAB</tt></td>
@@ -451,11 +452,7 @@ Escenario: SAP recibe la fecha corregida
 
 <p><b>Cómo se divide la historia padre</b></p>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163039" alt="image-20261013-195000.png" width="970" style="border: 0px solid black" /></span></p>
-
-
-
-
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163039" alt="image-20261013-195000.png" height="183" width="970" style="border: 0px solid black" /></span></p>
 
 <hr />
 
@@ -463,15 +460,13 @@ Escenario: SAP recibe la fecha corregida
 
 <p>F8 · Envío Contable, operación Diferencia no Imputable, estado POR ENVIAR.</p>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163040" alt="image-20261013-195012.png" width="550" style="border: 0px solid black" /></span></p>
-
-
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163040" alt="image-20261013-195012.png" height="183" width="550" style="border: 0px solid black" /></span></p>
 
 <hr />
 
 <h4><a name="DiagramasBPMNdelainiciativa"></a>Diagramas BPMN de la iniciativa</h4>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163041" alt="image-20261013-195030.png" width="970" style="border: 0px solid black" /></span></p>
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163041" alt="image-20261013-195030.png" height="183" width="970" style="border: 0px solid black" /></span></p>
 
 <h4><a name="Procesodellegadoinvolucrado"></a>Proceso del legado involucrado</h4>
 
@@ -487,13 +482,13 @@ Escenario: SAP recibe la fecha corregida
 
 <p><b>Cierre general y contabilización · situación actual en el legado</b></p>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163038" alt="image-20261013-195134.png" width="970" style="border: 0px solid black" /></span></p>
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163038" alt="image-20261013-195134.png" height="183" width="970" style="border: 0px solid black" /></span></p>
             <br/>
         </td>
     </tr>
     </table>
 
-Generado a las Tue Dec 01 17:37:50 UTC 2026 por ext_nruz usando JIRA 1001.0.0-SNAPSHOT#100297-rev:4c5b7742497988c42e5ba404f90529bc2f992fb4.
+Generado a las Wed Dec 09 12:58:08 UTC 2026 por ext_nruz usando JIRA 1001.0.0-SNAPSHOT#100299-rev:e82c897d1065a0bb38977931bb0b8397a55cf28f.
 
 </body>
 </html>

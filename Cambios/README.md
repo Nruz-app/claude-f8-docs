@@ -14,6 +14,8 @@ Actualizado el 01-12-2026 (FCDVT-27): `Form159.frm` — el botón **Actualiza Fe
 
 Actualizado el 02-12-2026 (FCDVT-32 + revisión de FCDVT-27): `Form159.frm` — **Actualiza Fecha** también para **Falabella Colombia (`FACO`)**, en **todas las operaciones**, en `POR ENVIAR` y `CON ERROR EN SAP`, perfiles ADM (9) y CTRCAJACENTRAL (-14), con el package nuevo `PKG_F8_CAMBIA_FEC_CONT_FACO` y la tabla `VTA_FACOCAMBIO_FECHA_CONTABLE` (`docs/sql/FCDVT-32/`). En la operación 22 (`RC.`) cambia "Fech Con." (`N_IDPAREO`) y "Fech Envío" (`D_FECHA_CONTABLE`); en las demás, `D_FECHA_CONTABLE`. En Colombia se habilita además marcar y **reenviar** la operación 22 en `CON ERROR EN SAP` (antes bloqueado en `cmbOpera_Click`, `listarAsociacion`, `Grid1_Click` y `Grid1_DblClick`). En Chile se **restaura** el comportamiento de producción para las operaciones que no son `COMPENSA` en `CON ERROR EN SAP` (`cambiarFechaContable` → `PKG_FR_F8_INT_SAP.PRC_UPDATE_F8_FECHA_CONTABLE`), que el cambio del 01-12 había quitado (§2.8). Respaldo del estado anterior (solo FCDVT-27): `FTEPROD/Form159.frm.bak_FCDVT-32`.
 
+Actualizado el 03-12-2026 (FCDVT-27 + FCDVT-32): `Form159.frm` — **Actualiza Fecha** queda autorizado también para el perfil **DIEZ (10)** (`PERFIL_USER_DIEZ`), en Chile y en Colombia: se agrega a las cuatro ramas de visibilidad de `cmbEstado_Click` y al guard de `btnActFecha_Click` (que es común a ambos países); antes solo ADM (9) y CTRCAJACENTRAL (-14). Es una decisión de negocio: el perfil 10 puede cambiar la fecha contable también en producción (§2.8). Además, `btnBuscar_Click` llama a `cmbEstado_Click` para recalcular la visibilidad del botón al terminar la búsqueda (§2.8).
+
 **Regla:** esta carpeta siempre refleja `FTEPROD/`. Todo cambio en un fuente de `FTEPROD/` se lleva aquí en la misma tarea (copia en `archivos/`, diff, este README y `MANIFIESTO.md5`). Ver CLAUDE.md §9.
 
 Contenido de esta carpeta:
@@ -37,7 +39,7 @@ Contenido de esta carpeta:
 | 4b | `Form175.frm` + `Form175.frx` | FCDVT-14 | **Nuevo** | +260 | — | `b5e227e7…` / `cc816b30…` (el `.frx` es copia de `Form174.frx`) |
 | 4c | `Form176.frm` + `Form176.frx` | FCDVT-259 | **Nuevo** | +628 | — | `b14ace09…` / `cc816b30…` (el `.frx` es copia de `Form174.frx`) |
 | 5 | `recaudacion.vbp` | FCDVT-14 + FCDVT-259 | Agregar tres líneas (`Form174`, `Form175`, `Form176`) | +3 útiles | `d986352f…` | (no se copia, §2.5) |
-| 6 | `Form159.frm` | FCDVT-27 + FCDVT-32 | Modificado | +271 / −16 | `2085ea41…` | `56cf34a6…` |
+| 6 | `Form159.frm` | FCDVT-27 + FCDVT-32 | Modificado | +290 / −16 | `2085ea41…` | `15b1c031…` |
 | — | `Módulo1.bas` | Versión | **Falta hacerlo** | — | — | Subir `Gversion` (§3) |
 
 **No se llevan:**
@@ -214,8 +216,9 @@ Se abre desde el botón Y ▸ "Exportar Cierres Y y Z" (`EXPYZ`, permiso 461, §
 
 | Bloque (marca `xintec-nruz 01-12-2026`) | Dónde | Qué hace |
 |---|---|---|
-| Perfil autorizado | `btnActFecha_Click` | Solo `PERFIL_USER_ADM` (9) y `PERFIL_USER_CTRCAJACENTRAL` (-14); el resto recibe "Acceso denegado" |
+| Perfil autorizado | `btnActFecha_Click` | Solo `PERFIL_USER_ADM` (9) y `PERFIL_USER_CTRCAJACENTRAL` (-14); desde el 03-12-2026 también `PERFIL_USER_DIEZ` (10); el resto recibe "Acceso denegado" |
 | Visibilidad | `cmbEstado_Click` (dos ramas) | `btnActFecha` se muestra en `POR ENVIAR` y `CON ERROR EN SAP`, solo Chile y solo a los perfiles autorizados |
+| Visibilidad tras buscar | `btnBuscar_Click` (03-12-2026) | al terminar `listarAsociacion("", 1)` llama a `cmbEstado_Click` para recalcular la visibilidad; antes el botón solo se reevaluaba al tocar el combo Estado y en `POR ENVIAR` no aparecía tras "Buscar" |
 | Columna del check | `btnActFecha_Click` | `marcado` se lee de la columna 21 en `CON ERROR EN SAP` y de la 19 en `POR ENVIAR` (igual que `btnEnviar_Click`) |
 | Solo compensaciones | `btnActFecha_Click` | Solo procesa filas con `operacion = "COMPENSA"`; fecha en `yyyymmdd` |
 | Bucle de actualización | `btnActFecha_Click` | `CON ERROR EN SAP`: filas `estado = "CON ERROR EN SAP"` marcadas. `POR ENVIAR`: filas no `ENVIADO` marcadas, refresca `Grid1` en memoria. Avisa la cantidad |
@@ -230,11 +233,15 @@ Se abre desde el botón Y ▸ "Exportar Cierres Y y Z" (`EXPYZ`, permiso 461, §
 
 **Revisión del 02-12-2026 (FCDVT-27):** en producción, en `CON ERROR EN SAP`, el botón también procesaba las operaciones que **no** son `COMPENSA` con `cambiarFechaContable` → `PKG_FR_F8_INT_SAP.PRC_UPDATE_F8_FECHA_CONTABLE` (fecha en `yyyymmdd`, que ese procedimiento graba en `N_IDPAREO`). El cambio del 01-12 lo había limitado a `COMPENSA`; se restaura tal cual (marca `xintec-nruz 02-12-2026 FCDVT-27`). En Chile la operación 22 en `CON ERROR EN SAP` sigue sin poder marcarse (`Grid1_Click`/`DblClick`, como en producción), así que en la práctica afecta a las demás operaciones no `COMPENSA`.
 
+**Perfil DIEZ (10), 03-12-2026 (FCDVT-27 + FCDVT-32):** se agrega `PERFIL_USER_DIEZ` (10, `Módulo1.bas:174`) a la condición de perfil en los cinco puntos donde se evalúa (marcas `xintec-nruz 03-12-2026 FCDVT-27` en las ramas de Chile y `FCDVT-32` en las de Colombia): el guard de `btnActFecha_Click` (común a ambos países) y las cuatro ramas de visibilidad de `cmbEstado_Click` (Chile y FACO, con y sin operación elegida). Motivo: habilitar la prueba y el uso del botón con el perfil 10. No hay cambios en la base (el control de perfil es solo del exe) ni en `FrmFechaContable`. La regla de negocio pasa a ser 9 / -14 / 10.
+
+**Visibilidad tras "Buscar", 03-12-2026 (FCDVT-27):** `btnBuscar_Click` llama a `cmbEstado_Click` después de `listarAsociacion("", 1)` (marca `xintec-nruz 03-12-2026 FCDVT-27`). Motivo: la visibilidad de `btnActFecha` solo se recalculaba en `cmbEstado_Click`, así que al entrar, elegir `POR ENVIAR` y pulsar "Buscar" el botón quedaba como estaba; ahora se recalcula solo. También deja `btnEnviar.Enabled` coherente con el estado elegido.
+
 **FCDVT-32 (Colombia, `Flg_Pais$ = "FACO"`), marcas `xintec-nruz 02-12-2026 FCDVT-32`:**
 
 | Bloque | Dónde | Qué hace |
 |---|---|---|
-| Visibilidad | `cmbEstado_Click` (rama `ElseIf FACO` nueva y rama sin operación) | `btnActFecha` en `POR ENVIAR` y `CON ERROR EN SAP` para los perfiles 9 / -14; con operación elegida deja `btnEnviar` habilitado |
+| Visibilidad | `cmbEstado_Click` (rama `ElseIf FACO` nueva y rama sin operación) | `btnActFecha` en `POR ENVIAR` y `CON ERROR EN SAP` para los perfiles 9 / -14 / 10; con operación elegida deja `btnEnviar` habilitado |
 | Actualizar | `btnActFecha_Click` | Todas las operaciones. `CON ERROR EN SAP`: filas marcadas (col 21) en ese estado. `POR ENVIAR`: filas marcadas (col 19) no `ENVIADO`; refresca la grilla en memoria (col 10 y, en `RC.`, col 4) sin re-buscar. Solo cuenta las que se grabaron bien |
 | Override al enviar | `btnEnviar_Click` | En `POR ENVIAR`, para las filas que se envían, `obtenerFechaContableFaco(paquete)`: si hay corrección reemplaza `fechCont` y, en `RC.`, `pareo` (`yyyymmdd`) antes de `enviarSap`. Si falla la lectura muestra el error (no lo oculta) y envía con la fecha de la grilla |
 | Reenvío de la 22 | `cmbOpera_Click`, `listarAsociacion`, `Grid1_Click`, `Grid1_DblClick` | En FACO ya no se bloquea Enviar ni la marca de filas para la operación 22 en `CON ERROR EN SAP`. El reenvío es el existente: `cambiarEstado` → `PKG_FACO_F8_INT_SAP.PRC_UPDATE_F8` (pasa a `POR ENVIAR A SAP`). Perú y los demás países siguen igual |

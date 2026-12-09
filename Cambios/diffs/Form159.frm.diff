@@ -9,12 +9,16 @@
        Top             =   3840
        Visible         =   0   'False
        Width           =   1335
-@@ -568,6 +568,12 @@
+@@ -568,6 +568,16 @@
     Dim iRespuesta As Integer
     Dim contador As Integer
       
 +   '---INI---- xintec-nruz 01-12-2026 FCDVT-27: solo perfiles ADM (9) y CTRCAJACENTRAL (-14) ----
-+   If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++   'If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++   '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
++   '---INI---- xintec-nruz 03-12-2026 FCDVT-27/FCDVT-32: agrega perfil DIEZ (10) ----
++   If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
++   '---FIN---- xintec-nruz 03-12-2026 FCDVT-27/FCDVT-32 ----
 +      MsgBox "No tiene perfil autorizado para actualizar la fecha contable.", vbExclamation, "Acceso denegado"
 +      Exit Sub
 +   End If
@@ -22,7 +26,7 @@
     Load FrmFechaContable
     FrmFechaContable.Show vbModal
     
-@@ -596,31 +602,76 @@
+@@ -596,31 +606,76 @@
           operacion = Grid1.TextMatrix(i, 2)
           estado = Grid1.TextMatrix(i, 14)
           Guid = Grid1.TextMatrix(i, 11)
@@ -107,7 +111,17 @@
          End If
          
          
-@@ -680,6 +731,11 @@
+@@ -636,6 +691,9 @@
+ 
+ Private Sub btnBuscar_Click()
+     Call listarAsociacion("", 1)
++    '---INI---- xintec-nruz 03-12-2026 FCDVT-27: recalcula la visibilidad de Actualiza Fecha tras Buscar (no depende de tocar Estado) ----
++    Call cmbEstado_Click
++    '---FIN---- xintec-nruz 03-12-2026 FCDVT-27 ----
+ End Sub
+ Private Sub btnEnviar_Click()
+ Dim resul As Boolean
+@@ -680,6 +738,11 @@
  
  fechaVen = Grid1.TextMatrix(i, 9)
  fechCont = Grid1.TextMatrix(i, 10)
@@ -119,7 +133,7 @@
  Guid = Grid1.TextMatrix(i, 11)
  bp = Grid1.TextMatrix(i, 12)
  localResult = Grid1.TextMatrix(i, 13)
-@@ -696,6 +752,17 @@
+@@ -696,6 +759,17 @@
  Else
      marcado = Grid1.TextMatrix(i, 19)
  End If
@@ -137,7 +151,7 @@
  'CCG xintec MAPE MPAM SPOR 28-04-2020
  If ((Flg_Pais$ = "") Or (Flg_Pais$ = "FACO") Or (Flg_Pais$ = "PER") Or (Flg_Pais$ = "FAOR") Or (Flg_Pais$ = "FAIQ") Or (Flg_Pais$ = "HTPE") Or (Flg_Pais$ = "MPAM") Or (Flg_Pais$ = "MAPE") Or (Flg_Pais$ = "SPOR")) Then
  
-@@ -781,11 +848,22 @@
+@@ -781,11 +855,25 @@
              End If
              
              If (Flg_Pais$ = "") Then
@@ -150,7 +164,10 @@
 +        '    btnActFecha.Visible = False
 +        'End If
 +        If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
-+            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++            '---INI---- xintec-nruz 03-12-2026 FCDVT-27: agrega perfil DIEZ (10) ----
++            'If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
++            '---FIN---- xintec-nruz 03-12-2026 FCDVT-27 ----
 +                btnActFecha.Visible = True
 +            Else
 +                btnActFecha.Visible = False
@@ -162,13 +179,16 @@
       Else
              'XINTEC CCG
              If (codOpera = 22 And estado = "CON ERROR EN SAP") Then
-@@ -794,16 +872,45 @@
+@@ -794,16 +882,54 @@
                  btnEnviar.Enabled = True
              End If
      End If
 +    '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, Actualiza Fecha en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
 +    ElseIf (Flg_Pais$ = "FACO") Then
-+        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
++        '---INI---- xintec-nruz 03-12-2026 FCDVT-32: agrega perfil DIEZ (10) ----
++        'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
++        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
++        '---FIN---- xintec-nruz 03-12-2026 FCDVT-32 ----
 +            btnActFecha.Visible = True
 +        Else
 +            btnActFecha.Visible = False
@@ -187,7 +207,10 @@
 +        '    btnActFecha.Visible = False
 +        'End If
 +        If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
-+            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++            '---INI---- xintec-nruz 03-12-2026 FCDVT-27: agrega perfil DIEZ (10) ----
++            'If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
++            If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
++            '---FIN---- xintec-nruz 03-12-2026 FCDVT-27 ----
 +                btnActFecha.Visible = True
 +            Else
 +                btnActFecha.Visible = False
@@ -199,7 +222,10 @@
 +    End If
 +    '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, Actualiza Fecha en POR ENVIAR y CON ERROR EN SAP, perfil ADM/CTRCAJACENTRAL ----
 +    If (Flg_Pais$ = "FACO") Then
-+        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
++        '---INI---- xintec-nruz 03-12-2026 FCDVT-32: agrega perfil DIEZ (10) ----
++        'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
++        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
++        '---FIN---- xintec-nruz 03-12-2026 FCDVT-32 ----
              btnActFecha.Visible = True
          Else
              btnActFecha.Visible = False
@@ -209,7 +235,7 @@
      btnEnviar.Enabled = True
  End If
  
-@@ -900,7 +1007,9 @@
+@@ -900,7 +1026,9 @@
          
          estado = cmbEstado.Text
           
@@ -220,7 +246,7 @@
              btnEnviar.Enabled = False
          Else
              btnEnviar.Enabled = True
-@@ -1816,7 +1925,9 @@
+@@ -1816,7 +1944,9 @@
      End If
  Else
      'XINTEC CCG
@@ -231,7 +257,7 @@
          btnEnviar.Enabled = False
      Else
          btnEnviar.Enabled = True
-@@ -1973,7 +2084,9 @@
+@@ -1973,7 +2103,9 @@
  Else
      'CCG xintec HTPE || MAPE || MPAM || SPOR 28-04-2020
      If (Flg_Pais$ = "FACO" Or Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "FAIQ" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "SPOR" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "MAPE") Then
@@ -242,7 +268,7 @@
              If (hdTodos.Text = "T") Then
                  hdTodos.Text = ""
              Else
-@@ -2180,7 +2293,9 @@
+@@ -2180,7 +2312,9 @@
  '**********************
  'CCG xintec MAPE MPAM SPOR 28-04-2020
  If (Flg_Pais$ = "FACO" Or Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "FAIQ" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "SPOR" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "MAPE") Then
@@ -253,7 +279,7 @@
  
              With Grid1
  
-@@ -2506,4 +2621,144 @@
+@@ -2506,4 +2640,144 @@
  
  End Function
  

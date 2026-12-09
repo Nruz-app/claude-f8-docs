@@ -1,21 +1,23 @@
-# MANIFIESTO FCDVT-27 - estado congelado: cambiar fecha contable previo al envio (Falabella Chile, Form159 + PKG_F8_CAMBIA_FECHA_CONTABLE)
-# Fecha: 2026-12-01. Form159: boton Actualiza Fecha en POR ENVIAR + CON ERROR EN SAP, perfiles ADM(9) y CTRCAJACENTRAL(-14), solo compensaciones (COMPENSA). POR ENVIAR: guarda la fecha corregida en VTA_CAMBIO_FECHA_CONTABLE (clave a_numero_paquete) y Form159 la aplica al enviar (override). CON ERROR EN SAP: actualiza sap_enviados_fr. HU-08.3 (periodo cerrado) y HU-08.4 (auditoria) NO se implementan por decision. Sin compilar.
+﻿# MANIFIESTO FCDVT-27 - estado congelado: cambiar fecha contable previo al envio (Falabella Chile, Form159 + PKG_F8_CAMBIA_FECHA_CONTABLE)
+# Fecha: 2026-12-01, actualizado 2026-12-03. Form159: boton Actualiza Fecha en POR ENVIAR + CON ERROR EN SAP, perfiles ADM(9), CTRCAJACENTRAL(-14) y DIEZ(10), solo compensaciones (COMPENSA) en Chile y todas las operaciones en Colombia. POR ENVIAR: guarda la fecha corregida en VTA_CAMBIO_FECHA_CONTABLE (clave a_numero_paquete) y Form159 la aplica al enviar (override). CON ERROR EN SAP: actualiza sap_enviados_fr. HU-08.3 (periodo cerrado) y HU-08.4 (auditoria) NO se implementan por decision. Sin compilar.
 # Verificar desde la raiz del repo doc (Git Bash): grep -v '^#' MANIFIESTO_FCDVT-27.md5 | md5sum -c  (en esta copia el repo doc no esta bajo docs/: quitar el prefijo docs/ y resolver FTEPROD/ como ../../FTEPROD/)
 # Convencion: MD5 crudo del disco (Get-FileHash) para todo; texto con CRLF, binarios (.frx/.png/.doc) crudos.
 # Nota: docs/Cambios/README.md y docs/Cambios/MANIFIESTO.md5 tambien cambian por la replicacion de Form159.
-d6de7c53cdf293e1e12e62e9a711802e *FTEPROD/Form159.frm
-5a9bfc208cb39c15d1434221d2573422 *docs/README_FCDVT-27.md
+# 2026-12-03: FCDVT-27/FCDVT-32: Form159 autoriza tambien el perfil DIEZ (10) (Chile y Colombia). Sin cambios en la base: el control de perfil es solo del exe. Se regeneran todos los hashes al estado del disco (varios venian atrasados del 02-12).
+# 2026-12-03 (2): FCDVT-27: btnBuscar_Click recalcula la visibilidad de btnActFecha (Call cmbEstado_Click tras listarAsociacion). Sin cambios en la base. Se regeneran los hashes al estado del disco.
+15b1c0316fac2f31dbf8b55dc6fec0a8 *FTEPROD/Form159.frm
+9d751adb6c4cd875c590b2e3bc631b58 *docs/README_FCDVT-27.md
 d716f48c9b0519e57cced5c7140a5d19 *docs/sql/FCDVT-27/00_prechecks.sql
-f69ceb7ef93a5ead5f934a9a79a524fb *docs/sql/FCDVT-27/00_LEEME.md
+9b27453675260f463bf222b45c9c42ad *docs/sql/FCDVT-27/00_LEEME.md
 ff8e8286bd66711d7cde3ff2f7c93110 *docs/sql/FCDVT-27/01_tabla_cambio_fecha_contable.sql
 9de996c7c76ac6eb1a8f59bafb19a694 *docs/sql/FCDVT-27/02_pkg_f8_cambia_fecha_contable_spec.sql
 db5a25309ae533ad2a8b03907e8ad8a4 *docs/sql/FCDVT-27/03_pkg_f8_cambia_fecha_contable_body.sql
-5e0ceaccc2e3a3a10b5e1b96a2be3bed *docs/sql/FCDVT-27/04_grants_sinonimos.sql
+9ecf5da9e4a764712bcbb02f263b861b *docs/sql/FCDVT-27/04_grants_sinonimos.sql
 f2054c90fbc11a4c2232fc1bbe7c1a2a *docs/sql/FCDVT-27/05_pruebas.sql
-2aba71424914c5485b610f1969b820eb *docs/sql/FCDVT-27/99_rollback.sql
+dfd56fb011000f3a91c9fb0570a65e40 *docs/sql/FCDVT-27/99_rollback.sql
 5c6000bd9610bfeb33f59f9056e63065 *docs/sql/FCDVT-27/INSTALAR.sql
-05dd498884c674f83980c9fb05f35713 *docs/Cambios/README.md
-92efcda5981216a32742a8bee8cf3bf1 *docs/Cambios/MANIFIESTO.md5
-d6de7c53cdf293e1e12e62e9a711802e *docs/Cambios/archivos/Form159.frm
+3b1343ccc6a6ec69b58a67a53d62b85d *docs/Cambios/README.md
+43ad21a01bdb0c20d8967b3a3eedc094 *docs/Cambios/MANIFIESTO.md5
+15b1c0316fac2f31dbf8b55dc6fec0a8 *docs/Cambios/archivos/Form159.frm
 2085ea4112222392da1ebc26c523fa4b *docs/Cambios/PROD/Form159.frm
-9871948a946391d69af9efafc37d0131 *docs/Cambios/diffs/Form159.frm.diff
+2e111cfbf0df2ab9b7bae24fe65098a6 *docs/Cambios/diffs/Form159.frm.diff

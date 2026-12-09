@@ -82,7 +82,7 @@ hr.fullcontent
                 <h3 class="formtitle"><img src="https://falabella.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
                         [FCDVT-32]&nbsp;<a href="https://falabella.atlassian.net/browse/FCDVT-32">[SCCFIN][F8] HU-09 · Cambiar fecha contable previo al envío (Falabella CO)</a>
             <span class="subText">
-               Creada: 13/oct/26                   &nbsp;Actualizada: 01/dic/26
+               Creada: 13/oct/26                   &nbsp;Actualizada: 04/dic/26
 
                                             </span>
             </h3>
@@ -377,7 +377,7 @@ hr.fullcontent
         <td id="descriptionArea">
             <h3><a name="Historia"></a>Historia</h3>
 
-<p>Como contabilidad de tesorería de Falabella Colombia, quiero corregir la fecha de los registros antes de enviarlos a SAP (sistema contable corporativo), para que SAP no rechace en el cierre de mes lo que se envía el día 2 con fecha del mes anterior.</p>
+<p>Como contabilidad de tesorería de Falabella Colombia, quiero corregir la (fecha contable y fecha de envió )de los registros antes de enviarlos a SAP (sistema contable corporativo), para que SAP no rechace en el cierre de mes lo que se envía el día 2 con fecha del mes anterior.</p>
 
 <h3><a name="Criteriosdeaceptaci%C3%B3n"></a>Criterios de aceptación</h3>
 
@@ -387,10 +387,11 @@ hr.fullcontent
   Cuando el usuario actualiza la fecha
   Entonces los registros quedan con la nueva fecha antes del envío
 
-Escenario: registros ya enviados
-  Dado registros ya enviados
-  Cuando el usuario intenta actualizar la fecha
-  Entonces el sistema no lo permite
+Escenario: Al actualizar la fecha
+Dado que los registros tienen una fecha incorrecta
+Cuando el usuario actualiza la fecha
+Entonces solo puedo seleccionar una fecha dentro del mes actual, hasta fin de mes, y la fecha contable debe ser distinta a la fecha de venta
+
 
 Escenario: reenvío de lo rechazado por SAP
   Dado registros de Colombia en estado Con error en SAP
@@ -423,8 +424,8 @@ Escenario: reenvío de lo rechazado por SAP
 <div class='table-wrap'>
 <table class='confluenceTable'><tbody>
 <tr>
-<th class='confluenceTh'>Tabla u objeto</th>
-<th class='confluenceTh'>Columnas o detalle</th>
+<th class='confluenceTh'><b>Tabla u objeto</b></th>
+<th class='confluenceTh'><b>Columnas o detalle</b></th>
 </tr>
 <tr>
 <td class='confluenceTd'><tt>VTA_ENVIOCONTAB_FACO</tt></td>
@@ -444,13 +445,13 @@ Escenario: reenvío de lo rechazado por SAP
 
 <p><b>Cómo se divide la historia padre</b></p>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163127" alt="image-20261013-195940.png" width="682" style="border: 0px solid black" /></span></p>
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163127" alt="image-20261013-195940.png" height="183" width="682" style="border: 0px solid black" /></span></p>
 
 <hr />
 
 <h4><a name="Evidenciasdelnegocioycapturasdelsistema"></a>Evidencias del negocio y capturas del sistema</h4>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163129" alt="image-20261013-200035.png" width="550" style="border: 0px solid black" /></span></p>
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163129" alt="image-20261013-200035.png" height="183" width="550" style="border: 0px solid black" /></span></p>
 
 <p>F8 · Envío Contable Colombia, operación 22-Recaudaciones, estado POR ENVIAR, columna Fech Envío.</p>
 
@@ -458,13 +459,13 @@ Escenario: reenvío de lo rechazado por SAP
 
 <h4><a name="DiagramasBPMNdelainiciativa"></a>Diagramas BPMN de la iniciativa</h4>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163130" alt="image-20261013-200105.png" width="682" style="border: 0px solid black" /></span></p>
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163130" alt="image-20261013-200105.png" height="183" width="682" style="border: 0px solid black" /></span></p>
 
 <h4><a name="Procesodellegadoinvolucrado"></a>Proceso del legado involucrado</h4>
 
 <p>Proceso : <b>Cierre general y contabilización</b></p>
 
-<p>Se inicia con :Días cuadrados y conciliados</p>
+<p>Se inicia con 😃ías cuadrados y conciliados</p>
 
 <p>Frecuencia :Diaria o por período</p>
 
@@ -472,13 +473,13 @@ Escenario: reenvío de lo rechazado por SAP
 
 <p><b>Cierre general y contabilización · situación actual en el legado</b></p>
 
-<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163128" alt="image-20261013-200149.png" width="682" style="border: 0px solid black" /></span></p>
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163128" alt="image-20261013-200149.png" height="183" width="682" style="border: 0px solid black" /></span></p>
             <br/>
         </td>
     </tr>
     </table>
 
-Generado a las Wed Dec 02 13:18:13 UTC 2026 por ext_nruz usando JIRA 1001.0.0-SNAPSHOT#100297-rev:680c8d018c8a274339997f5170ef519aaef5a745.
+Generado a las Wed Dec 09 13:40:38 UTC 2026 por ext_nruz usando JIRA 1001.0.0-SNAPSHOT#100299-rev:e82c897d1065a0bb38977931bb0b8397a55cf28f.
 
 </body>
 </html>
