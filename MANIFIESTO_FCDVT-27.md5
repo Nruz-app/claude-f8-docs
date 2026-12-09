@@ -5,8 +5,13 @@
 # Nota: docs/Cambios/README.md y docs/Cambios/MANIFIESTO.md5 tambien cambian por la replicacion de Form159.
 # 2026-12-03: FCDVT-27/FCDVT-32: Form159 autoriza tambien el perfil DIEZ (10) (Chile y Colombia). Sin cambios en la base: el control de perfil es solo del exe. Se regeneran todos los hashes al estado del disco (varios venian atrasados del 02-12).
 # 2026-12-03 (2): FCDVT-27: btnBuscar_Click recalcula la visibilidad de btnActFecha (Call cmbEstado_Click tras listarAsociacion). Sin cambios en la base. Se regeneran los hashes al estado del disco.
-15b1c0316fac2f31dbf8b55dc6fec0a8 *FTEPROD/Form159.frm
-9d751adb6c4cd875c590b2e3bc631b58 *docs/README_FCDVT-27.md
+# 2026-12-09: FCDVT-27/FCDVT-32: fecha contable dentro del mes actual y distinta de la fecha de venta (Form177 nuevo + Form159.validaFechaContableNueva + Form177 en el .vbp). FTEPROD/Form159 se trajo de docs/Cambios (commit 09-12) con respaldo .bak_FCDVT-27_mes. Sin cambios en la base. Se regeneran los hashes al estado del disco.
+# 2026-12-09 (2): la regla de fecha aplica solo a POR ENVIAR; CON ERROR EN SAP como siempre (Form177 mSoloMes, Form159 llama a validaFechaContableNueva solo en POR ENVIAR). Hashes regenerados.
+284286ec4c10e1268ec92edc7aab6b8f *FTEPROD/Form159.frm
+3a5badce975165544699b92d0d9d4ecc *FTEPROD/Form177.frm.bak_FCDVT-27_mes
+b9cca4f801727617b500ef5077b531ba *FTEPROD/Form159.frm.bak_FCDVT-27_mes
+1bad66f09f780ddd410a8c0c3fca3e92 *FTEPROD/Form177.frm
+caff1b30efccd71f949b4d79055e496f *docs/README_FCDVT-27.md
 d716f48c9b0519e57cced5c7140a5d19 *docs/sql/FCDVT-27/00_prechecks.sql
 9b27453675260f463bf222b45c9c42ad *docs/sql/FCDVT-27/00_LEEME.md
 ff8e8286bd66711d7cde3ff2f7c93110 *docs/sql/FCDVT-27/01_tabla_cambio_fecha_contable.sql
@@ -16,8 +21,9 @@ db5a25309ae533ad2a8b03907e8ad8a4 *docs/sql/FCDVT-27/03_pkg_f8_cambia_fecha_conta
 f2054c90fbc11a4c2232fc1bbe7c1a2a *docs/sql/FCDVT-27/05_pruebas.sql
 dfd56fb011000f3a91c9fb0570a65e40 *docs/sql/FCDVT-27/99_rollback.sql
 5c6000bd9610bfeb33f59f9056e63065 *docs/sql/FCDVT-27/INSTALAR.sql
-3b1343ccc6a6ec69b58a67a53d62b85d *docs/Cambios/README.md
-43ad21a01bdb0c20d8967b3a3eedc094 *docs/Cambios/MANIFIESTO.md5
-15b1c0316fac2f31dbf8b55dc6fec0a8 *docs/Cambios/archivos/Form159.frm
+a2385b89e51b445c563924a6dcf9c3c1 *docs/Cambios/README.md
+998cc3d3c8aedb3ecc0e2d7f4ee8c268 *docs/Cambios/MANIFIESTO.md5
+284286ec4c10e1268ec92edc7aab6b8f *docs/Cambios/archivos/Form159.frm
 2085ea4112222392da1ebc26c523fa4b *docs/Cambios/PROD/Form159.frm
-2e111cfbf0df2ab9b7bae24fe65098a6 *docs/Cambios/diffs/Form159.frm.diff
+bb903e8c4579f1cf6a97e346d3bc85f7 *docs/Cambios/diffs/Form159.frm.diff
+2c02120a1787fdb28caf02dd260423f4 *docs/README_FCDVT-32.md

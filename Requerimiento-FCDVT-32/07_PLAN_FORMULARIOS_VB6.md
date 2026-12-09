@@ -39,3 +39,16 @@ En la misma tarea, con marca `02-12-2026 FCDVT-27` (`:633-640`), se restauró el
 
 - Subir `Gversion` (`Módulo1.bas:203`, hoy `"3.4.9"`) y `vta_ultversion` de todos los países (pendiente general del proyecto).
 - Compilar `f8a.exe`.
+
+## Cambio del 09-12-2026: fecha dentro del mes y distinta de la venta
+
+Marcas `xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32`. Solo exe.
+
+| Archivo | Bloque | Cambio |
+|---|---|---|
+| `Form177.frm` | `Form_Load`, `CmdAceptar_Click`, `FechaServidorMes` | `mSoloMes = (Form159.cmbEstado = "POR ENVIAR")`; si no, `Date - 1` sin límites como antes. En POR ENVIAR, `MinDate`/`MaxDate` = mes actual (servidor); valor por defecto dentro del rango; Aceptar revalida |
+| `Form159.frm` | `btnActFecha_Click` | solo en POR ENVIAR, tras el modal llama a `validaFechaContableNueva(CDate(Txtfechacontable))`; si falla limpia la fecha y sale |
+| `Form159.frm` | `validaFechaContableNueva` (nueva) | rango del mes y comparación con la col 9 de las filas que el bucle procesaría (marcadas en col 19, no `ENVIADO`; en Chile solo `COMPENSA`) |
+| `recaudacion.vbp` | — | `Form=Form177.frm` |
+
+`Form177` venía del commit del 09-12 de `docs/` (sin estar en `FTEPROD/` ni en el `.vbp`). Antes de traerlo se respaldó `FTEPROD/Form159.frm` en `Form159.frm.bak_FCDVT-27_mes`.

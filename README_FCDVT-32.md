@@ -24,6 +24,7 @@ Análisis completo (alcance, AS-IS con líneas, diseño, pruebas, riesgos, hando
 | Reenvío (HU-09.3) | Se habilita marcar y reenviar la operación 22 en `CON ERROR EN SAP` (antes bloqueado solo para la 22) |
 | Perfiles | Los mismos de Chile: `PERFIL_USER_ADM` (9) y `PERFIL_USER_CTRCAJACENTRAL` (-14); desde el 03-12-2026 también `PERFIL_USER_DIEZ` (10) |
 | Objetos de base | Propios de FACO (patrón por país); no se reutilizan los de FCDVT-27 |
+| Fecha permitida | Dentro del mes actual (día 1 a fin de mes, fecha del servidor) y distinta de la fecha de venta de cada fila a actualizar; si una coincide no se actualiza ninguna. **Solo POR ENVIAR**; CON ERROR EN SAP sigue como siempre (09-12-2026, Jira 04-12) |
 
 ## Por qué así (verificado en el clon, `PKG_FACO_F8_INT_SAP` desa)
 
@@ -42,6 +43,7 @@ Análisis completo (alcance, AS-IS con líneas, diseño, pruebas, riesgos, hando
 | Actualizar | `btnActFecha_Click` | Rama FACO, todas las operaciones; cuenta solo los éxitos; en POR ENVIAR refresca col 10 y, en `RC.`, col 4 |
 | Override al enviar | `btnEnviar_Click` | Solo filas marcadas que se envían; reemplaza `fechCont` y, en `RC.`, `pareo` |
 | Reenvío de la 22 | `cmbOpera_Click`, `listarAsociacion`, `Grid1_Click`, `Grid1_DblClick` | En FACO no se bloquea la 22 en CON ERROR EN SAP |
+| Fecha permitida (09-12-2026, solo POR ENVIAR) | `Form177` (modal) y `btnActFecha_Click` → `validaFechaContableNueva` | en POR ENVIAR el calendario solo deja el mes actual (servidor); antes de confirmar, si alguna fila a actualizar tiene "Fech Ven." (`D_FECHA_VENTA`) igual a la fecha elegida avisa con los paquetes y no actualiza ninguna |
 | Funciones nuevas | `cambiarFechaContableFaco`, `obtenerFechaContableFaco` | Llaman al package FACO; la segunda **muestra** el error si falla (no lo oculta, a diferencia de Chile) |
 
 En la misma tarea se restauró en Chile el comportamiento de producción para las operaciones que no son `COMPENSA` en `CON ERROR EN SAP` (ver `README_FCDVT-27.md`).
@@ -77,3 +79,5 @@ En la misma tarea se restauró en Chile el comportamiento de producción para la
 - 02-12-2026 (2): revisión con `f8-revisor`. Se agregan el sinónimo del usuario del exe en `04` (y su `DROP` en `99`), también en FCDVT-27; `REC.`/`ECH` para reconocer la 22; ORA-20001 si el `UPDATE` de CON ERROR EN SAP no encuentra el registro; y se documenta el límite del filtro al re-buscar.
 - 03-12-2026: se autoriza también el perfil `PERFIL_USER_DIEZ` (10) en `Form159` (visibilidad en `cmbEstado_Click` y guard de `btnActFecha_Click`), en Colombia y en Chile. Sin cambios en la base. Detalle en `Cambios/README.md` §2.8.
 - 03-12-2026 (2): `btnBuscar_Click` llama a `cmbEstado_Click` al terminar la búsqueda y recalcula la visibilidad de `btnActFecha` (antes solo cambiaba al tocar el combo Estado). Aplica a Chile y a Colombia. Sin cambios en la base.
+- 09-12-2026: criterio nuevo de Jira (04-12): la fecha debe estar **dentro del mes actual** (día 1 a fin de mes, fecha del servidor) y ser **distinta de la fecha de venta** de cada fila a actualizar; si una coincide no se actualiza ninguna. Se trajo a `FTEPROD/` la versión de `Cambios/archivos/` del commit del 09-12 (perfil DIEZ y modal **`Form177`**, que no estaba en `FTEPROD/` ni en el `.vbp`), respaldando la anterior en `FTEPROD/Form159.frm.bak_FCDVT-27_mes`. Cambios: `Form177` (rango del calendario), `Form159.validaFechaContableNueva` y `Form=Form177.frm` en el `.vbp`. Sin cambios en la base. Detalle en `Cambios/README.md` §2.8.
+- 09-12-2026 (2): por aclaración del usuario, la regla de fecha (mes actual y distinta de la venta) se aplica **solo en POR ENVIAR**. En CON ERROR EN SAP el botón vuelve a funcionar como siempre: `Form177` deja `Date - 1` sin límites (`mSoloMes`) y `btnActFecha_Click` no llama a `validaFechaContableNueva`. Sin cambios en la base.

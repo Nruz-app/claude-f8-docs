@@ -16,6 +16,10 @@ Actualizado el 02-12-2026 (FCDVT-32 + revisión de FCDVT-27): `Form159.frm` — 
 
 Actualizado el 03-12-2026 (FCDVT-27 + FCDVT-32): `Form159.frm` — **Actualiza Fecha** queda autorizado también para el perfil **DIEZ (10)** (`PERFIL_USER_DIEZ`), en Chile y en Colombia: se agrega a las cuatro ramas de visibilidad de `cmbEstado_Click` y al guard de `btnActFecha_Click` (que es común a ambos países); antes solo ADM (9) y CTRCAJACENTRAL (-14). Es una decisión de negocio: el perfil 10 puede cambiar la fecha contable también en producción (§2.8). Además, `btnBuscar_Click` llama a `cmbEstado_Click` para recalcular la visibilidad del botón al terminar la búsqueda (§2.8).
 
+Actualizado el 09-12-2026 (FCDVT-27 + FCDVT-32): `Form159.frm` y **`Form177.frm`, nuevo** — criterio nuevo de Jira (04-12): la fecha elegida en **Actualiza Fecha** debe estar **dentro del mes actual** (del día 1 al último día, fecha del servidor) y ser **distinta de la fecha de venta** ("Fech Ven." = `D_FECHA_VENTA`) de cada fila que se actualiza; si alguna coincide no se actualiza ninguna. **Solo en POR ENVIAR**; en CON ERROR EN SAP el botón sigue como siempre (calendario sin límite con ayer por defecto, sin comparar con la fecha de venta). `Form177` es el modal de la fecha (reemplaza a `FrmFechaContable` en `Form159`; venía del commit del 09-12 de `docs/` sin documentar y sin estar en `FTEPROD/` ni en el `.vbp`): ahora limita el DTPicker al mes actual. Se agregó `Form=Form177.frm` al `.vbp` (§2.5). Antes de traer a `FTEPROD/` la versión de `archivos/` del 09-12 se respaldó la anterior en `FTEPROD/Form159.frm.bak_FCDVT-27_mes` (§2.8).
+
+Actualizado el 09-12-2026 (mantenimiento): se regeneraron `diffs/Form174.frm.diff`, `Form175.frm.diff`, `Form176.frm.diff` y `MDIForm1.frm.diff`, que estaban desactualizados (finales de línea CRLF puestos por git, tildes rotas en dos líneas del de `Form174` y encabezados `@@` distintos; sin cambios de contenido). Se corrigieron los conteos y md5 de la tabla §1, y se borraron las copias `* - copia.*` de `archivos/`. También se sacaron de `archivos/` los respaldos `.bak_*` (`Form159.frm.bak_FCDVT-27_pkg`, cuatro de `Form176` y tres de `MDIForm1`): son estados intermedios que no van a producción y siguen en `FTEPROD/`.
+
 **Regla:** esta carpeta siempre refleja `FTEPROD/`. Todo cambio en un fuente de `FTEPROD/` se lleva aquí en la misma tarea (copia en `archivos/`, diff, este README y `MANIFIESTO.md5`). Ver CLAUDE.md §9.
 
 Contenido de esta carpeta:
@@ -34,12 +38,13 @@ Contenido de esta carpeta:
 |---|---|---|---|---|---|---|
 | 1 | `Form133.frm` | FSCC-12901 | Modificado | +120 / −10 | `26eeeb01…` | `ed11df46…` |
 | 2 | `Form43.frm` | FSCC-12901 + FCDVT-56 | Modificado | +113 / −27 | `0e1bfd0c…` | `07270ede…` |
-| 3 | `MDIForm1.frm` | FCDVT-14 + FCDVT-10 + FCDVT-259 + FCDVT-287 + FCDVT-285 | Modificado | +80 / −0 | `ee06d78d…` | `a7921aa0…` |
-| 4 | `Form174.frm` + `Form174.frx` | FCDVT-14 + FCDVT-10 | **Nuevo** | +1133 | — | `c787725e…` / `cc816b30…` |
-| 4b | `Form175.frm` + `Form175.frx` | FCDVT-14 | **Nuevo** | +260 | — | `b5e227e7…` / `cc816b30…` (el `.frx` es copia de `Form174.frx`) |
-| 4c | `Form176.frm` + `Form176.frx` | FCDVT-259 | **Nuevo** | +628 | — | `b14ace09…` / `cc816b30…` (el `.frx` es copia de `Form174.frx`) |
-| 5 | `recaudacion.vbp` | FCDVT-14 + FCDVT-259 | Agregar tres líneas (`Form174`, `Form175`, `Form176`) | +3 útiles | `d986352f…` | (no se copia, §2.5) |
-| 6 | `Form159.frm` | FCDVT-27 + FCDVT-32 | Modificado | +290 / −16 | `2085ea41…` | `15b1c031…` |
+| 3 | `MDIForm1.frm` | FCDVT-14 + FCDVT-10 + FCDVT-259 + FCDVT-287 + FCDVT-285 | Modificado | +205 / −56 | `ee06d78d…` | `a7921aa0…` |
+| 4 | `Form174.frm` + `Form174.frx` | FCDVT-14 + FCDVT-10 | **Nuevo** | +1113 | — | `85980829…` / `cc816b30…` |
+| 4b | `Form175.frm` + `Form175.frx` | FCDVT-14 | **Nuevo** | +339 | — | `c3d0ba87…` / `cc816b30…` (el `.frx` es copia de `Form174.frx`) |
+| 4c | `Form176.frm` + `Form176.frx` | FCDVT-259 | **Nuevo** | +651 | — | `71ec3156…` / `cc816b30…` (el `.frx` es copia de `Form174.frx`) |
+| 5 | `recaudacion.vbp` | FCDVT-14 + FCDVT-259 + FCDVT-27 | Agregar cuatro líneas (`Form174`, `Form175`, `Form176`, `Form177`) | +4 útiles | `d986352f…` | (no se copia, §2.5) |
+| 6 | `Form159.frm` + `Form159.frx` | FCDVT-27 + FCDVT-32 | Modificado | +431 / −74 | `2085ea41…` | `284286ec…` / `48b3fc2e…` |
+| 6b | `Form177.frm` | FCDVT-27 + FCDVT-32 | **Nuevo** (modal de la fecha contable, sin `.frx`) | +132 | — | `1bad66f0…` |
 | — | `Módulo1.bas` | Versión | **Falta hacerlo** | — | — | Subir `Gversion` (§3) |
 
 **No se llevan:**
@@ -167,13 +172,13 @@ En FACO, la carga de sobres registra automáticamente la **DI** (diferencia no i
 
 ### 2.5 `recaudacion.vbp`
 
-Las únicas diferencias útiles son **tres líneas nuevas**, `Form=Form174.frm`, `Form=Form175.frm` (desde el 03-11) y `Form=Form176.frm` (desde el 16-11, FCDVT-259). En LOCAL van después de `Form=Form173.frm` (ver `diffs/recaudacion.vbp.diff`). Respaldo antes de la de Form176: `FTEPROD/recaudacion.vbp.bak_FCDVT-259`.
+Las únicas diferencias útiles son **cuatro líneas nuevas**, `Form=Form174.frm`, `Form=Form175.frm` (desde el 03-11), `Form=Form176.frm` (desde el 16-11, FCDVT-259) y `Form=Form177.frm` (desde el 09-12, FCDVT-27/FCDVT-32). En LOCAL van después de `Form=Form173.frm` (ver `diffs/recaudacion.vbp.diff`). Respaldos: antes de la de Form176, `FTEPROD/recaudacion.vbp.bak_FCDVT-259`; antes de la de Form177, `FTEPROD/recaudacion.vbp.bak_FCDVT-27_mes`.
 
 Las demás diferencias son de ambiente y **no se llevan**:
 - las rutas relativas de las 4 `Reference` (`..\Windows` contra `..\..\..\WINDOWS`);
 - `MSCOMCTL.OCX` en minúsculas.
 
-Por eso el `.vbp` no se copia entero: **en producción hay que agregar solo esas tres líneas**. También se pueden agregar los formularios desde el IDE con Proyecto → Agregar formulario.
+Por eso el `.vbp` no se copia entero: **en producción hay que agregar solo esas cuatro líneas**. También se pueden agregar los formularios desde el IDE con Proyecto → Agregar formulario.
 
 ### 2.6 `Form175.frm` + `Form175.frx`: Detalle del Log de la Carga Masiva de Y y Z (FCDVT-14), nuevo
 
@@ -237,6 +242,17 @@ Se abre desde el botón Y ▸ "Exportar Cierres Y y Z" (`EXPYZ`, permiso 461, §
 
 **Visibilidad tras "Buscar", 03-12-2026 (FCDVT-27):** `btnBuscar_Click` llama a `cmbEstado_Click` después de `listarAsociacion("", 1)` (marca `xintec-nruz 03-12-2026 FCDVT-27`). Motivo: la visibilidad de `btnActFecha` solo se recalculaba en `cmbEstado_Click`, así que al entrar, elegir `POR ENVIAR` y pulsar "Buscar" el botón quedaba como estaba; ahora se recalcula solo. También deja `btnEnviar.Enabled` coherente con el estado elegido.
 
+**Fecha dentro del mes y distinta de la fecha de venta, 09-12-2026 (FCDVT-27 + FCDVT-32):** criterio nuevo de los dos tickets ("solo puedo seleccionar una fecha dentro del mes actual, hasta fin de mes, y la fecha contable debe ser distinta a la fecha de venta"). Marcas `xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32`. Solo exe; sin cambios en la base.
+
+| Bloque | Dónde | Qué hace |
+|---|---|---|
+| Modal | `Form177.frm` (`Form_Load`, `CmdAceptar_Click`, `FechaServidorMes`) | Solo si `Form159.cmbEstado` = `POR ENVIAR` (`mSoloMes`); en otro estado deja `Date - 1` sin límites, como antes. En POR ENVIAR toma la fecha del servidor (`LeeFechaServidor`) y limita el DTPicker con `MinDate` = día 1 y `MaxDate` = último día del mes. Por defecto propone ayer, o el día 1 si ayer cae en el mes anterior. Aceptar vuelve a validar el rango |
+| Validación | `Form159.btnActFecha_Click` → `validaFechaContableNueva` (función nueva) | Solo en `POR ENVIAR`, después del modal y antes de la confirmación: (1) rango del mes actual; (2) recorre las filas que el bucle va a actualizar (marcadas en col 19, no `ENVIADO`, y en Chile solo `COMPENSA`) y compara su "Fech Ven." (col 9, `D_FECHA_VENTA`) con la fecha nueva. Si alguna coincide avisa con los paquetes (hasta 10) y **no actualiza ninguna** |
+
+- `Form177` sustituye a `FrmFechaContable` en `Form159` desde el commit del 09-12 (estaba en `archivos/` pero no en `FTEPROD/` ni en el `.vbp`). `FrmFechaContable` sigue en el proyecto sin uso desde `Form159`.
+- **CON ERROR EN SAP no cambia** (aclaración del usuario, 09-12-2026: la tarea es solo para POR ENVIAR): calendario sin límite, ayer por defecto, sin validar contra la fecha de venta; mismo flujo de actualización y re-búsqueda que antes.
+- **Qué probar:** en CON ERROR EN SAP (Chile y Colombia) se puede elegir cualquier fecha, incluida la de venta o una del mes anterior, y actualiza como antes. En POR ENVIAR: el calendario no deja salir del mes en curso; una fecha igual a la "Fech Ven." de una fila marcada bloquea todo y lista el paquete; una fecha válida actualiza igual que antes (Chile compensaciones, Colombia 22 y compensaciones); el día 1 del mes la fecha propuesta queda dentro del rango.
+
 **FCDVT-32 (Colombia, `Flg_Pais$ = "FACO"`), marcas `xintec-nruz 02-12-2026 FCDVT-32`:**
 
 | Bloque | Dónde | Qué hace |
@@ -264,13 +280,13 @@ Se abre desde el botón Y ▸ "Exportar Cierres Y y Z" (`EXPYZ`, permiso 461, §
    - FCDVT-32 (Falabella Colombia): `docs/sql/FCDVT-32/INSTALAR.sql` y `04` (grant y **sinónimo** del usuario del exe). Lo usa `Form159` en FACO. Es independiente de FCDVT-27.
    - FCDVT-285 (Falabella Chile): `docs/sql/FCDVT-285/INSTALAR.sql` (02 y 03, `PKG_F8_EXPORTA_MASIVA_Z`), después de FCDVT-1, y `04` si el exe usa otro usuario. Lo usa `Form176` para CHI. Aparte, **junto con** el exe nuevo, `01_menu_exporta_z.sql` (permiso 463 de Chile).
    - El cron de cierre diario (`docs/sql/FSCC-12901_CIERRE_DIARIO/`, que con FCDVT-56 incluye la etapa sin venta). Desde el 18-11 `Form174` ya no lo llama desde Salir (§2.4), así que el exe **no** depende de él; el cron se programa aparte (nhal1).
-2. **Fuentes:** copiar desde `archivos/` a la carpeta del proyecto de producción `Form133.frm`, `Form43.frm`, `MDIForm1.frm`, `Form174.frm`, `Form174.frx`, `Form175.frm`, `Form175.frx`, `Form176.frm`, `Form176.frx` y `Form159.frm`, y agregar `Form=Form174.frm`, `Form=Form175.frm` y `Form=Form176.frm` al `.vbp`. No convertir la codificación: los archivos van en Windows-1252 con CRLF.
+2. **Fuentes:** copiar desde `archivos/` a la carpeta del proyecto de producción `Form133.frm`, `Form43.frm`, `MDIForm1.frm`, `Form174.frm`, `Form174.frx`, `Form175.frm`, `Form175.frx`, `Form176.frm`, `Form176.frx`, `Form159.frm`, `Form159.frx` y `Form177.frm`, y agregar `Form=Form174.frm`, `Form=Form175.frm`, `Form=Form176.frm` y `Form=Form177.frm` al `.vbp`. No convertir la codificación: los archivos van en Windows-1252 con CRLF.
 3. **Versión:** subir `Global Const Gversion` en `Módulo1.bas` (hoy `"3.4.9"`) y `vta_parametros.vta_ultversion` de cada país (CLAUDE.md §2). Si no se hace, el exe no arranca o se autoactualiza a otra versión.
 4. **Compilar** `f8a.exe`. El IDE no debe generar ningún `Form*.log`.
 5. **Probar en producción:** los puntos "Qué probar" de §2.1 a §2.4, §2.7 y §2.8.
 6. **Rollback:**
    - volver a copiar los archivos de `PROD/`;
-   - quitar `Form174`, `Form175` y `Form176` del `.vbp`;
+   - quitar `Form174`, `Form175`, `Form176` y `Form177` del `.vbp`;
    - recompilar, o usar el exe anterior (`f8a <fecha>.exe`);
    - en la base, los `99_rollback.sql` de cada carpeta.
 

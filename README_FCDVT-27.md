@@ -35,6 +35,7 @@ Se revisó el diseño contra el clon (`PKG_FR_F8_INT_SAP` desa) y contra `Cambio
 | POR ENVIAR | se guarda el override en `VTA_CAMBIO_FECHA_CONTABLE` (clave `a_numero_paquete`) y el exe lo aplica al enviar |
 | CON ERROR EN SAP | se actualiza `sap_enviados_fr.d_fecha_contable` (por `a_id_guid` + `a_numero_paquete`) |
 | Re-búsqueda | no re-buscar en POR ENVIAR (refresca la grilla en memoria) |
+| Fecha permitida | dentro del mes actual (día 1 a fin de mes, fecha del servidor) y distinta de la fecha de venta de cada fila a actualizar; si una coincide no se actualiza ninguna. **Solo POR ENVIAR**; CON ERROR EN SAP sigue como siempre (09-12-2026, Jira 04-12) |
 | Período cerrado / auditoría | no se implementan |
 | País | solo Falabella Chile (`Flg_Pais$ = ""`) |
 
@@ -64,9 +65,10 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 | Override al enviar | `btnEnviar_Click` | para `COMPENSA` en `POR ENVIAR`, `obtenerFechaContable(paquete, fechCont)` reemplaza `fechCont` con la fecha corregida de la tabla antes de `enviarSap` |
 | Visibilidad | `cmbEstado_Click` (dos ramas) | `btnActFecha` en `POR ENVIAR` y `CON ERROR EN SAP`, solo Chile y solo a los perfiles autorizados |
 | Visibilidad tras buscar | `btnBuscar_Click` | al terminar `listarAsociacion` llama a `cmbEstado_Click` para recalcular la visibilidad; antes solo cambiaba al tocar el combo Estado (03-12-2026) |
+| Fecha permitida (09-12-2026, solo POR ENVIAR) | `Form177` (modal) y `btnActFecha_Click` → `validaFechaContableNueva` | en POR ENVIAR el calendario solo deja el mes actual (servidor); antes de confirmar, si alguna fila a actualizar tiene "Fech Ven." (`D_FECHA_VENTA`) igual a la fecha elegida avisa con los paquetes y no actualiza ninguna |
 | Tooltip | diseñador de `btnActFecha` | pasa de "Actualiza Fecha Contable Error SAP" a "Actualiza Fecha Contable (POR ENVIAR o Error SAP)" |
 
-`FrmFechaContable.frm` y `recaudacion.vbp` ya incluyen lo necesario; no cambian.
+Desde el 09-12-2026 el modal de la fecha es `Form177.frm` (nuevo, agregado al `.vbp`); `FrmFechaContable.frm` queda en el proyecto sin uso desde `Form159`.
 
 ## Base de datos
 
@@ -111,3 +113,5 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 - 02-12-2026: revisión (ver arriba); se restaura el camino de producción para las operaciones no `COMPENSA` en `CON ERROR EN SAP`. `Form159.frm` sigue en `Cambios/` junto con FCDVT-32.
 - 03-12-2026: se autoriza también el perfil `PERFIL_USER_DIEZ` (10) — visibilidad en `cmbEstado_Click` y guard de `btnActFecha_Click` —, en Chile y en Colombia; la regla de perfiles pasa a 9 / -14 / 10. Sin cambios en la base (el control es solo del exe). Detalle en `Cambios/README.md` §2.8.
 - 03-12-2026 (2): `btnBuscar_Click` recalcula la visibilidad de `btnActFecha` (llamada a `cmbEstado_Click` después de `listarAsociacion`): antes el botón solo se reevaluaba al tocar el combo Estado, así que en `POR ENVIAR` no aparecía tras "Buscar" aunque el perfil estuviera autorizado.
+- 09-12-2026: criterio nuevo de Jira (04-12): la fecha debe estar **dentro del mes actual** (día 1 a fin de mes, fecha del servidor) y ser **distinta de la fecha de venta** de cada fila a actualizar; si una coincide no se actualiza ninguna. Se trajo a `FTEPROD/` la versión de `Cambios/archivos/` del commit del 09-12 (perfil DIEZ y modal **`Form177`**, que no estaba en `FTEPROD/` ni en el `.vbp`), respaldando la anterior en `FTEPROD/Form159.frm.bak_FCDVT-27_mes`. Cambios: `Form177` (rango del calendario), `Form159.validaFechaContableNueva` y `Form=Form177.frm` en el `.vbp`. Sin cambios en la base. Detalle en `Cambios/README.md` §2.8.
+- 09-12-2026 (2): por aclaración del usuario, la regla de fecha (mes actual y distinta de la venta) se aplica **solo en POR ENVIAR**. En CON ERROR EN SAP el botón vuelve a funcionar como siempre: `Form177` deja `Date - 1` sin límites (`mSoloMes`) y `btnActFecha_Click` no llama a `validaFechaContableNueva`. Sin cambios en la base.

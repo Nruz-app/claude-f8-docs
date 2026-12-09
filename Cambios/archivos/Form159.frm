@@ -582,6 +582,14 @@ Private Sub btnActFecha_Click()
    Form177.Show vbModal
    
    ' fechContable = Txtfechacontable.Text '
+   '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: fecha dentro del mes actual y distinta de la fecha de venta (solo POR ENVIAR) ----
+   If (Txtfechacontable.Text <> "" And cmbEstado.Text = "POR ENVIAR") Then
+      If Not validaFechaContableNueva(CDate(Txtfechacontable.Text)) Then
+         Txtfechacontable.Text = ""
+         Exit Sub
+      End If
+   End If
+   '---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
   
    If (Txtfechacontable.Text <> "") Then
  
@@ -2779,5 +2787,80 @@ oraerror:
    Exit Function
 
 End Function
+
+'---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: valida la fecha contable nueva antes de actualizar ----
+' 1) debe estar dentro del mes actual (fecha del servidor), del dia 1 al ultimo dia del mes.
+' 2) debe ser distinta de la fecha de venta (col 9 "Fech Ven." = D_FECHA_VENTA) de cada fila que se va a
+'    actualizar (mismas filas que procesa btnActFecha_Click). Si alguna coincide no se actualiza ninguna.
+' Solo se usa en POR ENVIAR; CON ERROR EN SAP sigue como siempre (sin estas validaciones).
+Private Function validaFechaContableNueva(ByVal fechaNueva As Date) As Boolean
+    Dim sFec As String
+    Dim fHoy As Date
+    Dim fIni As Date
+    Dim fFin As Date
+    Dim k As Long
+    Dim kEstado As String
+    Dim kMarcado As String
+    Dim kOperacion As String
+    Dim kSeActualiza As Boolean
+    Dim nIguales As Long
+    Dim sIguales As String
+
+    validaFechaContableNueva = False
+    fechaNueva = DateValue(fechaNueva)
+
+    On Error Resume Next
+    sFec = LeeFechaServidor()  ' dd/mm/yyyy
+    fHoy = DateSerial(CInt(Right(sFec, 4)), CInt(Mid(sFec, 4, 2)), CInt(Left(sFec, 2)))
+    If (Err.Number <> 0) Then
+        Err.Clear
+        fHoy = Date
+    End If
+    On Error GoTo 0
+
+    fIni = DateSerial(Year(fHoy), Month(fHoy), 1)
+    fFin = DateSerial(Year(fHoy), Month(fHoy) + 1, 0)
+    If (fechaNueva < fIni Or fechaNueva > fFin) Then
+        MsgBox "La fecha contable debe estar dentro del mes actual (" & Format(fIni, "dd/mm/yyyy") & " al " & Format(fFin, "dd/mm/yyyy") & ").", vbExclamation, "Fecha Contable"
+        Exit Function
+    End If
+
+    nIguales = 0
+    sIguales = ""
+    For k = 1 To Grid1.Rows - 1
+        kOperacion = Grid1.TextMatrix(k, 2)
+        kEstado = Grid1.TextMatrix(k, 14)
+        kMarcado = Grid1.TextMatrix(k, 19)
+        kSeActualiza = False
+        If (kMarcado = "V" Or kMarcado = "T") Then
+            kSeActualiza = (kEstado <> "ENVIADO")
+            ' en Chile, en POR ENVIAR, solo se actualizan las compensaciones
+            If (Flg_Pais$ = "" And kOperacion <> "COMPENSA") Then
+                kSeActualiza = False
+            End If
+        End If
+        If (kSeActualiza And IsDate(Grid1.TextMatrix(k, 9))) Then
+            If (DateValue(CDate(Grid1.TextMatrix(k, 9))) = fechaNueva) Then
+                nIguales = nIguales + 1
+                If (nIguales <= 10) Then
+                    sIguales = sIguales & vbCrLf & "  " & Grid1.TextMatrix(k, 1)
+                End If
+            End If
+        End If
+    Next k
+
+    If (nIguales > 0) Then
+        If (nIguales > 10) Then
+            sIguales = sIguales & vbCrLf & "  ... (" & nIguales & " registros en total)"
+        End If
+        MsgBox "La fecha contable no puede ser igual a la fecha de venta." & vbCrLf & _
+               "Registros seleccionados con fecha de venta " & Format(fechaNueva, "dd/mm/yyyy") & ":" & sIguales & vbCrLf & vbCrLf & _
+               "No se actualizo ningun registro.", vbExclamation, "Fecha Contable"
+        Exit Function
+    End If
+
+    validaFechaContableNueva = True
+End Function
+'---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
 '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
 

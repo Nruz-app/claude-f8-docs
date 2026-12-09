@@ -32,3 +32,11 @@
 | 3 | Pruebas de `08_PLAN_PRUEBAS.md` | Usuario / QA |
 | 4 | Confirmar D-04 y D-05 con negocio | Usuario |
 | 5 | Producción: los mismos scripts + exe (`docs/Cambios/README.md` §3) | Usuario |
+
+## Riesgos de la regla de fecha (09-12-2026)
+
+- El mes actual se calcula con la fecha del servidor (`LeeFechaServidor`). Si la consulta falla se usa la fecha del PC.
+- La comparación con la fecha de venta usa el texto de la col 9 de la grilla (`CDate`), que depende de la configuración regional que fija `PonerConf2`. Una fila con "Fech Ven." no reconocible como fecha no se compara.
+- La regla vive solo en el exe: un `UPDATE` o un `MERGE` directo en la base no la respeta. Los packages no reciben la fecha de venta.
+- La regla es solo de POR ENVIAR; CON ERROR EN SAP no se restringe (aclaración del usuario del 09-12).
+- Desde el 09-12, en POR ENVIAR, no se puede elegir una fecha del mes anterior. Si negocio necesita volver a fechar en el mes anterior al cierre (p. ej. el día 1 o 2), la regla lo impide.

@@ -29,3 +29,11 @@ En Chile, `PRC_LOGCAB_F8` manda a SAP `D_FECHA_CONTABLE` también para `REC.` (l
 | 2 | Subir `Gversion`, compilar, probar (`08`) | Usuario |
 | 3 | HU-08.3 período cerrado y HU-08.4 auditoría: definir con negocio | Usuario / negocio |
 | 4 | Decidir si la recaudación de Chile debe corregirse (§2) | Negocio |
+
+## Riesgos de la regla de fecha (09-12-2026)
+
+- El mes actual se calcula con la fecha del servidor (`LeeFechaServidor`). Si la consulta falla se usa la fecha del PC.
+- La comparación con la fecha de venta usa el texto de la col 9 de la grilla (`CDate`), que depende de la configuración regional que fija `PonerConf2`. Una fila con "Fech Ven." no reconocible como fecha no se compara.
+- La regla vive solo en el exe: un `UPDATE` o un `MERGE` directo en la base no la respeta. Los packages no reciben la fecha de venta.
+- La regla es solo de POR ENVIAR; CON ERROR EN SAP no se restringe (aclaración del usuario del 09-12).
+- Desde el 09-12, en POR ENVIAR, no se puede elegir una fecha del mes anterior. Si negocio necesita volver a fechar en el mes anterior al cierre (p. ej. el día 1 o 2), la regla lo impide.

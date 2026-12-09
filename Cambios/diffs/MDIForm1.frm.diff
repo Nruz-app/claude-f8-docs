@@ -1,6 +1,6 @@
 --- PROD/MDIForm1.frm
 +++ NUEVO/MDIForm1.frm
-@@ -2,7 +2,7 @@ VERSION 5.00
+@@ -2,7 +2,7 @@
  Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.2#0"; "mscomctl.ocx"
  Begin VB.MDIForm MDIForm1 
     BackColor       =   &H00C0C0C0&
@@ -9,7 +9,7 @@
     ClientHeight    =   7245
     ClientLeft      =   60
     ClientTop       =   345
-@@ -443,13 +443,13 @@ Begin VB.MDIForm MDIForm1
+@@ -443,13 +443,13 @@
                    Object.Visible         =   0   'False
                    Key             =   "FormulaZ"
                    Object.Tag             =   "FormulaZ"
@@ -25,7 +25,7 @@
                 EndProperty
              EndProperty
           EndProperty
-@@ -517,7 +517,7 @@ Begin VB.MDIForm MDIForm1
+@@ -517,7 +517,7 @@
              Object.Visible         =   0   'False
              Key             =   "GestiondeCheques"
              Description     =   "GestiondeCheques"
@@ -34,7 +34,7 @@
           EndProperty
           BeginProperty Button15 {66833FEA-8583-11D1-B16A-00C0F0283628} 
              Object.Visible         =   0   'False
-@@ -525,6 +525,27 @@ Begin VB.MDIForm MDIForm1
+@@ -525,6 +525,27 @@
              Description     =   "YYYY"
              Object.ToolTipText     =   "Ingreso del  YYY"
              Object.Width           =   1e-4
@@ -62,20 +62,20 @@
           EndProperty
           BeginProperty Button16 {66833FEA-8583-11D1-B16A-00C0F0283628} 
              Object.Visible         =   0   'False
-@@ -532,13 +553,31 @@ Begin VB.MDIForm MDIForm1
+@@ -532,13 +553,31 @@
              Description     =   "zz"
              Object.ToolTipText     =   "Ingreso de ZZ"
              BeginProperty ButtonMenus {66833FEC-8583-11D1-B16A-00C0F0283628} 
 -               NumButtonMenus  =   1
 +               NumButtonMenus  =   4
                 BeginProperty ButtonMenu1 {66833FEE-8583-11D1-B16A-00C0F0283628} 
-+                  Object.Visible         =   0   'False
+                   Object.Visible         =   0   'False
 +                  Key             =   "INGZ"
 +                  Object.Tag             =   "INGZ"
 +                  Text            =   "Ingreso de Cierres Z"
 +               EndProperty
 +               BeginProperty ButtonMenu2 {66833FEE-8583-11D1-B16A-00C0F0283628} 
-                   Object.Visible         =   0   'False
++                  Object.Visible         =   0   'False
                    Key             =   "ZLV"
                    Object.Tag             =   "ZLV"
                    Text            =   "Ingreso Z LV"
@@ -95,7 +95,7 @@
              EndProperty
           EndProperty
           BeginProperty Button17 {66833FEA-8583-11D1-B16A-00C0F0283628} 
-@@ -551,7 +590,7 @@ Begin VB.MDIForm MDIForm1
+@@ -551,7 +590,7 @@
              Object.Visible         =   0   'False
              Key             =   "usd"
              Description     =   "usd"
@@ -104,7 +104,7 @@
           EndProperty
           BeginProperty Button19 {66833FEA-8583-11D1-B16A-00C0F0283628} 
              Object.Visible         =   0   'False
-@@ -608,9 +647,9 @@ Begin VB.MDIForm MDIForm1
+@@ -608,9 +647,9 @@
           EndProperty
           BeginProperty Button27 {66833FEA-8583-11D1-B16A-00C0F0283628} 
              Object.Visible         =   0   'False
@@ -117,7 +117,7 @@
              Style           =   5
              Object.Width           =   1e-4
              BeginProperty ButtonMenus {66833FEC-8583-11D1-B16A-00C0F0283628} 
-@@ -618,29 +657,29 @@ Begin VB.MDIForm MDIForm1
+@@ -618,29 +657,29 @@
                 BeginProperty ButtonMenu1 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Key             =   "CargaDepositos"
                    Object.Tag             =   "CargaDepositos"
@@ -154,7 +154,7 @@
                 EndProperty
                 BeginProperty ButtonMenu6 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Object.Visible         =   0   'False
-@@ -650,15 +689,15 @@ Begin VB.MDIForm MDIForm1
+@@ -650,15 +689,15 @@
                 EndProperty
                 BeginProperty ButtonMenu7 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Object.Visible         =   0   'False
@@ -174,7 +174,7 @@
                 EndProperty
                 BeginProperty ButtonMenu9 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Object.Visible         =   0   'False
-@@ -742,19 +781,19 @@ Begin VB.MDIForm MDIForm1
+@@ -742,19 +781,19 @@
           BeginProperty Button29 {66833FEA-8583-11D1-B16A-00C0F0283628} 
              Object.Visible         =   0   'False
              Key             =   "Cbarra"
@@ -198,7 +198,7 @@
                 EndProperty
              EndProperty
           EndProperty
-@@ -781,7 +820,7 @@ Begin VB.MDIForm MDIForm1
+@@ -781,7 +820,7 @@
              Object.Visible         =   0   'False
              Key             =   "Enviorecaudacion"
              Description     =   "Enviorecaudacion"
@@ -207,7 +207,7 @@
              Style           =   5
              Object.Width           =   1e-4
              BeginProperty ButtonMenus {66833FEC-8583-11D1-B16A-00C0F0283628} 
-@@ -789,7 +828,7 @@ Begin VB.MDIForm MDIForm1
+@@ -789,7 +828,7 @@
                 BeginProperty ButtonMenu1 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Key             =   "Enviorecaudacion"
                    Object.Tag             =   "Enviorecaudacion"
@@ -216,7 +216,7 @@
                 EndProperty
                 BeginProperty ButtonMenu2 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Key             =   "EnvioReca"
-@@ -859,7 +898,7 @@ Begin VB.MDIForm MDIForm1
+@@ -859,7 +898,7 @@
                 BeginProperty ButtonMenu11 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Object.Visible         =   0   'False
                    Key             =   "MantValidacion"
@@ -225,7 +225,7 @@
                 EndProperty
                 BeginProperty ButtonMenu12 {66833FEE-8583-11D1-B16A-00C0F0283628} 
                    Object.Visible         =   0   'False
-@@ -896,12 +935,12 @@ Begin VB.MDIForm MDIForm1
+@@ -896,12 +935,12 @@
              Object.Visible         =   0   'False
              Key             =   "EstTerEnLinprd"
              Description     =   "EstTerEnLinprd"
@@ -240,7 +240,7 @@
           EndProperty
           BeginProperty Button36 {66833FEA-8583-11D1-B16A-00C0F0283628} 
              Key             =   "EstZvc"
-@@ -1060,73 +1099,73 @@ Private Sub MDIForm_Load()
+@@ -1060,73 +1099,73 @@
     If PAIS$ = "CHI" Or PAIS$ = "" Then
        pic_flg.Picture = pic_cl.Picture
        Flg_Pais$ = ""
@@ -331,7 +331,7 @@
     End If
      
      If PAIS$ = "ARG" Then
-@@ -1142,7 +1181,7 @@ Private Sub MDIForm_Load()
+@@ -1142,7 +1181,7 @@
     VARFECHAPROSEGUR = Fuctiondatoparam(3004, 1)
     
     VG_SW_Compensa = False
@@ -340,7 +340,7 @@
     VG_monto_maximo_sobre = Fuctiondatoparam(510, 1)
       X = Validacliente_infor(CHPAIS$)
     FormVariable.Show
-@@ -1448,6 +1487,45 @@ While Not BuscarPerfiles.EOF
+@@ -1448,6 +1487,45 @@
     ElseIf ((Flg_Pais$ = "") And numero = 453) Then
          Me.Toolbar1.Buttons(27).Visible = valor
          Me.Toolbar1.Buttons(27).ButtonMenus(20).Visible = valor
@@ -386,7 +386,7 @@
     'MM: GDD9770
     ElseIf (numero = 422) Then
          If Flg_Pais$ = "FACO" Then
-@@ -1460,16 +1538,30 @@ While Not BuscarPerfiles.EOF
+@@ -1460,16 +1538,30 @@
        Me.Toolbar1.Buttons(numero).Visible = valor
        'CK: 162715 - Agrega sub menu a la Z
        If numero = 16 Then
@@ -420,7 +420,7 @@
        'CK: 162715 Fin
     End If
     If Flg_Pais$ = "SFCL" And numero = 27 Then
-@@ -1497,7 +1589,7 @@ Exit Sub
+@@ -1497,7 +1589,7 @@
  salir:
      
      Set BuscarPerfiles.ActiveConnection = Nothing
@@ -429,7 +429,7 @@
      frmLogOraError.Show 1
      Exit Sub
  End Sub
-@@ -1549,7 +1641,7 @@ Set Consulta.ActiveConnection = Nothing
+@@ -1549,7 +1641,7 @@
  Exit Function
  salir:
      Set Consulta.ActiveConnection = Nothing
@@ -438,7 +438,7 @@
      frmLogOraError.Show 1
      Exit Function
  End Function
-@@ -1631,6 +1723,16 @@ Private Sub Toolbar1_ButtonClick(ByVal Button As MSComctlLib.Button)
+@@ -1631,6 +1723,16 @@
             Glocal = FormVariable.Combo1
             Form33.SetFocus
        Case "YYYY"
@@ -455,7 +455,7 @@
             If Flg_Pais$ = "ARG" Or Flg_Pais$ = "SFCL" Or Flg_Pais$ = "FACO" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "HTPE" Then
                Form19Y.Show 1
             End If
-@@ -1783,11 +1885,11 @@ Private Sub Toolbar1_ButtonMenuClick(ByVal ButtonMenu As MSComctlLib.ButtonMenu)
+@@ -1783,11 +1885,11 @@
              Form74.Show 1
        Case "GroposProsegur"
             Form80.Show 1
@@ -469,7 +469,7 @@
            Form83.Show 1
        Case "pareo"
             Form85.Show 1
-@@ -1879,10 +1981,57 @@ Private Sub Toolbar1_ButtonMenuClick(ByVal ButtonMenu As MSComctlLib.ButtonMenu)
+@@ -1879,10 +1981,57 @@
              If FormVariable.lblEstado.Tag <> 1 And (ActiveForm Is Form3 Or ActiveForm Is Form3Y) Then
                FormVariable.ProcesoConsulta
             End If
@@ -528,7 +528,7 @@
  Function GetOpcionMenuIngresoZTB(CodigoPerfil As String)
  Set Consulta = CreateObject("ADODB.Recordset")
  With Consulta
-@@ -1912,7 +2061,7 @@ Set Consulta.ActiveConnection = Nothing
+@@ -1912,7 +2061,7 @@
  Exit Function
  salir:
      Set Consulta.ActiveConnection = Nothing

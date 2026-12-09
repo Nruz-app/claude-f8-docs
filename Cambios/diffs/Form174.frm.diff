@@ -237,7 +237,7 @@
 +        Exit Sub
 +    End If
 +    If LCase(Right(nomFile, 4)) <> ".csv" Then
-+        MsgBox "El archivo debe tener extensiï¿½n .csv", vbExclamation, Me.Caption
++        MsgBox "El archivo debe tener extension .csv", vbExclamation, Me.Caption
 +        Exit Sub
 +    End If
 +
@@ -369,7 +369,7 @@
 +        If Flg_Pais$ = "SFCL" And i >= 11 Then
 +        'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia, vacï¿½o = 0 (antes INGRESAR: vacï¿½o = 0. MODIFICAR: vacï¿½o = no cambia.)
 +            'xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. INGRESAR: vacï¿½o = 0. MODIFICAR: vacï¿½o = no cambia."
-+            xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. Vacï¿½o = 0."
++            xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. Vacio = 0."
 +        Else
 +            xlHoja.Cells(1, i + 1).AddComment GlosaColumnaCsv(i + 1)
 +        End If
@@ -405,8 +405,8 @@
 +        With xlHoja.Range(Choose(r, "B2:D2000", "F2:I2000", "L2:" & vUltCol & "2000")).Validation
 +            .Delete
 +            .Add 1, 1, 1, "-999999999999", "999999999999"
-+            .ErrorTitle = "Solo nï¿½meros enteros"
-+            .ErrorMessage = "Ingrese un nï¿½mero entero, sin decimales ni separador de miles (negativos con -)."
++            .ErrorTitle = "Solo numeros enteros"
++            .ErrorMessage = "Ingrese un numero entero, sin decimales ni separador de miles (negativos con -)."
 +        End With
 +    Next r
 +
@@ -449,15 +449,15 @@
 +    vTexto(1) = ""
 +    vTexto(2) = "1. Complete la hoja Carga desde la fila 2: una fila por cada cierre Y y una fila Z por cada terminal y fecha."
 +    vTexto(3) = "2. El total de la Z (BOLETAS + N.CREDITO + FACTURA) debe ser igual a la suma de los totales de sus Y."
-+    vTexto(4) = "3. FECHA (dd-mm-yyyy, anterior a hoy) y HORA (HH:MM) ya tienen formato de texto: escrï¿½balas tal cual."
-+    vTexto(5) = "4. Numeros y montos: enteros, sin decimales ni separador de miles; negativos con el signo menos. Vacï¿½o = 0."
-+    vTexto(6) = "5. TIPO (Y o Z) y TIPO_CARGA (INGRESAR) se eligen de la lista. En la fila Z, NRO_Y va vacï¿½o."
-+    vTexto(7) = "6. Pase el mouse sobre cada encabezado de la hoja Carga para ver quï¿½ dato va."
++    vTexto(4) = "3. FECHA (dd-mm-yyyy, anterior a hoy) y HORA (HH:MM) ya tienen formato de texto: escribalas tal cual."
++    vTexto(5) = "4. Numeros y montos: enteros, sin decimales ni separador de miles; negativos con el signo menos. Vacio = 0."
++    vTexto(6) = "5. TIPO (Y o Z) y TIPO_CARGA (INGRESAR) se eligen de la lista. En la fila Z, NRO_Y va vacio."
++    vTexto(7) = "6. Pase el mouse sobre cada encabezado de la hoja Carga para ver que dato va."
 +    vTexto(8) = "7. No cambie ni mueva los encabezados de la fila 1 y no agregue columnas."
 +    vTexto(9) = "8. Para cargar: con la hoja Carga activa, Archivo > Guardar como > ""CSV (delimitado por comas) (*.csv)"". Acepte el aviso de que solo se guarda la hoja activa."
-+    vTexto(10) = "9. En F8 > botï¿½n Y > Ingreso del YYY Masivo > Buscar, elija ese archivo .csv."
++    vTexto(10) = "9. En F8 > boton Y > Ingreso del YYY Masivo > Buscar, elija ese archivo .csv."
 +    vTexto(11) = ""
-+    vTexto(12) = "Ejemplo (no se carga; solo muestra cï¿½mo se llena un terminal y fecha con su Z y dos Y):"
++    vTexto(12) = "Ejemplo (no se carga; solo muestra como se llena un terminal y fecha con su Z y dos Y):"
 +    'xintec-nruz 11-11-2026 FCDVT-10: textos de Tottus (SFCL): cuadratura con N.DEBITO y GUIA, Y1 automatica y MODIFICAR
 +    If Flg_Pais$ = "SFCL" Then
 +        vTexto(0) = "Plantilla de carga masiva de cierres Y y Z (Tottus Chile) - Ingreso del YYY Masivo"
@@ -544,7 +544,7 @@
 +        Case 1: GlosaColumnaCsv = "FECHA. Obligatoria. dd-mm-yyyy, anterior a hoy."
 +        Case 2: GlosaColumnaCsv = "LOCAL. Obligatorio. Numero entero."
 +        Case 3: GlosaColumnaCsv = "TERMINAL. Obligatorio. Numero entero."
-+        Case 4: GlosaColumnaCsv = "N° DE CIERRE DE Y. Opcional: vacio = el siguiente numero. En la fila Z va vacï¿½o."
++        Case 4: GlosaColumnaCsv = "N° DE CIERRE DE Y. Opcional: vacio = el siguiente numero. En la fila Z va vacio."
 +        Case 5: GlosaColumnaCsv = "HORA. Obligatoria. HH:MM (24 horas)."
 +        Case 6: GlosaColumnaCsv = "SECUENCIA. Obligatoria. Numero entero."
 +        Case 7: GlosaColumnaCsv = "N° BOLETA. Obligatorio. Numero entero."
@@ -789,7 +789,7 @@
 +               "Grupos con error: " & vErr & vbCrLf & _
 +               "Lineas con error: " & vLinErr & vbCrLf & vbCrLf & _
 +               "Clic en una fila para ver el detalle del log." & vbCrLf & _
-+               "Detalle por fila y campo en VTA_" & PrefijoCargaYZ() & "CARGA_YZ_LOG.", _
++               "Detalle por fila y campo. ", _
 +               IIf(Val(vErr) > 0 Or Val(vLinErr) > 0, vbExclamation, vbInformation), Me.Caption
 +    End If
 +    Exit Sub
@@ -1055,9 +1055,9 @@
 +              '"Los grupos con error no se graban." & vbCrLf & vbCrLf & _
 +              '"ï¿½Desea continuar?", vbQuestion + vbYesNo + vbDefaultButton2, Me.Caption) <> vbYes Then
 +    If MsgBox("Se grabaron " & nCargados & " cierre(s) de terminal (Z y sus Y) de la carga N° " & mCarga & "." & vbCrLf & vbCrLf & _
-+              "Si un terminal ya tiene la Z o cierres Y ese dï¿½a, se REEMPLAZAN por los del archivo." & vbCrLf & _
++              "Si un terminal ya tiene la Z o cierres Y ese dia, se REEMPLAZAN por los del archivo." & vbCrLf & _
 +              "Los grupos con error no se graban." & vbCrLf & vbCrLf & _
-+              "ï¿½Desea continuar?", vbQuestion + vbYesNo + vbDefaultButton2, Me.Caption) <> vbYes Then
++              "¿Desea continuar?", vbQuestion + vbYesNo + vbDefaultButton2, Me.Caption) <> vbYes Then
 +        Exit Sub
 +    End If
 +
@@ -1091,7 +1091,7 @@
 +    Command4.Enabled = False
 +    Screen.MousePointer = vbDefault
 +    lblLoad.Visible = False
-+    MsgBox "Carga Nï¿½ " & mCarga & vbCrLf & vbCrLf & _
++    MsgBox "Carga N° " & mCarga & vbCrLf & vbCrLf & _
 +           "Grupos grabados: " & vOk & vbCrLf & _
 +           "Grupos no grabados: " & vErr & vbCrLf & vbCrLf & _
 +           "Clic en una fila para ver el detalle del log.", _

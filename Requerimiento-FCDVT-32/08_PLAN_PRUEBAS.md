@@ -9,7 +9,7 @@ Prerrequisitos en test: `docs/sql/FCDVT-32/INSTALAR.sql` + `04` (grant y sinóni
 | P-01 | HU-09.1 | Perfil 9, estado POR ENVIAR | Se ve "Actualiza Fecha" |
 | P-02 | HU-09.1 | Perfil sin permiso, POR ENVIAR y CON ERROR | No se ve el botón |
 | P-03 | HU-09.1 | Estado ENVIADO A SAP / CON EXITO EN SAP | No se ve el botón |
-| P-04 | HU-09.2 | Op. 22, POR ENVIAR, marcar 2 filas, fecha = último día del mes anterior | Aviso "Se actualizaron 2"; col 4 y col 10 con la fecha nueva; `05_pruebas` Q3 con los 2 paquetes |
+| P-04 | HU-09.2 | Op. 22, POR ENVIAR, marcar 2 filas, fecha = un día del mes actual distinto de su "Fech Ven." (desde el 09-12 ya no se puede elegir el mes anterior) | Aviso "Se actualizaron 2"; col 4 y col 10 con la fecha nueva; `05_pruebas` Q3 con los 2 paquetes |
 | P-05 | HU-09.2 | Enviar las filas de P-04 | En `SAP_ENVIADOS_FACO`: `D_FECHA_CONTABLE` y `N_IDPAREO` con la fecha nueva (`05_pruebas` Q4 `OK = S`) |
 | P-06 | HU-09.2 | Op. 8 (DI) u otra compensación, POR ENVIAR | Solo cambia col 10; tras Enviar, `D_FECHA_CONTABLE` nueva y `N_IDPAREO` = 0 |
 | P-07 | HU-09.2 | Marcar filas, no actualizar, Enviar | Se envían con la fecha original (sin override) |
@@ -20,6 +20,9 @@ Prerrequisitos en test: `docs/sql/FCDVT-32/INSTALAR.sql` + `04` (grant y sinóni
 | P-12 | Borde | Actualizar en CON ERROR una fila que otro usuario ya reenvió | ORA-20001 en `frmLogOraError`; no se cuenta |
 | P-13 | Borde | Actualizar en POR ENVIAR, volver a Buscar, Enviar sin actualizar de nuevo | La grilla muestra la fecha original, pero se envía la corregida |
 | P-14 | Borde | Sin sinónimo (o sin package) | Error de Oracle al actualizar; al enviar, aviso por fila y envío con la fecha de la grilla |
+| P-15 | CA-4 | POR ENVIAR, abrir Actualiza Fecha | El calendario solo permite días del mes en curso |
+| P-16 | CA-4 | Op. 22 POR ENVIAR, elegir la "Fech Ven." de una fila marcada | Aviso con el paquete; no se actualiza ninguna fila |
+| P-17 | CA-4 | CON ERROR EN SAP (22 y compensación): elegir la fecha de venta o una del mes anterior | **Sin restricción**: el calendario no tiene límites (ayer por defecto) y actualiza y re-busca como siempre |
 
 ## 2. Regresión
 

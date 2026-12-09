@@ -70,7 +70,30 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: rango del mes actual (fecha del servidor) ----
+Private mIniMes As Date
+Private mFinMes As Date
+'xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: el rango del mes solo aplica en POR ENVIAR (CON ERROR EN SAP sigue como siempre)
+Private mSoloMes As Boolean
+
+Private Function FechaServidorMes() As Date
+  Dim sFec As String
+  On Error GoTo errFecha
+  sFec = LeeFechaServidor()  ' dd/mm/yyyy
+  FechaServidorMes = DateSerial(CInt(Right(sFec, 4)), CInt(Mid(sFec, 4, 2)), CInt(Left(sFec, 2)))
+  Exit Function
+errFecha:
+  FechaServidorMes = Date
+End Function
+'---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
+
 Private Sub CmdAceptar_Click()
+  '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: la fecha debe estar dentro del mes actual ----
+  If (mSoloMes And (DTPfechacontable.Value < mIniMes Or DTPfechacontable.Value > mFinMes)) Then
+     MsgBox "La fecha contable debe estar dentro del mes actual (" & Format(mIniMes, "dd/mm/yyyy") & " al " & Format(mFinMes, "dd/mm/yyyy") & ").", vbExclamation, "Fecha Contable"
+     Exit Sub
+  End If
+  '---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
   Form159.Txtfechacontable = DTPfechacontable.Value
   Unload Me
 End Sub
@@ -81,7 +104,29 @@ Private Sub CmdCancelar_Click()
 End Sub
 
 Private Sub Form_Load()
+  Dim fHoy As Date
+  Dim fDef As Date
   Me.Top = 100
   Me.Left = 100
-  DTPfechacontable.Value = Date - 1
+  '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: solo POR ENVIAR limita al mes actual; CON ERROR EN SAP como siempre ----
+  mSoloMes = (Form159.cmbEstado.Text = "POR ENVIAR")
+  If Not mSoloMes Then
+     DTPfechacontable.Value = Date - 1
+     Exit Sub
+  End If
+  '---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
+  'DTPfechacontable.Value = Date - 1
+  '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: solo fechas del mes actual (antes Date - 1 sin limite) ----
+  fHoy = FechaServidorMes()
+  mIniMes = DateSerial(Year(fHoy), Month(fHoy), 1)
+  mFinMes = DateSerial(Year(fHoy), Month(fHoy) + 1, 0)
+  fDef = fHoy - 1
+  If (fDef < mIniMes) Then
+     fDef = mIniMes
+  End If
+  ' primero el valor (dentro del rango) y despues los limites, para que el DTPicker no reclame
+  DTPfechacontable.Value = fDef
+  DTPfechacontable.MinDate = mIniMes
+  DTPfechacontable.MaxDate = mFinMes
+  '---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
 End Sub
