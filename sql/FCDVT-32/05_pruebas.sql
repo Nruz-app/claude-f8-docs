@@ -24,6 +24,7 @@ prompt === Q3. Overrides guardados hasta ahora (debe ir creciendo al probar) ===
 
 select t.a_numero_paquete,
        to_char(t.d_fecha_contable, 'yyyy-mm-dd') as d_fecha_contable,
+       to_char(t.d_fecha_venta, 'yyyy-mm-dd') as d_fecha_venta,
        to_char(t.d_fecha_modificacion, 'yyyy-mm-dd hh24:mi') as d_fecha_modificacion
   from vta_facocambio_fecha_contable t
  order by t.d_fecha_modificacion desc;
@@ -31,15 +32,22 @@ select t.a_numero_paquete,
 prompt === Q4. Paquetes corregidos que ya llegaron a SAP_ENVIADOS_FACO ==========
 prompt -- Despues de Enviar: D_FECHA_CONTABLE = override y, en RC., N_IDPAREO   --
 prompt -- = yyyymmdd del override. La columna OK debe ser S.                    --
+prompt -- 09-12-2026: si hay override de venta, D_FECHA_VENTA = override.       --
+prompt -- Un override NULL (esa fecha no se corrigio) no se compara.            --
 
 select t.a_numero_paquete, s.a_operacion, s.a_estado,
        to_char(t.d_fecha_contable, 'yyyy-mm-dd') as d_fecha_override,
        to_char(s.d_fecha_contable, 'yyyy-mm-dd') as d_fecha_sap,
        s.n_idpareo,
+       to_char(t.d_fecha_venta, 'yyyy-mm-dd') as d_venta_override,
+       to_char(s.d_fecha_venta, 'yyyy-mm-dd') as d_venta_sap,
        case
-         when trunc(s.d_fecha_contable) = t.d_fecha_contable
-          and (s.a_operacion <> 'RC.'
-               or s.n_idpareo = to_number(to_char(t.d_fecha_contable, 'yyyymmdd')))
+         when (t.d_fecha_contable is null
+               or (trunc(s.d_fecha_contable) = t.d_fecha_contable
+                   and (s.a_operacion <> 'RC.'
+                        or s.n_idpareo = to_number(to_char(t.d_fecha_contable, 'yyyymmdd')))))
+          and (t.d_fecha_venta is null
+               or trunc(s.d_fecha_venta) = t.d_fecha_venta)
          then 'S' else 'N'
        end as ok
   from vta_facocambio_fecha_contable t, sap_enviados_faco s

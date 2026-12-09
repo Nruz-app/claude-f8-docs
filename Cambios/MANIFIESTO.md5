@@ -42,6 +42,9 @@
 # 2026-12-09: FCDVT-27/FCDVT-32: recaudacion.vbp agrega Form=Form177.frm
 # 2026-12-09: FCDVT-27/FCDVT-32: la regla de fecha (mes actual y distinta de la venta) aplica solo a POR ENVIAR; CON ERROR EN SAP como siempre
 # 2026-12-09: FCDVT-27/FCDVT-32: Form177 limita al mes solo en POR ENVIAR (CON ERROR EN SAP: Date - 1 sin limite)
+# 2026-12-09: 09-12-2026 FCDVT-32: Colombia edita fecha de venta y fecha contable
+# 2026-12-09: 09-12-2026 FCDVT-32: segundo calendario (fecha de venta) para Colombia
+# 2026-12-09: 09-12-2026 FCDVT-32: correcciones de la revision (overrides guardados, fila no enviada si falla la lectura)
 26eeeb01e993eece2440ed9739a94562 *PROD/Form133.frm
 2085ea4112222392da1ebc26c523fa4b *PROD/Form159.frm
 0e1bfd0ce9c86e18f8913dbf2876c35d *PROD/Form43.frm
@@ -49,9 +52,9 @@ ee06d78d2d8afd28fa67a146643563e3 *PROD/MDIForm1.frm
 1f17838b52350b69ec28715cb3f267f5 *PROD/otros/Form172.frm
 2218417ba4b2ea3b8565a6158322004d *PROD/otros/Form173.frm
 d986352ffb4d9d10a509a8b6c0d83ed8 *PROD/recaudacion.vbp
-a2385b89e51b445c563924a6dcf9c3c1 *README.md
+73ad9b5fdbb46c6f37a77ac62c677557 *README.md
 ed11df46050aa6909ecc3590bedc639b *archivos/Form133.frm
-284286ec4c10e1268ec92edc7aab6b8f *archivos/Form159.frm
+f7bb883718ae6df7e00a8f60e31d9cfc *archivos/Form159.frm
 48b3fc2ed9614e6a77be23faabf31e7f *archivos/Form159.frx
 85980829374bf16650aa3a7fe9ed18dd *archivos/Form174.frm
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form174.frx
@@ -59,18 +62,18 @@ c3d0ba87cb6034bf5e800b94e0d8e89f *archivos/Form175.frm
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form175.frx
 71ec3156f232f15d8087bd9d5b15f3f9 *archivos/Form176.frm
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form176.frx
-1bad66f09f780ddd410a8c0c3fca3e92 *archivos/Form177.frm
+871bf921154265921d4ff237ae48f0a3 *archivos/Form177.frm
 07270edec5550b04491ae977bc70f1b4 *archivos/Form43.frm
 a7921aa0b983512357bcb5ab56af71a0 *archivos/MDIForm1.frm
 5dc1e839b3153014247ee4c8e822b7a3 *archivos/MDIForm1.frx
 27b61539585f68206cd8f42c3bbe9f67 *archivos/otros/Form172.frm
 ba54fb8660f25dede87d49e53eee00e7 *archivos/otros/Form173.frm
 90ce46567e69d5ca536f89590ea6020e *diffs/Form133.frm.diff
-bb903e8c4579f1cf6a97e346d3bc85f7 *diffs/Form159.frm.diff
+c80c3e20ab1d910fb56af5843fcdd3af *diffs/Form159.frm.diff
 f299fc4d3354755638d6f1353801d4cc *diffs/Form174.frm.diff
 b0e4fda61f518732bdb7f49883797a31 *diffs/Form175.frm.diff
 6ed6520f31871be98b748c0abbc573a8 *diffs/Form176.frm.diff
-41ae66815b11fc57f7b2ea7acd0f3498 *diffs/Form177.frm.diff
+9906f8d4aaab6655e83ac67538cb108d *diffs/Form177.frm.diff
 395ae16bf61748254ccd288e42465832 *diffs/Form43.frm.diff
 6973d1771867e9d7528ed0c098aa6664 *diffs/MDIForm1.frm.diff
 31245db39f26275f44e5385276ee30c4 *diffs/otros/Form172.frm.diff

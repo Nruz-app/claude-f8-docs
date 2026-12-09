@@ -52,3 +52,10 @@ Criterio nuevo de Jira (actualización del 04-12-2026, igual en FCDVT-27 y FCDVT
 - **Solo en POR ENVIAR.** En CON ERROR EN SAP el botón funciona como siempre: calendario sin límite con ayer por defecto y sin comparar con la fecha de venta.
 - El modal de la fecha es `Form177` (reemplaza a `FrmFechaContable`). En POR ENVIAR el calendario solo deja elegir días del mes en curso, del día 1 al último, según la fecha del servidor. Propone ayer, o el día 1 si ayer cae en el mes anterior.
 - Después de elegir la fecha y antes de la confirmación, `Form159` revisa las filas que va a actualizar. Si la "Fech Ven." (col 9, `D_FECHA_VENTA`) de alguna es igual a la fecha elegida, avisa "La fecha contable no puede ser igual a la fecha de venta" con los paquetes (hasta 10) y no actualiza ninguna.
+
+## Fecha de venta y fecha contable (Colombia, 09-12-2026)
+
+- Solo en Colombia y en **POR ENVIAR**. `Form177` muestra dos filas: casilla **Fecha Contable** + calendario (mes actual, como antes) y casilla **Fecha Venta** + calendario (ayer por defecto, hasta hoy). Viene marcada solo la contable; cada casilla habilita su calendario. Aceptar sin ninguna marcada avisa "Marque al menos una fecha…".
+- Antes de confirmar, `Form159` revisa las filas marcadas: la contable final (la nueva o la de la grilla: "Fech Con." col 4 en la 22, col 10 en las demás) no puede ser igual a la venta final (la nueva o "Fech Ven." col 9). Si alguna coincide avisa con los paquetes y no actualiza ninguna.
+- La confirmación nombra las fechas que se cambian. Al grabar, la grilla muestra la fecha nueva en "Fech Ven." (col 9) y/o en "Fech Con." (col 10; en la 22 también col 4). Al **Enviar**, SAP recibe la venta corregida en `D_FECHA_VENTA`.
+- En CON ERROR EN SAP y en Chile el modal sigue con un solo calendario.

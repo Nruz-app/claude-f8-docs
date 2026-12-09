@@ -52,3 +52,17 @@ Marcas `xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32`. Solo exe.
 | `recaudacion.vbp` | — | `Form=Form177.frm` |
 
 `Form177` venía del commit del 09-12 de `docs/` (sin estar en `FTEPROD/` ni en el `.vbp`). Antes de traerlo se respaldó `FTEPROD/Form159.frm` en `Form159.frm.bak_FCDVT-27_mes`.
+
+## Cambio del 09-12-2026 (2): fecha de venta editable en Colombia (POR ENVIAR)
+
+Marcas `xintec-nruz 09-12-2026 FCDVT-32`. Respaldos `FTEPROD/Form159.frm.bak_FCDVT-32_venta` y `FTEPROD/Form177.frm.bak_FCDVT-32_venta`.
+
+| Archivo | Bloque | Cambio |
+|---|---|---|
+| `Form177.frm` | diseño | controles nuevos `chkContable`, `chkVenta`, `DTPfechaventa` (`Visible = False`, TabIndex 4–6); sin `.frx` |
+| `Form177.frm` | `Form_Load` | si `Flg_Pais$ = "FACO"` y POR ENVIAR (`mDosFechas`): muestra las casillas y el segundo calendario (`MaxDate` = hoy servidor), oculta `Label1`, baja los botones y agranda el formulario |
+| `Form177.frm` | `CmdAceptar_Click`, `CmdCancelar_Click`, `chkContable_Click`, `chkVenta_Click` | exige al menos una casilla; devuelve `Txtfechacontable` y `FechaVentaNueva` (`""` = no cambia) |
+| `Form159.frm` | declaraciones | `Public FechaVentaNueva As String` |
+| `Form159.frm` | `btnActFecha_Click` | limpia `FechaVentaNueva`; en FACO POR ENVIAR valida con `validaFechasFaco` y confirma con las dos fechas; graba con `cambiarFechasFaco` y refresca col 9/10/4 |
+| `Form159.frm` | `btnEnviar_Click` | `obtenerFechaVentaFaco` reemplaza `fechaVen` si hay corrección |
+| `Form159.frm` | funciones nuevas | `cambiarFechasFaco`, `obtenerFechaVentaFaco`, `validaFechasFaco` |

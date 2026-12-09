@@ -41,6 +41,7 @@ Fuentes: `FCDVT-32.doc` (Jira, actualizado el 04-12-2026), capturas del ticket y
 | R-07 | En POR ENVIAR no se vuelve a buscar después de actualizar (perdería la vista de la corrección) | Igual que FCDVT-27 |
 | R-08 | Solo en POR ENVIAR: la fecha nueva debe estar dentro del mes actual (día 1 a fin de mes, fecha del servidor) | Jira 04-12-2026 |
 | R-09 | Solo en POR ENVIAR: la fecha nueva debe ser distinta de la fecha de venta ("Fech Ven.", `D_FECHA_VENTA`) de cada fila que se va a actualizar; si una coincide no se actualiza ninguna. En la 22 esto también impide que "Fech Con." (`N_IDPAREO`) quede igual a la venta | Jira 04-12-2026 |
+| R-10 | Colombia, solo POR ENVIAR: se puede corregir la fecha de venta (`D_FECHA_VENTA`), sola o junto con la contable; no puede ser posterior a hoy; la contable final de cada fila debe ser distinta de su venta final | Usuario, 09-12-2026 (captura actualizada) |
 
 ## 4. La ambigüedad del Jira y cómo se resolvió
 
@@ -59,5 +60,6 @@ Fuentes: `FCDVT-32.doc` (Jira, actualizado el 04-12-2026), capturas del ticket y
 | D-04 | Perfiles: los mismos de Chile (9 y -14) | **Supuesto** (no se preguntó) | Diseño, 02-12-2026 |
 | D-05 | Validación de período cerrado (BPMN) | **Abierta**: no implementada, igual que HU-08.3 de Chile | Pendiente negocio |
 | D-06 | Objetos de base propios de FACO (no reutilizar los de Chile) | Cerrada | Diseño (patrón por país), 02-12-2026 |
-| D-07 | Si falla la lectura del override al enviar: **mostrar el error** (Chile lo oculta) | Cerrada | Diseño, 02-12-2026 |
+| D-07 | Si falla la lectura del override al enviar: **mostrar el error** (Chile lo oculta). Desde el 09-12-2026 (revisión), además **no se envía esa fila** y se avisa al final (antes se enviaba con la fecha de la grilla) | Cerrada | Diseño, 02-12-2026; revisión 09-12-2026 |
 | D-08 | R-08/R-09: mes actual = día 1 a fin de mes (servidor); una coincidencia bloquea el lote; validación solo en el exe. **Solo POR ENVIAR**: CON ERROR EN SAP sigue como siempre | Cerrada (usuario) | 09-12-2026 |
+| D-09 | Colombia edita también la **fecha de venta** ("Fech Ven.") en POR ENVIAR: dos calendarios con casilla; mes actual solo para la contable; venta hasta hoy; contable final ≠ venta final por fila; en la 22 se suma a lo anterior; CON ERROR EN SAP sin cambios | Cerrada (usuario) | 09-12-2026 |

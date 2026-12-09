@@ -7,6 +7,9 @@
 --          Form159.btnEnviar_Click  -> obtenerFechaContableFaco
 --          -> PKG_F8_CAMBIA_FEC_CONT_FACO.fnc_get_fecha_contable
 --          (Form159.frm, marcas 02-12-2026 FCDVT-32)
+--          09-12-2026: cambiarFechasFaco -> prc_cambia_fechas y
+--          obtenerFechaVentaFaco -> fnc_get_fecha_venta (fecha de venta,
+--          Colombia POR ENVIAR; requiere el paso 01b)
 -- Pais   : solo Falabella Colombia (sap_enviados_faco /
 --          vta_facocambio_fecha_contable)
 -- Nota   : en POR ENVIAR, PKG_FACO_F8_INT_SAP.PRC_INS_SEL_DOC_CONTAB7 arma la
@@ -88,6 +91,78 @@ CREATE OR REPLACE PACKAGE BODY PKG_F8_CAMBIA_FEC_CONT_FACO AS
     WHEN NO_DATA_FOUND THEN
       RETURN NULL;
   END fnc_get_fecha_contable;
+
+  -- FCDVT-32 (09-12-2026): fecha contable y/o fecha de venta (POR ENVIAR).
+  -- NULL en un parametro = esa fecha no se cambia (NVL conserva la guardada).
+  -- Form159 aplica la fecha de venta al enviar (PRC_INS_SAP_ENVIADOS recibe
+  -- D_FECHA_VENTA tal cual la manda el exe).
+  PROCEDURE prc_cambia_fechas(
+    p_numero_paquete  IN VARCHAR2,
+    p_fecha_contable  IN VARCHAR2,
+    p_fecha_venta     IN VARCHAR2
+  ) IS
+    v_contable DATE;
+    v_venta    DATE;
+    v_cont_fin DATE;
+    v_vta_fin  DATE;
+  BEGIN
+
+    IF p_fecha_contable IS NULL AND p_fecha_venta IS NULL THEN
+      RAISE_APPLICATION_ERROR(-20002,
+        'FCDVT-32: no se indico ninguna fecha para el paquete ' ||
+        p_numero_paquete || '.');
+    END IF;
+
+    v_contable := to_date(p_fecha_contable, 'yyyymmdd');
+    v_venta    := to_date(p_fecha_venta, 'yyyymmdd');
+
+    MERGE INTO vta_facocambio_fecha_contable t
+    USING (SELECT p_numero_paquete AS a_numero_paquete FROM dual) s
+       ON (t.a_numero_paquete = s.a_numero_paquete)
+     WHEN MATCHED THEN UPDATE
+        SET t.d_fecha_contable = NVL(v_contable, t.d_fecha_contable),
+            t.d_fecha_venta = NVL(v_venta, t.d_fecha_venta),
+            t.d_fecha_modificacion = sysdate
+     WHEN NOT MATCHED THEN INSERT
+        (t.a_numero_paquete, t.d_fecha_contable, t.d_fecha_venta,
+         t.d_fecha_modificacion)
+        VALUES
+        (s.a_numero_paquete, v_contable, v_venta, sysdate);
+
+    -- Revision 09-12-2026: la fecha contable y la de venta que quedan
+    -- guardadas para el paquete no pueden ser iguales (regla del Jira). El
+    -- exe ya lo valida; esto cubre las correcciones anteriores que la grilla
+    -- no muestra.
+    SELECT t.d_fecha_contable, t.d_fecha_venta
+      INTO v_cont_fin, v_vta_fin
+      FROM vta_facocambio_fecha_contable t
+     WHERE t.a_numero_paquete = p_numero_paquete;
+
+    IF v_cont_fin IS NOT NULL AND v_vta_fin IS NOT NULL
+       AND trunc(v_cont_fin) = trunc(v_vta_fin) THEN
+      ROLLBACK;
+      RAISE_APPLICATION_ERROR(-20003,
+        'FCDVT-32: el paquete ' || p_numero_paquete ||
+        ' quedaria con la fecha contable igual a la fecha de venta (' ||
+        to_char(v_cont_fin, 'dd/mm/yyyy') || '); no se actualizo.');
+    END IF;
+
+    COMMIT;
+
+  END prc_cambia_fechas;
+
+  FUNCTION fnc_get_fecha_venta(p_numero_paquete IN VARCHAR2) RETURN DATE IS
+    v_fecha DATE;
+  BEGIN
+    SELECT d_fecha_venta
+      INTO v_fecha
+      FROM vta_facocambio_fecha_contable
+     WHERE a_numero_paquete = p_numero_paquete;
+    RETURN v_fecha;
+  EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+      RETURN NULL;
+  END fnc_get_fecha_venta;
 
 END PKG_F8_CAMBIA_FEC_CONT_FACO;
 /
