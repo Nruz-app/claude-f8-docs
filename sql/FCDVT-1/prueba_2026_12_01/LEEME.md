@@ -40,6 +40,11 @@ T10 (la demo anterior), por eso no se reutiliza.
 | 10 | 200.000 | 200.000 | — | — | 0 | CARGADO — "Z cuadrada" | GRABADO — "Grabado: Z" |
 | 12 | 550.000 | 500.000 | — | — | **−50.000** | ERROR — "Z descuadrada: diferencia -50000." | No se toca |
 
+Las columnas llevan el nombre técnico del concepto, no la glosa de la pantalla. TRANSBANK aparece
+tres veces en la pantalla Z y cada una tiene su columna: FORMAS DE PAGO > TRANSBANK = `REC_MTRANSBANK`
+(col. 18, R en Excel), ACT. GIFT CARD > TRANSBANK = `REC_MATRFCRE` (col. 50, AX) y REVERSA ACTIVACION > TRANSBANK =
+`REC_MREVATRFCHK` (col. 55, BC). Revisado el 10-12-2026 (FCDVT-285).
+
 El resto de los 92 conceptos va en 0. Las columnas de las otras 6 fórmulas de `vta_validadorzzz`
 (x2..x6) también van en 0, así que la cuadratura es `x7 − x1`.
 

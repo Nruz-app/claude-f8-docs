@@ -100,3 +100,10 @@ Leer `docs/SESION_2026-11-19.md` (última sesión: prueba con fecha 07-11 e inco
 | 18-11-2026 | **Bloque "Resultado de la exportación" (pedido del usuario)**: con rutas largas el texto se partía en 3 líneas y la tercera quedaba tapada por "Cierres exportados". `Frame2` crece de 1815 a 2490 twips y el form de 5520 a 6180; `lblArchivo` (615) queda solo con la ruta, la frase de formato pasa a `lblFormato` (nuevo, TabIndex 19), `lblCierres` baja a 1530, `lblNota` a 1950 y los botones a 5460. La ruta completa también queda en `ToolTipText`. Sin cambios en `.frx`. `docs/Cambios` sincronizado (archivos, diff y manifiesto). Sin compilar. |
 | 19-11-2026 | **Sesión de prueba con fecha 07-11-2026** (`docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/`): copia de `d00`, `d01`, `d02`, `d03` y `d09` con 27-10 → 07-11 y 28-10 → 08-11 (mismos montos e identificación) y `README.md` propio, con las validaciones de fechas vigentes de Form176 (rango 07 a 09-11 exporta; 07 a 10-11 da el aviso de 3 días). La sesión del 27-10 queda igual, con una nota. Sin ejecutar. |
 | 19-11-2026 (2) | Traspaso documentado en `docs/SESION_2026-11-19.md` (§5: entradas de `MANIFIESTO_FCDVT-259.md5` que no coinciden desde antes de esta sesión, incluidos `PROD/MDIForm1.frm` y `PROD/recaudacion.vbp` de `docs/Cambios`: confirmar con el usuario antes de recalcular). Respaldo `docs/respaldos/FCDVT-10_2026-11-19_reglas-colombia.zip`. |
+- **10-12-2026**: `Requerimiento-FCDVT-259/Homologacion_Pantalla_YZ_vs_Excel_Carga_FACO.xlsx`,
+  comparación de la pantalla de Colombia (conceptos de `VTA_PAINT_Z` FACO verificados en test el
+  20-10-2026, `sql/FCDVT-14/FORMATO_CARGA_Y_FACO.md` §3.2-3.3) con el CSV de 56 columnas
+  (11 de identificación + 45 conceptos), con el número y la letra de columna de Excel
+  (A a BD), comprobada contra el CSV exportado de la prueba s10. Los 45 conceptos calzan en
+  el mismo orden; ACT. GIFT CARD (`REC_MTOTATRF`) y TOTALES no llevan columna. Las filas de
+  título están reconstruidas (no hay volcado de las 53 filas). Mismo formato que el de Chile.

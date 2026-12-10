@@ -111,6 +111,24 @@ Consultas: **`consultas_columna_faltante_Z_CHI.sql`** (esta carpeta). Son solo `
 
   Corregido el 10-12-2026 en `FTEPROD/Form174.frm` (solo la rama CHI; respaldo
   `Form174.frm.bak_FCDVT-285`; `docs/Cambios/README.md` §2.4).
+- **TRANSBANK aparece tres veces en la pantalla, y las tres tienen columna** (revisado contra
+  `docs/sql/FCDVT-1/prueba_2026_12_01/carga_masiva_Z_CHI_30-11-2026.csv` y
+  `carga_Z_compensa_30112026_30112026.csv`, los dos con el mismo encabezado de 101 columnas). El CSV usa
+  el nombre técnico (`vta_cmp_asoc`), no la glosa; por eso, al buscar "TRANSBANK", solo aparece la primera:
+
+  | Pantalla | Columna del CSV | N.º en el CSV (Excel) |
+  |---|---|---|
+  | FORMAS DE PAGO > TRANSBANK | `REC_MTRANSBANK` | 18 (R) |
+  | ACT. GIFT CARD > TRANSBANK | `REC_MATRFCRE` | 50 (AX) |
+  | REVERSA ACTIVACION > TRANSBANK | `REC_MREVATRFCHK` | 55 (BC) |
+- **La pantalla Z de TEST muestra ECOMPAY** (captura del usuario del 10-12-2026, `Form19`, Chile),
+  entre "REVERSA ACTIVACION > TRANSBANK" y "ABONO TDE". Ese concepto no está ni en la homologación
+  ni en el CSV: `00_homologa_paint_z.sql` lo había sacado de test (orden 54, `REC_MTOTMISCELANEO`)
+  porque en el export de producción el orden 54 es REVERSA ABONO TDE. O la homologación no quedó
+  aplicada en test, o se volvió a agregar el concepto. Hay que correr **R1/R1b y R7a en test** (fila
+  ECOMPAY: orden, `vta_cmp_asoc`, `pop_up`, `validadorzzz`; duplicados) y **R1 en producción** para decidir:
+  - (a) si producción **no** tiene ECOMPAY: volver a aplicar `00_homologa_paint_z.sql` en test (la carga queda bien);
+  - (b) si producción **sí** lo tiene: es la columna que falta (H1) y se agrega según el §7.
 - **Sigue pendiente** confirmar en la base que lo **instalado** es igual al script (R7a/R7b) y, si
   el negocio insiste con un concepto concreto (p. ej. REV PAGO KIOSCO o ECOMPAY), seguir con H1/H2.
 

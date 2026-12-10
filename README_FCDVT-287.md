@@ -92,3 +92,11 @@ filtro `vta_tiporeg in ('F8','Y') and vta_estado='A'`. Una columna inexistente
   `Form176.frm` y `MDIForm1.frm` para SFCL, y sincronización de `Cambios\`.
 - **30-11-2026**: `MANIFIESTO_FCDVT-287.md5` (43 archivos congelados, MD5
   crudo; `docs/` = raíz del repo doc, `FTEPROD/` = `../../FTEPROD/`).
+- **10-12-2026**: `Requerimiento-FCDVT-287/Homologacion_Pantalla_YZ_vs_Excel_Carga_SFCL.xlsx`,
+  comparación de la pantalla (`VTA_PAINT_Z` SFCL de test del 18-11-2026,
+  `sql/FCDVT-10/pruebas_cargar/paint_z_sfcl.csv`) con el CSV de 74 columnas, con el
+  número y la letra de columna de Excel (A a BV). Los 63 conceptos editables calzan
+  uno a uno y en el mismo orden. Las 8 filas `pop_up = 1` con columna técnica (los 5
+  medios de ACT. GIFT CARD, TARJETA EXT., PREPAGO MOVISTAR, CANJE DE PUNTOS) son
+  títulos no editables en la pantalla y no llevan columna. Mismo formato que el de
+  Chile (`Requerimiento-FCDVT-285/`).
