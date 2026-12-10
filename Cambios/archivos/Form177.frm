@@ -17,17 +17,17 @@ Begin VB.Form Form177
       BackColor       =   &H00A4E8CB&
       Caption         =   "&Cancelar"
       Height          =   375
-      Left            =   2400
+      Left            =   2220
       Style           =   1  'Graphical
       TabIndex        =   3
       Top             =   720
-      Width           =   1335
+      Width           =   1455
    End
    Begin VB.CommandButton CmdAceptar 
       BackColor       =   &H00A4E8CB&
       Caption         =   "&Aceptar"
       Height          =   375
-      Left            =   480
+      Left            =   465
       Style           =   1  'Graphical
       TabIndex        =   2
       Top             =   720
@@ -35,19 +35,19 @@ Begin VB.Form Form177
    End
    Begin MSComCtl2.DTPicker DTPfechacontable 
       Height          =   375
-      Left            =   1680
+      Left            =   2085
       TabIndex        =   1
       Top             =   240
       Width           =   1815
       _ExtentX        =   3201
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   139919361
+      Format          =   146210817
       CurrentDate     =   43698
    End
    Begin MSComCtl2.DTPicker DTPfechaventa 
       Height          =   375
-      Left            =   1680
+      Left            =   2085
       TabIndex        =   5
       Top             =   720
       Visible         =   0   'False
@@ -55,7 +55,7 @@ Begin VB.Form Form177
       _ExtentX        =   3201
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   139919361
+      Format          =   146210817
       CurrentDate     =   43698
    End
    Begin VB.CheckBox chkVenta 
@@ -72,11 +72,11 @@ Begin VB.Form Form177
       EndProperty
       ForeColor       =   &H00000080&
       Height          =   255
-      Left            =   120
+      Left            =   240
       TabIndex        =   6
       Top             =   780
       Visible         =   0   'False
-      Width           =   1575
+      Width           =   1620
    End
    Begin VB.CheckBox chkContable 
       BackColor       =   &H00E0E0E0&
@@ -92,11 +92,11 @@ Begin VB.Form Form177
       EndProperty
       ForeColor       =   &H00000080&
       Height          =   255
-      Left            =   120
+      Left            =   240
       TabIndex        =   4
       Top             =   300
       Visible         =   0   'False
-      Width           =   1575
+      Width           =   1620
    End
    Begin VB.Label Label1 
       BackStyle       =   0  'Transparent
@@ -112,10 +112,10 @@ Begin VB.Form Form177
       EndProperty
       ForeColor       =   &H00000080&
       Height          =   255
-      Left            =   120
+      Left            =   240
       TabIndex        =   0
-      Top             =   240
-      Width           =   1575
+      Top             =   300
+      Width           =   1620
    End
 End
 Attribute VB_Name = "Form177"
@@ -230,9 +230,11 @@ Private Sub Form_Load()
      chkVenta.Value = vbUnchecked
      DTPfechacontable.Enabled = True
      DTPfechaventa.Enabled = False
-     CmdAceptar.Top = 1200
-     CmdCancelar.Top = 1200
-     Me.Height = Me.Height + 480
+     CmdAceptar.Top = 1260
+     CmdCancelar.Top = 1260
+     ' xintec-nruz 10-12-2026 FCDVT-27/FCDVT-32: disposicion con dos calendarios (botones a 1260, alto +540)
+      Me.Height = Me.Height + 540
   End If
   '---FIN---- xintec-nruz 09-12-2026 FCDVT-32 ----
 End Sub
+

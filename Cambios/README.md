@@ -46,7 +46,7 @@ Contenido de esta carpeta:
 | 4c | `Form176.frm` + `Form176.frx` | FCDVT-259 | **Nuevo** | +651 | — | `71ec3156…` / `cc816b30…` (el `.frx` es copia de `Form174.frx`) |
 | 5 | `recaudacion.vbp` | FCDVT-14 + FCDVT-259 + FCDVT-27 | Agregar cuatro líneas (`Form174`, `Form175`, `Form176`, `Form177`) | +4 útiles | `d986352f…` | (no se copia, §2.5) |
 | 6 | `Form159.frm` + `Form159.frx` | FCDVT-27 + FCDVT-32 | Modificado | +714 / −76 | `2085ea41…` | `f7bb8837…` / `48b3fc2e…` |
-| 6b | `Form177.frm` | FCDVT-27 + FCDVT-32 | **Nuevo** (modal de la fecha contable; en Colombia POR ENVIAR también la fecha de venta; sin `.frx`) | +238 | — | `871bf921…` |
+| 6b | `Form177.frm` | FCDVT-27 + FCDVT-32 | **Nuevo** (modal de la fecha contable; en Colombia POR ENVIAR también la fecha de venta; sin `.frx`) | +239 | — | `8ef0e081…` |
 | — | `Módulo1.bas` | Versión | **Falta hacerlo** | — | — | Subir `Gversion` (§3) |
 
 **No se llevan:**
@@ -298,6 +298,8 @@ Se abre desde el botón Y ▸ "Exportar Cierres Y y Z" (`EXPYZ`, permiso 461, §
 - **Qué probar además:** cambiar solo la venta de un paquete, volver a Buscar y cambiar solo la contable a la misma fecha: debe bloquear. Instalar el exe sin `ACTUALIZAR_FECHA_VENTA.sql` y pulsar Enviar con filas marcadas: aparece el error y esas filas no se envían (aviso final).
 
 - **Qué probar (Colombia, POR ENVIAR):** (1) compensación 8: marcar, cambiar solo la venta → col 9 cambia, col 10 no; Enviar → Q4 de `05_pruebas.sql` con `OK = S` y `d_venta_sap` = override. (2) Cambiar las dos fechas a valores distintos → ambas columnas cambian. (3) Elegir la misma fecha en las dos, o una venta igual a la "Fech Con." de una fila → bloquea y lista el paquete. (4) Contable fuera del mes → no deja; venta futura → no deja. (5) Ninguna casilla → pide marcar una. (6) Operación 22: la venta cambia col 9; la contable cambia col 4 y col 10 como antes. (7) CON ERROR EN SAP y Chile: el modal muestra un solo calendario, como antes.
+
+**Disposición del modal, 10-12-2026 (FCDVT-27 + FCDVT-32):** el `Form177.frm` de `FTEPROD/` había quedado con el cliente agrandado a **4890 × 2040** twips conservando las coordenadas del diseño chico, así que en Falabella Chile se veían 825 twips entre "Fecha Contable" y el calendario, márgenes desiguales (360/915), la etiqueta 60 twips más abajo que el calendario y los botones separados y desalineados. Se volvió al cliente **4140 × 1275** con márgenes simétricos de 240 twips: `Label1`, `chkContable` y `chkVenta` en `Left 240`, ancho 1620 y `Top 300`/`780` (centro vertical 427, el mismo del DTPicker); los dos calendarios en `Left 2085`, ancho 1815; `CmdAceptar` y `CmdCancelar` iguales de 1455, en `Left 465`/`2220` y `Top 720`. En Colombia, con el segundo calendario, los botones pasan a `Top 1260` y el cliente a **1815** (`Me.Height + 540`, antes +480 y botones a 1200). Solo diseño: no cambia ninguna validación ni el flujo de fechas. Respaldo del estado anterior: `FTEPROD/Form177.frm.bak_FCDVT-27_disposicion`. Los respaldos de `Form177` que citaban las entradas del 09-12 (`…bak_FCDVT-32_venta`, `…bak_FCDVT-27_mes`) no estaban en el disco y el `MANIFIESTO_FCDVT-27.md5` apuntaba a un hash que tampoco correspondía; ambos quedan corregidos. Sin `.frx` (el formulario no tiene controles con recursos) y **sin compilar**.
 
 ## 3. Pasos sugeridos para el paso a producción
 
