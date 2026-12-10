@@ -1,6 +1,6 @@
 --- PROD/Form174.frm
 +++ NUEVO/Form174.frm
-@@ -0,0 +1,1113 @@
+@@ -0,0 +1,1205 @@
 +VERSION 5.00
 +Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
 +Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
@@ -303,7 +303,13 @@
 +    CmDlog.Flags = cdlOFNOverwritePrompt Or cdlOFNHideReadOnly Or cdlOFNPathMustExist
 +    'xintec-nruz 11-11-2026 FCDVT-10: nombre con el prefijo del pais (antes plantilla_carga_YZ_FACO.xlsx fijo)
 +    'CmDlog.filename = "plantilla_carga_YZ_FACO.xlsx"
-+    CmDlog.filename = "plantilla_carga_YZ_" & PrefijoCargaYZ() & ".xlsx"
++    'xintec-nruz 10-12-2026 FCDVT-285: Chile (solo Z) plantilla_carga_Z_CHI.xlsx (antes plantilla_carga_YZ_.xlsx, con el prefijo vacio)
++    'CmDlog.filename = "plantilla_carga_YZ_" & PrefijoCargaYZ() & ".xlsx"
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        CmDlog.filename = "plantilla_carga_Z_CHI.xlsx"
++    Else
++        CmDlog.filename = "plantilla_carga_YZ_" & PrefijoCargaYZ() & ".xlsx"
++    End If
 +    CmDlog.ShowSave
 +    ruta = Trim(CmDlog.filename)
 +    On Error GoTo errExcel
@@ -366,7 +372,16 @@
 +        xlHoja.Cells(1, i + 1).Value = vCols(i)
 +        'xintec-nruz 11-11-2026 FCDVT-10: en Tottus (SFCL) la glosa de los montos sale de VTA_PAINT_Z
 +        'xlHoja.Cells(1, i + 1).AddComment GlosaColumnaCsv(i + 1)
-+        If Flg_Pais$ = "SFCL" And i >= 11 Then
++        '---INI---- xintec-nruz 10-12-2026 FCDVT-285: Chile (solo Z) con glosas propias: identificacion con GlosaColumnaZ y montos con la glosa de VTA_PAINT_Z (antes las glosas de FACO, corridas 2 columnas porque Chile no tiene NRO_Y ni TIPO) ----
++        'If Flg_Pais$ = "SFCL" And i >= 11 Then
++        If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++            If i < 9 Then
++                xlHoja.Cells(1, i + 1).AddComment GlosaColumnaZ(i + 1)
++            Else
++                xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. INGRESAR: vacio = 0. MODIFICAR: vacio = no cambia."
++            End If
++        ElseIf Flg_Pais$ = "SFCL" And i >= 11 Then
++        '---FIN----
 +        'xintec-nruz 19-11-2026 FCDVT-10: reglas de Colombia, vacï¿½o = 0 (antes INGRESAR: vacï¿½o = 0. MODIFICAR: vacï¿½o = no cambia.)
 +            'xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. INGRESAR: vacï¿½o = 0. MODIFICAR: vacï¿½o = no cambia."
 +            xlHoja.Cells(1, i + 1).AddComment GlosaPaintZ(vCols(i)) & ". Monto entero, sin separador de miles. Vacio = 0."
@@ -382,16 +397,35 @@
 +        .Interior.Color = 10807499          'mismo fondo que el encabezado de la grilla
 +    End With
 +
++    '---INI---- xintec-nruz 10-12-2026 FCDVT-285: columnas de Chile (solo Z, sin NRO_Y ni TIPO): HORA en D y enteros en B:C, E:H y J en adelante ----
++    '(antes las de FACO tambien en Chile: HORA en E y enteros en B:D, F:I y L en adelante; Excel rechazaba la HORA "18:05" de Chile)
++    Dim vColHora As String, vEnteros(2) As String
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        vColHora = "D"
++        vEnteros(0) = "B2:C2000"
++        vEnteros(1) = "E2:H2000"
++        vEnteros(2) = "J2:" & vUltCol & "2000"
++    Else
++        vColHora = "E"
++        vEnteros(0) = "B2:D2000"
++        vEnteros(1) = "F2:I2000"
++        vEnteros(2) = "L2:" & vUltCol & "2000"
++    End If
++    '---FIN----
 +    'Filas 2 a 2000: FECHA y HORA como texto
 +    xlHoja.Range("A2:A2000").NumberFormat = "@"
-+    xlHoja.Range("E2:E2000").NumberFormat = "@"
++    'xintec-nruz 10-12-2026 FCDVT-285: columna de HORA del pais (antes E fija)
++    'xlHoja.Range("E2:E2000").NumberFormat = "@"
++    xlHoja.Range(vColHora & "2:" & vColHora & "2000").NumberFormat = "@"
 +    With xlHoja.Range("A2:A2000").Validation
 +        .Delete
 +        .Add 0
 +        .InputTitle = "FECHA"
 +        .InputMessage = "dd-mm-yyyy, anterior a hoy (ej. " & vFecha & ")"
 +    End With
-+    With xlHoja.Range("E2:E2000").Validation
++    'xintec-nruz 10-12-2026 FCDVT-285: columna de HORA del pais (antes E fija)
++    'With xlHoja.Range("E2:E2000").Validation
++    With xlHoja.Range(vColHora & "2:" & vColHora & "2000").Validation
 +        .Delete
 +        .Add 0
 +        .InputTitle = "HORA"
@@ -402,7 +436,9 @@
 +    For r = 1 To 3
 +        'xintec-nruz 11-11-2026 FCDVT-10: montos hasta la ultima columna del pais (antes L2:BD2000 fijo)
 +        'With xlHoja.Range(Choose(r, "B2:D2000", "F2:I2000", "L2:BD2000")).Validation
-+        With xlHoja.Range(Choose(r, "B2:D2000", "F2:I2000", "L2:" & vUltCol & "2000")).Validation
++        'xintec-nruz 10-12-2026 FCDVT-285: rangos de enteros del pais (antes los de FACO tambien en Chile)
++        'With xlHoja.Range(Choose(r, "B2:D2000", "F2:I2000", "L2:" & vUltCol & "2000")).Validation
++        With xlHoja.Range(vEnteros(r - 1)).Validation
 +            .Delete
 +            .Add 1, 1, 1, "-999999999999", "999999999999"
 +            .ErrorTitle = "Solo numeros enteros"
@@ -467,6 +503,17 @@
 +        'vTexto(6) = "5. TIPO (Y o Z) y TIPO_CARGA (INGRESAR o MODIFICAR) se eligen de la lista. En la fila Z, NRO_Y va vacï¿½o. MODIFICAR cambia solo los montos informados de una Z o Y (con su NRO_Y) que ya existe."
 +        vTexto(3) = "2. Cada terminal y fecha lleva 1 Z y al menos 1 Y. El total de la Z (BOLETAS + N.CREDITO + FACTURA + N.DEBITO + GUIA FACTURABLES) debe ser igual a la suma de los totales de sus Y."
 +    End If
++    '---INI---- xintec-nruz 10-12-2026 FCDVT-285: textos de Chile (solo Z, INGRESAR o MODIFICAR, sin TIPO ni NRO_Y) (antes los de FACO) ----
++    If Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++        vTexto(0) = "Plantilla de carga masiva de cierres Z (Falabella Chile) - Ingreso Z Masivo"
++        vTexto(2) = "1. Complete la hoja Carga desde la fila 2: una fila por cada cierre Z (terminal y fecha). Chile no lleva cierres Y."
++        vTexto(3) = "2. Los totales (EFECTIVO, TOTAL TARJETAS, RECAUDACION y otros) no van en el archivo: los calcula F8. Al Buscar se valida la cuadratura de cada Z."
++        vTexto(5) = "4. Numeros y montos: enteros, sin decimales ni separador de miles; negativos con el signo menos. INGRESAR: vacio = 0. MODIFICAR: vacio = no cambia."
++        vTexto(6) = "5. TIPO_CARGA se elige de la lista: INGRESAR (crea o reemplaza la Z) o MODIFICAR (cambia solo los montos informados de una Z que ya existe). No hay columnas TIPO ni NRO_Y."
++        vTexto(10) = "9. En F8 > boton Z > Ingreso Z Masivo > Buscar, elija ese archivo .csv."
++        vTexto(12) = "Ejemplo (no se carga; solo muestra las primeras columnas de tres cierres Z de un local y fecha):"
++    End If
++    '---FIN----
 +    For i = 0 To 12
 +        xlInst.Cells(i + 1, 1).Value = vTexto(i)
 +    Next i
@@ -476,6 +523,9 @@
 +        'xintec-nruz 11-11-2026 FCDVT-10: ejemplo de Tottus (SFCL) con sus columnas; FACO sigue con el ejemplo fijo
 +        If Flg_Pais$ = "SFCL" Then
 +            vFila = Split(EjemploSFCL(r, vCols, vFecha), ";")
++        'xintec-nruz 10-12-2026 FCDVT-285: ejemplo de Chile con sus columnas (antes el de FACO, con NRO_Y y TIPO)
++        ElseIf Flg_Pais$ = "CHI" Or Flg_Pais$ = "" Then
++            vFila = Split(EjemploCHI(r, vCols, vFecha), ";")
 +        Else
 +        vFila = Split(Choose(r + 1, _
 +            "FECHA;LOCAL;TERMINAL;NRO_Y;HORA;SECUENCIA;NUM_BOLETA;VENDEDOR;CONT_REPOSICION;TIPO;TIPO_CARGA;VTA_MONTOBOL;VTA_MONTONCR;VTA_MONTOFAC;REC_MEFECTIVO", _
@@ -876,8 +926,12 @@
 +        .LockType = adLockReadOnly
 +    End With
 +    On Error GoTo oraerror
++    'xintec-nruz 10-12-2026 FCDVT-285: Chile con Flg_Pais$ vacio busca vta_localiz = 'CHI' (antes Flg_Pais$ tal cual)
++    'Call Consulta.Open("select max(vtaglosa_z) glosa from vta_paint_z " & _
++    '                   "where vta_localiz = '" & Flg_Pais$ & "' " & _
++    '                   "and upper(trim(vta_cmp_asoc)) = '" & UCase(Replace(vColumna, "'", "")) & "'")
 +    Call Consulta.Open("select max(vtaglosa_z) glosa from vta_paint_z " & _
-+                       "where vta_localiz = '" & Flg_Pais$ & "' " & _
++                       "where vta_localiz = '" & IIf(Flg_Pais$ = "", "CHI", Flg_Pais$) & "' " & _
 +                       "and upper(trim(vta_cmp_asoc)) = '" & UCase(Replace(vColumna, "'", "")) & "'")
 +    If Not Consulta.EOF Then
 +        If Not IsNull(Consulta!Glosa) Then GlosaPaintZ = Trim(Consulta!Glosa)
@@ -916,6 +970,44 @@
 +    EjemploSFCL = s
 +End Function
 +'---FIN---- xintec-nruz 11-11-2026 FCDVT-10 ----
++
++'---INI---- xintec-nruz 10-12-2026 FCDVT-285: plantilla de Chile (solo Z) ----
++'Comentario de las columnas de identificacion (1 a 9) de la plantilla de Chile
++'(docs/sql/FCDVT-1/FORMATO_CARGA_Z_CHI.md seccion 2.1). Los montos usan GlosaPaintZ.
++Private Function GlosaColumnaZ(ByVal n As Integer) As String
++    Select Case n
++        Case 1: GlosaColumnaZ = "FECHA. Obligatoria. dd-mm-yyyy, anterior a hoy."
++        Case 2: GlosaColumnaZ = "LOCAL. Obligatorio. Numero entero."
++        Case 3: GlosaColumnaZ = "TERMINAL. Obligatorio. Numero entero."
++        Case 4: GlosaColumnaZ = "HORA. Obligatoria en INGRESAR. HH:MM (24 horas)."
++        Case 5: GlosaColumnaZ = "SECUENCIA. Obligatoria en INGRESAR. Numero entero."
++        Case 6: GlosaColumnaZ = "N° BOLETA (boleta final). Obligatorio en INGRESAR. Numero entero."
++        Case 7: GlosaColumnaZ = "VENDEDOR. Obligatorio en INGRESAR. Numero entero (max. 10 digitos)."
++        Case 8: GlosaColumnaZ = "CONT. REPOSICION. Obligatorio en INGRESAR. Numero entero."
++        Case 9: GlosaColumnaZ = "TIPO_CARGA. INGRESAR (crea o reemplaza la Z) o MODIFICAR (cambia solo los montos informados; HORA a CONT_REPOSICION se ignoran)."
++        Case Else: GlosaColumnaZ = ""
++    End Select
++End Function
++
++'Filas del ejemplo de la hoja Instrucciones para Chile: encabezado (primeras 15 columnas) y tres Z
++Private Function EjemploCHI(ByVal r As Integer, vCols() As String, ByVal vFecha As String) As String
++    Dim i As Integer, s As String
++    Select Case r
++        Case 0
++            s = vCols(0)
++            For i = 1 To 14
++                If i <= UBound(vCols) Then s = s & ";" & vCols(i)
++            Next i
++        Case 1
++            s = vFecha & ";5;1;21:00;101;5001;93343;2918;INGRESAR;300000;0;0;0;0;300000"
++        Case 2
++            s = vFecha & ";5;2;21:05;102;5002;93343;2918;INGRESAR;150000;-10000;0;0;0;140000"
++        Case Else
++            s = vFecha & ";5;3;21:10;103;5003;93343;2918;MODIFICAR;250000;0;0;0;0;250000"
++    End Select
++    EjemploCHI = s
++End Function
++'---FIN---- xintec-nruz 10-12-2026 FCDVT-285 ----
 +
 +'Llena Grid1 con el resumen de la carga (VTA_<pfx>CARGA_YZ_RES). ERROR en rojo, PENDIENTE en amarillo, GRABADO en verde (xintec-nruz 04-11-2026 FCDVT-14).
 +Private Sub LlenaGrillaResumen(ByVal vCarga As Double)

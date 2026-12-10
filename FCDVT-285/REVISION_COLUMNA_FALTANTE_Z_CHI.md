@@ -3,7 +3,7 @@
 - **Tickets:** FCDVT-1 (carga masiva Z: `Form174`, rama CHI, botón Z ▸ `INGZMA`) y FCDVT-285
   (exportación Z: `Form176`, botón Z ▸ `EXPZ`)
 - **Fecha:** 10-12-2026 · xintec-nruz
-- **Estado:** análisis offline hecho; **pendiente de validar con la base** (test y, si se puede, producción)
+- **Estado:** análisis offline hecho; el 10-12-2026 se confirmó que el encabezado coincide con la homologación del negocio y se corrigió la plantilla de Exportar Excel de `Form174` (H5, §6.0). **Pendiente de validar con la base** que lo instalado sea igual al script
 - **Para quién:** una IA o una persona **con acceso de lectura a la base**. Este documento se lee solo:
   trae el contexto, lo que ya se sabe, las preguntas, las consultas y el formato de la respuesta.
 
@@ -62,6 +62,7 @@ No dice cuál. Hay que identificarla, confirmarla con la base y decir qué habr�
 | H2 | Producción las graba en **`REC_REVPAGOKIOSCO`** (y `PAGO KIOSCO` en `REC_PAGOKIOSCO`), columnas nuevas que el clon tiene pero el exe no usa | R1/R2 (`vta_cmp_asoc`) + R5 (montos ≠ 0) + R6 (quién las llena) |
 | H3 | No falta nada en `VTA_PAINT_Z`: el negocio compara contra la plantilla del DF (más antigua), que trae ECOMPAY/REV PAGO KIOSCO que la pantalla Z de producción ya no tiene | R1 en producción **igual** a test (92 editables) y R5 sin montos |
 | H4 | La columna que falta es otra (no se cruzó por la glosa) | R7a con filas ≠ 0, o diferencia entre R1 de producción y `paint_z_chi.csv` |
+| H5 | No falta ninguna columna: la plantilla de **Exportar Excel** de `Form174` confunde, porque en Chile se arma con la lógica de FACO (comentarios corridos 2 columnas, instrucciones y ejemplo con `TIPO`/`NRO_Y`) | Comparar el encabezado con la homologación del negocio y revisar `Command2_Click` (hecho el 10-12-2026, §6) |
 
 ## 4. Preguntas para la base
 
@@ -91,6 +92,27 @@ Consultas: **`consultas_columna_faltante_Z_CHI.sql`** (esta carpeta). Son solo `
 - No "arreglar" `Form19.frm` ni los packages de FACO/SFCL (`PKG_F8_*_YZ*`).
 
 ## 6. Resultado (completar)
+
+### 6.0 Revisión offline del 10-12-2026 (sin base)
+
+- **Estructura: no falta ninguna columna.** El encabezado de `c_encabezado` (101 columnas) se comparó
+  con un script contra `docs/Requerimiento-FCDVT-285/Homologacion_Pantalla_Z_vs_Excel_Carga_CHI.xlsx`
+  (pantalla Z vs Excel, hecha por el negocio): las 9 columnas de identificación y los 92 conceptos
+  están, en la misma posición; 0 faltantes, 0 sobrantes, 0 duplicados. Las dos diferencias de orden
+  con la pantalla (AVANCE CMR / PAGO.CHEQUE FALABELLA y ABONO TDE / REVERSA ABONO TDE) son solo de
+  orden y la homologación ya las marca "Sí calza".
+- **H5 confirmada en el exe.** La plantilla de **Exportar Excel** de `Form174` en Chile se armaba
+  con la lógica de FACO:
+  - comentarios de encabezado de FACO, corridos 2 columnas (`HORA` decía "N° de cierre de Y",
+    `VTA_MONTOBOL` decía "TIPO", `VTA_MONTOFAC` decía "BOLETAS"…) y vacíos de la 57 a la 101;
+  - `HORA` (D) con validación de entero (Excel rechazaba "18:05") y el formato de texto en E (`SECUENCIA`);
+  - hoja Instrucciones y ejemplo con `NRO_Y` y `TIPO`, que en Chile no existen. Al compararla con la
+    hoja Carga, parecía que "faltaban" columnas.
+
+  Corregido el 10-12-2026 en `FTEPROD/Form174.frm` (solo la rama CHI; respaldo
+  `Form174.frm.bak_FCDVT-285`; `docs/Cambios/README.md` §2.4).
+- **Sigue pendiente** confirmar en la base que lo **instalado** es igual al script (R7a/R7b) y, si
+  el negocio insiste con un concepto concreto (p. ej. REV PAGO KIOSCO o ECOMPAY), seguir con H1/H2.
 
 > Pegar el resultado de cada consulta (o un resumen si es largo) y marcar la hipótesis confirmada.
 

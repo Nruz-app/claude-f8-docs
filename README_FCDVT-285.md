@@ -86,6 +86,15 @@ Dependencia: `PKG_F8_CARGA_MASIVA_Z.c_encabezado` (101 columnas) y
   `Case "INGZ"` abre Form19 (solo CHI) y refresca la F8. **Sin permiso ni script
   nuevo**: usa el permiso 16 del botón Z. Respaldo
   `MDIForm1.frm.bak_FCDVT-285_ingz`.
+- `Form174.frm` (10-12-2026, reclamo "falta una columna"): la plantilla de
+  **Exportar Excel** de Chile tiene las 101 columnas correctas (calzan una a una
+  con `Requerimiento-FCDVT-285/Homologacion_Pantalla_Z_vs_Excel_Carga_CHI.xlsx`),
+  pero se armaba con la lógica de FACO (2 columnas más: `NRO_Y` y `TIPO`), así que
+  los comentarios de los encabezados quedaban corridos, `HORA` (D) tenía validación
+  de entero y las instrucciones hablaban de TIPO/NRO_Y. Se corrigió solo la rama
+  CHI de `Command2_Click` (y `GlosaPaintZ`, `GlosaColumnaZ`, `EjemploCHI`).
+  Detalle en `FCDVT-285/REVISION_COLUMNA_FALTANTE_Z_CHI.md` §6. Respaldo
+  `Form174.frm.bak_FCDVT-285`.
 - `recaudacion.vbp`: sin cambios (`Form=Form176.frm` ya está).
 - `Cambios\`: `archivos\` (Form176 y MDIForm1 sincronizados con el fuente vivo),
   `diffs\` y `MANIFIESTO.md5` regenerados; `README.md` actualizado.
@@ -107,6 +116,10 @@ filtro `vta_tiporeg = 'F8' and vta_estado='A'`. Una columna inexistente →
   de grupo con local 0).
 - Regresión FACO/SFCL: sus packages (`PKG_F8_EXPORTA_MASIVA_YZ_FACO` /
   `_YZ_SFCL`) no se tocan.
+- Confirmar en la base (R7a de `FCDVT-285/consultas_columna_faltante_Z_CHI.sql`)
+  que el `fn_encabezado` **instalado** devuelve las mismas 101 columnas del script.
+- Probar la plantilla corregida de `Form174` con un usuario CHI (README de
+  `Cambios`, §2.4) y la de FACO/SFCL como regresión.
 
 ## Historial
 
@@ -121,3 +134,8 @@ filtro `vta_tiporeg = 'F8' and vta_estado='A'`. Una columna inexistente →
   permiso 16 (sin script nuevo); `ZLV`/`INGZMA`/`EXPZ` se desplazan a
   `ButtonMenus` 2/3/4. Respaldo `MDIForm1.frm.bak_FCDVT-285_ingz`. Sin SQL
   nuevo: `sql/FCDVT-285/` no cambia (el ítem no requiere permiso).
+- **10-12-2026**: reclamo "falta una columna" en la plantilla de carga de Chile.
+  Encabezado = homologación del negocio (101 columnas, 0 diferencias). Se corrige
+  la plantilla de Exportar Excel de `Form174` (rama CHI: glosas, HORA, enteros,
+  instrucciones y ejemplo). Respaldo `Form174.frm.bak_FCDVT-285`; `Cambios\`
+  sincronizado.

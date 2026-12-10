@@ -46,6 +46,7 @@
 # 2026-12-09: 09-12-2026 FCDVT-32: segundo calendario (fecha de venta) para Colombia
 # 2026-12-09: 09-12-2026 FCDVT-32: correcciones de la revision (overrides guardados, fila no enviada si falla la lectura)
 # 2026-12-10: FCDVT-27/FCDVT-32: Form177 con disposicion nueva (4140x1275 Chile / 1815 Colombia con dos calendarios); se regeneran el hash de archivos/ y el diff
+# 2026-12-10: FCDVT-285: plantilla Exportar Excel de Chile (glosas, HORA, enteros, instrucciones)
 26eeeb01e993eece2440ed9739a94562 *PROD/Form133.frm
 2085ea4112222392da1ebc26c523fa4b *PROD/Form159.frm
 0e1bfd0ce9c86e18f8913dbf2876c35d *PROD/Form43.frm
@@ -53,11 +54,11 @@ ee06d78d2d8afd28fa67a146643563e3 *PROD/MDIForm1.frm
 1f17838b52350b69ec28715cb3f267f5 *PROD/otros/Form172.frm
 2218417ba4b2ea3b8565a6158322004d *PROD/otros/Form173.frm
 d986352ffb4d9d10a509a8b6c0d83ed8 *PROD/recaudacion.vbp
-7e2fd803fc9203d5e68ab69624ca67b4 *README.md
+31a97f1f813cb73d5112d15be4154b58 *README.md
 ed11df46050aa6909ecc3590bedc639b *archivos/Form133.frm
 f7bb883718ae6df7e00a8f60e31d9cfc *archivos/Form159.frm
 48b3fc2ed9614e6a77be23faabf31e7f *archivos/Form159.frx
-85980829374bf16650aa3a7fe9ed18dd *archivos/Form174.frm
+f727a34f2b44636a7c306844d37a3041 *archivos/Form174.frm
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form174.frx
 c3d0ba87cb6034bf5e800b94e0d8e89f *archivos/Form175.frm
 cc816b30965b9897e284bdf47ef0e79c *archivos/Form175.frx
@@ -71,10 +72,10 @@ a7921aa0b983512357bcb5ab56af71a0 *archivos/MDIForm1.frm
 ba54fb8660f25dede87d49e53eee00e7 *archivos/otros/Form173.frm
 90ce46567e69d5ca536f89590ea6020e *diffs/Form133.frm.diff
 c80c3e20ab1d910fb56af5843fcdd3af *diffs/Form159.frm.diff
-f299fc4d3354755638d6f1353801d4cc *diffs/Form174.frm.diff
+5f063acbf6487bb08c07cd1f215b473b *diffs/Form174.frm.diff
 b0e4fda61f518732bdb7f49883797a31 *diffs/Form175.frm.diff
 6ed6520f31871be98b748c0abbc573a8 *diffs/Form176.frm.diff
-967c678a02b46234b82066ca4a9f255f *diffs/Form177.frm.diff
+ead7dcaac0f12cdd3f3b218ba8223798 *diffs/Form177.frm.diff
 395ae16bf61748254ccd288e42465832 *diffs/Form43.frm.diff
 6973d1771867e9d7528ed0c098aa6664 *diffs/MDIForm1.frm.diff
 31245db39f26275f44e5385276ee30c4 *diffs/otros/Form172.frm.diff
