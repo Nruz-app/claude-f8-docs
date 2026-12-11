@@ -1,6 +1,6 @@
 # FCDVT-32 — Handoff para Claude Code
 
-Cómo retomar este requerimiento en otra sesión. **Ya está implementado** (02-12-2026): lo que queda es instalar, compilar, probar y atender lo que salga de las pruebas.
+Cómo retomar este requerimiento en otra sesión. **Ya está implementado** (02-12-2026; actualizado el 11-12-2026 con la fecha de envío en la 22): lo que queda es instalar, compilar, probar y atender lo que salga de las pruebas.
 
 > Reglas de oro: el agente **no ejecuta** DDL/DML ni scripts en ninguna base (los instala el usuario) y **no compila** VB6. Respuestas en español.
 
@@ -12,18 +12,18 @@ Cómo retomar este requerimiento en otra sesión. **Ya está implementado** (02-
 
 ## 2. Reglas del repo que aplican
 
-1. Editar `Form159.frm` solo con `python -I .claude/tools/f8.py editar FTEPROD/Form159.frm --ticket FCDVT-32 --etapa <etapa> --viejo v.txt --nuevo n.txt` (CP1252/CRLF). Ojo: la herramienta Write borra los espacios de las líneas en blanco de un fragmento; si el fragmento viejo tiene líneas en blanco con espacios, no coincide.
-2. Todo cambio en `FTEPROD/` se lleva a `docs/Cambios/` en la misma tarea: `f8.py cambios sync FTEPROD/Form159.frm`, README §1/§2.8/§3 y `f8.py cambios manifiesto`.
-3. Scripts en `docs/sql/FCDVT-32/`: ASCII, CRLF, `sql-lint`, sin prefijo de esquema, Oracle 10.2.
-4. Antes de suponer columnas, verificar en el clon (`f8.py ddl cols`, `f8.py ddl obj`).
+1. Editar `Form159.frm`/`Form177.frm` preservando CP1252 y CRLF. En esta copia no está `.claude/tools/f8.py`: usar Python (`py -3`) leyendo y escribiendo en cp1252.
+2. Todo cambio en `FTEPROD/` se lleva a `docs/Cambios/` en la misma tarea (`archivos/`, `diffs/`, README §1/§2.8/§3 y manifiestos); en esta copia no hay `f8.py cambios`: hacerlo a mano.
+3. Scripts en `docs/sql/FCDVT-32/`: ASCII, CRLF, sin prefijo de esquema, Oracle 10.2. En esta copia no hay `sql-lint`: revisarlos a mano.
+4. Antes de suponer columnas, verificar en el clon (DDL de solo lectura en `docs/sql/FSCC-12948/ddl_actual_desarrollo/`).
 5. Marcas: `'xintec-nruz dd-mm-yyyy FCDVT-32: …'`, código anterior comentado.
 6. Cualquier cambio en una rama genérica (`Else`) de `Form159` afecta a Perú: condicionar con `Flg_Pais$ = "FACO"`.
 
 ## 3. Checklist de aceptación
 
-- [ ] `f8.py check FTEPROD/Form159.frm` OK.
-- [ ] `md5sum FTEPROD/Form159.frm docs/Cambios/archivos/Form159.frm` iguales.
+- [ ] `Form159.frm` y `Form177.frm` en CP1252/CRLF (y `Form177` en el `.vbp`).
+- [ ] `md5sum FTEPROD/Form159.frm docs/Cambios/archivos/Form159.frm` y lo mismo con `Form177.frm` iguales.
 - [ ] `docs/Cambios/MANIFIESTO.md5` verificado.
-- [ ] `sql-lint docs/sql/FCDVT-32/*.sql` sin errores.
-- [ ] Casos P-01…P-14 y R-01…R-04 de `08_PLAN_PRUEBAS.md`.
+- [ ] Scripts de `docs/sql/FCDVT-32/` revisados a mano (sin `sql-lint` en esta copia).
+- [ ] Casos P-01…P-20 y R-01…R-04 de `08_PLAN_PRUEBAS.md`.
 - [ ] Historial actualizado en `docs/README_FCDVT-32.md`.

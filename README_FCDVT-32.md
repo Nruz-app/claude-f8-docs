@@ -4,27 +4,28 @@ Historia: contabilidad de tesorería de Falabella Colombia quiere **corregir la 
 
 - Ticket padre: `FSCC-13183` ([SCCFIN] Mejoras Legado F8 y Control de Ventas). Gemelo de **FCDVT-27** (HU-08, Chile): misma pantalla y mismo mecanismo, con las diferencias de Colombia.
 - Subtareas: FCDVT-33 (HU-09.1 habilitar el cambio de fecha para Colombia), FCDVT-34 (HU-09.2 cambiar la fecha del envío), FCDVT-35 (HU-09.3 reenviar a SAP los registros con error de Colombia). FCDVT-36 está marcada "ELIMINAR".
-- Pantalla: Envío Contable (`Form159`), con el modal `FrmFechaContable`. Fuente: `Requerimiento-FCDVT-32/FCDVT-32.doc` y capturas (operación 22-Recaudaciones, POR ENVIAR, columna "Fech Envío").
+- Pantalla: Envío Contable (`Form159`), con el modal `Form177` (desde el 09-12-2026; antes `FrmFechaContable`). Fuente: `Requerimiento-FCDVT-32/FCDVT-32.doc` y capturas (operación 22-Recaudaciones, POR ENVIAR, columnas "Fech Con." y "Fech Envío").
 
 Análisis completo (alcance, AS-IS con líneas, diseño, pruebas, riesgos, handoff y consultas de verificación): `Requerimiento-FCDVT-32/` (README + 01…11).
 
-## Estado (02-12-2026)
+## Estado (11-12-2026)
 
-- Exe: `FTEPROD/Form159.frm` implementado, **sin compilar**. Replicado en `Cambios/` (§2.8).
-- Base: `sql/FCDVT-32/` escrito y con `sql-lint` sin errores, **sin ejecutar**: tabla `VTA_FACOCAMBIO_FECHA_CONTABLE` y package `PKG_F8_CAMBIA_FEC_CONT_FACO`.
+- Exe: `FTEPROD/Form159.frm` y `FTEPROD/Form177.frm` implementados (versión del 11-12-2026: en la operación 22, fecha contable y fecha de envío por separado), **sin compilar**. Replicados en `Cambios/` (§2.8).
+- Base: `sql/FCDVT-32/` escrito (tabla `VTA_FACOCAMBIO_FECHA_CONTABLE` con `D_FECHA_CONTABLE` y `D_FECHA_IDPAREO`, package `PKG_F8_CAMBIA_FEC_CONT_FACO`), **sin ejecutar**. En test, donde ya está la versión del 09-12, se aplica `ACTUALIZAR_20261211.sql`.
 - No se implementa la validación de período cerrado que aparece en el BPMN (igual que HU-08.3 en Chile).
 
 ## Decisiones (usuario, 02-12-2026)
 
 | Punto | Decisión |
 |---|---|
-| Fechas | Chile: fecha contable. **Colombia: fecha contable y fecha de envío**. En la operación 22 (`RC.`): "Fech Con." = `N_IDPAREO` (`yyyymmdd`) y "Fech Envío" = `D_FECHA_CONTABLE`, las dos con la fecha elegida. En las demás operaciones, "Fech Con." = `D_FECHA_CONTABLE` (su `N_IDPAREO` es 0 y no es una fecha) |
+| Fechas | Chile: fecha contable. **Colombia: fecha contable y fecha de envío**. En la operación 22 (`RC.`): "Fech Con." = `N_IDPAREO` (`yyyymmdd`) y "Fech Envío" = `D_FECHA_CONTABLE`, **independientes** (desde el 11-12-2026 cada una con su calendario). En las demás operaciones, "Fech Con." = `D_FECHA_CONTABLE` (su `N_IDPAREO` es 0 y no es una fecha) |
 | Operaciones | **Todas** las de Colombia |
 | Estados | `POR ENVIAR` y `CON ERROR EN SAP` |
 | Reenvío (HU-09.3) | Se habilita marcar y reenviar la operación 22 en `CON ERROR EN SAP` (antes bloqueado solo para la 22) |
 | Perfiles | Los mismos de Chile: `PERFIL_USER_ADM` (9) y `PERFIL_USER_CTRCAJACENTRAL` (-14); desde el 03-12-2026 también `PERFIL_USER_DIEZ` (10) |
 | Objetos de base | Propios de FACO (patrón por país); no se reutilizan los de FCDVT-27 |
-| Fecha de venta (09-12-2026, captura actualizada) | **Colombia, solo POR ENVIAR**: además de "Fech Con." se edita **"Fech Ven."** (`D_FECHA_VENTA`). Modal con dos calendarios y una casilla por fecha (se puede cambiar una o las dos). Mes actual solo para la contable; venta hasta hoy; la contable final distinta de la venta final de cada fila. En la 22 se agrega la venta y se mantiene lo anterior ("Fech Con." + "Fech Envío"). CON ERROR EN SAP y Chile sin cambios |
+| Fecha de venta (09-12-2026, captura actualizada; **reemplazada el 11-12-2026**, ver la fila siguiente) | **Colombia, solo POR ENVIAR**: además de "Fech Con." se edita **"Fech Ven."** (`D_FECHA_VENTA`). Modal con dos calendarios y una casilla por fecha (se puede cambiar una o las dos). Mes actual solo para la contable; venta hasta hoy; la contable final distinta de la venta final de cada fila. En la 22 se agrega la venta y se mantiene lo anterior ("Fech Con." + "Fech Envío"). CON ERROR EN SAP y Chile sin cambios. Desde el 11-12-2026 la venta **no se edita**: en la 22 se editan la fecha contable y la fecha de envío; en las demás operaciones, solo la contable |
+| Fecha de envío (11-12-2026) | **Colombia, solo POR ENVIAR, operación 22**: dos calendarios independientes, **Fecha Contable** (col 4 "Fech Con." = `N_IDPAREO`, dentro del mes actual) y **Fecha Envío** (col 10 "Fech Envío." = `D_FECHA_CONTABLE`, ayer por defecto y tope hoy, sin límite de mes). Se puede cambiar una sola. La contable final debe seguir siendo distinta de la fecha de venta; el envío no se compara. En las demás operaciones, un solo calendario (Fecha Contable → col 10). La fecha de venta no se edita |
 | Fecha permitida | Dentro del mes actual (día 1 a fin de mes, fecha del servidor) y distinta de la fecha de venta de cada fila a actualizar; si una coincide no se actualiza ninguna. **Solo POR ENVIAR**; CON ERROR EN SAP sigue como siempre (09-12-2026, Jira 04-12) |
 
 ## Por qué así (verificado en el clon, `PKG_FACO_F8_INT_SAP` desa)
@@ -44,28 +45,31 @@ Análisis completo (alcance, AS-IS con líneas, diseño, pruebas, riesgos, hando
 | Actualizar | `btnActFecha_Click` | Rama FACO, todas las operaciones; cuenta solo los éxitos; en POR ENVIAR refresca col 10 y, en `RC.`, col 4 |
 | Override al enviar | `btnEnviar_Click` | Solo filas marcadas que se envían; reemplaza `fechCont` y, en `RC.`, `pareo` |
 | Reenvío de la 22 | `cmbOpera_Click`, `listarAsociacion`, `Grid1_Click`, `Grid1_DblClick` | En FACO no se bloquea la 22 en CON ERROR EN SAP |
-| Fecha permitida (09-12-2026, solo POR ENVIAR) | `Form177` (modal) y `btnActFecha_Click` → `validaFechaContableNueva` | en POR ENVIAR el calendario solo deja el mes actual (servidor); antes de confirmar, si alguna fila a actualizar tiene "Fech Ven." (`D_FECHA_VENTA`) igual a la fecha elegida avisa con los paquetes y no actualiza ninguna |
-| Fecha de venta (09-12-2026, Colombia POR ENVIAR) | `Form177` (casillas `chkContable`/`chkVenta`, calendario `DTPfechaventa`), `Form159` (`FechaVentaNueva`, `validaFechasFaco`, `cambiarFechasFaco`, `obtenerFechaVentaFaco`, `btnEnviar_Click`) | Se elige contable y/o venta; se graba por paquete con `prc_cambia_fechas`; al enviar, la venta corregida reemplaza `fechaVen` |
+| Fecha permitida (09-12-2026, solo POR ENVIAR; en Colombia ampliada el 11-12-2026), `Form177` y `btnActFecha_Click` → `validaFechasFaco` (antes `validaFechaContableNueva`) | El calendario de la fecha contable solo deja el mes actual (servidor); antes de confirmar, si alguna fila a actualizar tiene "Fech Ven." (`D_FECHA_VENTA`) igual a la contable final avisa con los paquetes y no actualiza ninguna. En la 22 el calendario de la fecha de envío solo tiene tope hoy |
+| Fecha de venta (09-12-2026, Colombia POR ENVIAR; **reemplazada el 11-12-2026**) | `Form177` (casillas `chkContable`/`chkVenta`, calendario `DTPfechaventa`), `Form159` (`FechaVentaNueva`, `validaFechasFaco`, `cambiarFechasFaco`, `obtenerFechaVentaFaco`, `btnEnviar_Click`) | Se elige contable y/o venta; se graba por paquete con `prc_cambia_fechas`; al enviar, la venta corregida reemplaza `fechaVen`. Desde el 11-12-2026 la venta no se edita |
+| Fecha de envío (11-12-2026, Colombia POR ENVIAR, operación 22) | `Form177` (`chkEnvio` y `DTPfechaenvio`, antes `chkVenta` y `DTPfechaventa`), `Form159` (`FechaEnvioNueva` -antes `FechaVentaNueva`-, `validaFechasFaco` reescrita, `cambiarFechasFaco` y `obtenerFechaIdPareoFaco` nuevas, `btnEnviar_Click`) | `mDosFechas` solo con `Flg_Pais$ = "FACO"` **y** operación 22. `cambiarFechasFaco(paquete, D_FECHA_CONTABLE, D_FECHA_IDPAREO)` → `prc_cambia_fechas`: en la 22 la fecha envío va a `D_FECHA_CONTABLE` y la contable a `D_FECHA_IDPAREO`; en las demás, la contable a `D_FECHA_CONTABLE`. Al enviar, `obtenerFechaIdPareoFaco` → `fnc_get_fecha_idpareo` reemplaza `pareo` en `RC.`; se quita la fecha de venta (`obtenerFechaVentaFaco` se elimina) |
 | Funciones nuevas | `cambiarFechaContableFaco`, `obtenerFechaContableFaco` | Llaman al package FACO; la segunda **muestra** el error si falla (no lo oculta, a diferencia de Chile) |
 
 En la misma tarea se restauró en Chile el comportamiento de producción para las operaciones que no son `COMPENSA` en `CON ERROR EN SAP` (ver `README_FCDVT-27.md`).
 
-**Respaldos:** el original de producción es `Cambios/PROD/Form159.frm` (md5 `2085ea41…`). `FTEPROD/Form159.frm.bak_FCDVT-32` (md5 `d6de7c53…`) es el estado con solo FCDVT-27, antes de este cambio.
+**Respaldos:** el original de producción es `Cambios/PROD/Form159.frm` (md5 `2085ea41…`). `FTEPROD/Form159.frm.bak_FCDVT-32_fechaenvio` y `FTEPROD/Form177.frm.bak_FCDVT-32_fechaenvio` son el estado con FCDVT-27 y FCDVT-32 del 09-12-2026, antes de este cambio. `Form177` es nuevo (no tiene original de producción).
 
 ## Base de datos
 
-`sql/FCDVT-32/` (índice en `00_LEEME.md`): `00_prechecks` → `INSTALAR.sql` (01 tabla, 02 spec, 03 body) → `04_grants_sinonimos` aparte (grant como dueño y **sinónimo** como DBA para el usuario del exe, en test `UINTRANETTS`; sin el sinónimo el exe falla con PLS-00201) → `05_pruebas`. Rollback por partes en `99_rollback.sql`. Es independiente de `sql/FCDVT-27/`, pero el exe necesita los dos paquetes.
+`sql/FCDVT-32/` (índice en `00_LEEME.md`): `00_prechecks` → `INSTALAR.sql` (01 tabla, 02 spec, 03 body) → `04_grants_sinonimos` aparte (grant como dueño y **sinónimo** como DBA para el usuario del exe, en test `UINTRANETTS`; sin el sinónimo el exe falla con PLS-00201) → `05_pruebas`. En una base con la versión del 09-12-2026 (test) se aplica `ACTUALIZAR_20261211.sql` (01b + 02 + 03): agrega `D_FECHA_IDPAREO`, borra las correcciones de solo fecha de venta y quita `D_FECHA_VENTA`. Rollback por partes en `99_rollback.sql`. Es independiente de `sql/FCDVT-27/`, pero el exe necesita los dos paquetes.
 
 ## Qué probar (test, después de instalar y compilar)
 
-1. Colombia, perfil ADM, operación 22, `POR ENVIAR`: marcar filas, "Actualiza Fecha" → avisa la cantidad y la grilla muestra la fecha nueva en "Fech Con." y "Fech Envío". Enviar → `05_pruebas.sql` Q4 con `OK = S`.
+1. Colombia, perfil ADM, operación 22, `POR ENVIAR`: marcar filas, "Actualiza Fecha" → dos casillas (Fecha Contable y Fecha Envío). Cambiar solo la contable y Enviar → `N_IDPAREO` con la fecha nueva y `D_FECHA_CONTABLE` intacta; cambiar solo la de envío → al revés; las dos → las dos columnas (`05_pruebas.sql` Q4 con `OK = S`).
 2. Colombia, una compensación (p. ej. 8-Diferencia no Imputable), `POR ENVIAR`: solo cambia "Fech Con." (`D_FECHA_CONTABLE`).
 3. Colombia, operación 22, `CON ERROR EN SAP` (Q5 da candidatos): se pueden marcar filas, "Actualiza Fecha" cambia `SAP_ENVIADOS_FACO`, Enviar habilitado → el registro pasa a `POR ENVIAR A SAP` con la fecha nueva.
-4. Un perfil sin permiso no ve el botón. Perú y Tottus siguen igual (la 22 en CON ERROR sigue bloqueada en Perú).
-5. Chile: repetir lo de FCDVT-27 y la regresión restaurada.
+4. Colombia, `POR ENVIAR`: la fecha contable fuera del mes, la fecha de envío posterior a hoy o una contable igual a la "Fech Ven." de una fila marcada no dejan actualizar y avisan; sin ninguna casilla marcada, el modal pide marcar una.
+5. Un perfil sin permiso no ve el botón. Perú y Tottus siguen igual (la 22 en CON ERROR sigue bloqueada en Perú).
+6. Chile: repetir lo de FCDVT-27 y la regresión restaurada.
 
 ## Límites
 
+- En la 22 se puede cambiar una sola de las dos fechas: la que no se marca conserva lo guardado (`NVL` en el package); no hay forma de "des-corregir" una fecha desde la pantalla.
 - La corrección es **por paquete**: todas las filas del paquete que se envíen toman la fecha corregida.
 - Volver a `Buscar` en POR ENVIAR muestra la fecha recalculada aunque el override siga guardado y se aplique al enviar. "Actualiza Fecha" no re-busca en POR ENVIAR.
 - La tabla de overrides no se limpia sola (Q3/Q4 de `05_pruebas.sql` sirven para purgar a mano).
@@ -86,3 +90,5 @@ En la misma tarea se restauró en Chile el comportamiento de producción para la
 - 09-12-2026 (3): la captura del ticket (actualizada hoy) marca **"Fech Ven." y "Fech Con."**. En Colombia, en POR ENVIAR, se pueden editar las dos (decisiones en la tabla). Exe: `Form177` (segundo calendario) y `Form159` (marcas `xintec-nruz 09-12-2026 FCDVT-32`; respaldos `*.bak_FCDVT-32_venta`). Base: `sql/FCDVT-32/01b_alter_fecha_venta.sql` (`D_FECHA_VENTA`, `D_FECHA_CONTABLE` acepta NULL), `prc_cambia_fechas` y `fnc_get_fecha_venta` en `02`/`03`; para test, `ACTUALIZAR_FECHA_VENTA.sql`. **Sin ejecutar ni compilar.** Detalle en `Cambios/README.md` §2.8.
 - 09-12-2026 (4): revisión con `f8-revisor` y correcciones (respaldo `Form159.frm.bak_FCDVT-32_rev`). (1) La regla contable ≠ venta usa también las correcciones ya guardadas del paquete, y `prc_cambia_fechas` lo controla en la base (ORA-20003). (2) Si falla la lectura de una corrección al enviar, esa fila no se envía y se avisa al final; reemplaza D-07. (3) Se limpia la fecha contable antes de abrir el modal (caso de cerrar con la X). (4) La versión del 02-12 del package queda en `sql/FCDVT-32/version_20261202/` para el rollback parcial. (5) Se actualizó `00_LEEME.md`. Detalle en `Cambios/README.md` §2.8.
 - 10-12-2026: disposición del modal `Form177`: cliente **4140 × 1275** en Chile y **4140 × 1815** en Colombia (dos calendarios), márgenes simétricos de 240, etiqueta/casillas y calendario centrados entre sí y botones iguales de 1455 en `Top 720`/`1260` (`Me.Height + 540`, antes +480). El `.frm` de `FTEPROD/` había quedado agrandado a 4890 × 2040 con las coordenadas viejas. Solo diseño; sin cambios en la base, en `Form159` ni en la lógica de fechas. Respaldo `FTEPROD/Form177.frm.bak_FCDVT-27_disposicion`; los respaldos `*.bak_FCDVT-32_venta` citados el 09-12 no estaban en el disco. Sin compilar. Detalle en `Cambios/README.md` §2.8.
+
+- 11-12-2026: la fecha de venta **deja de editarse**. En Colombia, en POR ENVIAR y operación 22, "Actualiza Fecha" muestra dos calendarios independientes: **Fecha Contable** (col 4 `N_IDPAREO`, mes actual) y **Fecha Envío** (col 10 `D_FECHA_CONTABLE`, tope hoy). `Form177` (`chkEnvio`/`DTPfechaenvio`) y `Form159` (`FechaEnvioNueva`, `validaFechasFaco`, `cambiarFechasFaco`, `obtenerFechaIdPareoFaco`, `btnEnviar_Click`); `obtenerFechaVentaFaco` se elimina. Base: `01` con `D_FECHA_CONTABLE` + `D_FECHA_IDPAREO` (sin `D_FECHA_VENTA`), `prc_cambia_fechas` con las dos fechas (`NVL`, ORA-20002 si las dos vienen NULL, sin ORA-20003) y `fnc_get_fecha_idpareo`; para test, `ACTUALIZAR_20261211.sql`. Se eliminan `ACTUALIZAR_FECHA_VENTA.sql` y `version_20261202/`. Respaldos `*.bak_FCDVT-32_fechaenvio`. **Sin ejecutar ni compilar.** Detalle en `Cambios/README.md` §2.8.

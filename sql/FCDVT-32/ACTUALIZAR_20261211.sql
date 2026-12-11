@@ -1,7 +1,9 @@
 -- ============================================================================
--- FCDVT-32 - Actualizacion del 09-12-2026: fecha de venta (Colombia, POR ENVIAR)
+-- FCDVT-32 - Actualizacion del 11-12-2026 (Colombia, POR ENVIAR)
 -- Para una base donde ya estan VTA_FACOCAMBIO_FECHA_CONTABLE y
--- PKG_F8_CAMBIA_FEC_CONT_FACO (version del 02-12-2026, p. ej. test).
+-- PKG_F8_CAMBIA_FEC_CONT_FACO con la version del 09-12-2026 (test: columna
+-- D_FECHA_VENTA y prc_cambia_fechas con fecha de venta).
+-- Deja la tabla con D_FECHA_CONTABLE y D_FECHA_IDPAREO y reinstala el package.
 -- Ejecutar conectado como el duenio de las tablas VTA_* (sin prefijo de esquema).
 -- Grants y sinonimo (paso 04) no cambian: son del package completo.
 -- ============================================================================
@@ -9,7 +11,7 @@
 set echo on
 whenever sqlerror exit failure rollback
 
-@01b_alter_fecha_venta.sql
+@01b_alter_fecha_idpareo.sql
 @02_pkg_f8_cambia_fec_cont_faco_spec.sql
 @03_pkg_f8_cambia_fec_cont_faco_body.sql
 

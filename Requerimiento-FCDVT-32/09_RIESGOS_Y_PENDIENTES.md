@@ -40,3 +40,10 @@
 - La regla vive solo en el exe: un `UPDATE` o un `MERGE` directo en la base no la respeta. Los packages no reciben la fecha de venta.
 - La regla es solo de POR ENVIAR; CON ERROR EN SAP no se restringe (aclaración del usuario del 09-12).
 - Desde el 09-12, en POR ENVIAR, no se puede elegir una fecha del mes anterior. Si negocio necesita volver a fechar en el mes anterior al cierre (p. ej. el día 1 o 2), la regla lo impide.
+
+## Riesgos del cambio del 11-12-2026
+
+- La fecha de envío no tiene límite de mes: puede quedar fuera del mes de la contable y SAP recibe las dos tal cual.
+- En una base con la versión del 09-12 (test), `01b` borra las correcciones de solo fecha de venta guardadas: no se pueden aplicar al nuevo modelo.
+- En la 22, una fecha ya corregida no se puede "des-corregir" desde la pantalla: dejar la casilla sin marcar conserva lo guardado (`NVL` en el package).
+- El modal con dos calendarios solo se pinta con `Flg_Pais$ = "FACO"` y operación 22; Chile y las demás operaciones siguen con un solo calendario.

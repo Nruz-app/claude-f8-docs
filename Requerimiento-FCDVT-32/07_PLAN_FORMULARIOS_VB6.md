@@ -1,6 +1,6 @@
 # FCDVT-32 — Cambios en VB6 (AS-BUILT)
 
-Único archivo: `FTEPROD/Form159.frm` (en el `.vbp`, `VB_Name = Form159`). Sin cambios en `.frx`, `FrmFechaContable.frm`, `MDIForm1.frm` ni `recaudacion.vbp`. Editado con `f8.py editar --ticket FCDVT-32` (CP1252/CRLF verificado con `f8.py check`).
+Archivos: `FTEPROD/Form159.frm` y `FTEPROD/Form177.frm` (modal, en el `.vbp` desde el 09-12). Sin cambios en `.frx`, `MDIForm1.frm` ni `recaudacion.vbp`. Editados a mano preservando CP1252/CRLF.
 
 ## 1. Bloques (marca `xintec-nruz 02-12-2026 FCDVT-32`)
 
@@ -53,7 +53,7 @@ Marcas `xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32`. Solo exe.
 
 `Form177` venía del commit del 09-12 de `docs/` (sin estar en `FTEPROD/` ni en el `.vbp`). Antes de traerlo se respaldó `FTEPROD/Form159.frm` en `Form159.frm.bak_FCDVT-27_mes`.
 
-## Cambio del 09-12-2026 (2): fecha de venta editable en Colombia (POR ENVIAR)
+## Cambio del 09-12-2026 (2): fecha de venta editable en Colombia (POR ENVIAR) - **reemplazado el 11-12-2026**, ver el final
 
 Marcas `xintec-nruz 09-12-2026 FCDVT-32`. Respaldos `FTEPROD/Form159.frm.bak_FCDVT-32_venta` y `FTEPROD/Form177.frm.bak_FCDVT-32_venta`.
 
@@ -66,3 +66,20 @@ Marcas `xintec-nruz 09-12-2026 FCDVT-32`. Respaldos `FTEPROD/Form159.frm.bak_FCD
 | `Form159.frm` | `btnActFecha_Click` | limpia `FechaVentaNueva`; en FACO POR ENVIAR valida con `validaFechasFaco` y confirma con las dos fechas; graba con `cambiarFechasFaco` y refresca col 9/10/4 |
 | `Form159.frm` | `btnEnviar_Click` | `obtenerFechaVentaFaco` reemplaza `fechaVen` si hay corrección |
 | `Form159.frm` | funciones nuevas | `cambiarFechasFaco`, `obtenerFechaVentaFaco`, `validaFechasFaco` |
+
+## Cambio del 11-12-2026: fecha contable y fecha de envío en la operación 22
+
+Marcas `xintec-nruz 11-12-2026 FCDVT-32`. Respaldos `FTEPROD/Form159.frm.bak_FCDVT-32_fechaenvio` y `FTEPROD/Form177.frm.bak_FCDVT-32_fechaenvio`. Reemplaza la edición de la fecha de venta del 09-12-2026: la venta no se edita.
+
+| Archivo | Bloque | Cambio |
+|---|---|---|
+| `Form177.frm` | diseño | `chkVenta`/`DTPfechaventa` pasan a `chkEnvio`/`DTPfechaenvio` (caption "Fecha Envio"); botones a `Top 1260` y cliente +540 solo con dos fechas; sin `.frx` |
+| `Form177.frm` | `Form_Load`, `CmdAceptar_Click`, `CmdCancelar_Click`, `chkEnvio_Click` | `mDosFechas = (Flg_Pais$ = "FACO") And Split(Form159.cmbOpera.Text, "-")(0) = "22"`; el envío va con `MaxDate` = hoy y sin `MinDate`; devuelve `Txtfechacontable` y `FechaEnvioNueva`; Cancelar limpia las dos |
+| `Form159.frm` | declaraciones | `Public FechaEnvioNueva` (antes `FechaVentaNueva`) |
+| `Form159.frm` | `btnActFecha_Click` | limpia las dos fechas y calcula `codOpera` antes del modal; en la 22 valida `validaFechasFaco` con las dos; confirmación con "Fecha Contable (N_IDPAREO)" y "Fecha Envio"; en el bucle `cambiarFechasFaco(paquete, fechEnvio, fechContable)` en la 22 y `(paquete, fechContable, "")` en las demás; refresca col 10 y col 4, nunca col 9 |
+| `Form159.frm` | `btnEnviar_Click` | `pareoOverride = obtenerFechaIdPareoFaco(paquete)` reemplaza `pareo` en `RC.` (`fnc_get_fecha_idpareo`); se quita `fechaVen` |
+| `Form159.frm` | `cambiarFechasFaco` | llamada a `prc_cambia_fechas` (dos fechas, `NULL` = no se cambia) |
+| `Form159.frm` | `obtenerFechaIdPareoFaco` | antes `obtenerFechaVentaFaco`; `fnc_get_fecha_idpareo` |
+| `Form159.frm` | `validaFechasFaco` | reescrita: mes actual solo para la contable, tope hoy para el envío y comparación de la contable final con la col 9 |
+
+**Sin compilar.** Detalle en `docs/Cambios/README.md` §2.8 y `README_FCDVT-32.md`.

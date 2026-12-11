@@ -27,20 +27,10 @@
 -- DROP TABLE VTA_FACOCAMBIO_FECHA_CONTABLE;
 
 -- ----------------------------------------------------------------------------
--- 4) Solo quitar la fecha de venta (09-12-2026, paso 01b) y dejar el resto.
---    OPCIONAL: el exe anterior solo usa prc_cambia_fecha_contable y
---    fnc_get_fecha_contable, que siguen en el package nuevo; para volver
---    atras el exe basta con dejar el package como esta.
---    Si igual se quiere quitar la columna: primero volver al exe sin la marca
---    09-12-2026 FCDVT-32 y reinstalar el package del 02-12-2026 (sin
---    prc_cambia_fechas ni fnc_get_fecha_venta), guardado en
---    version_20261202/02_... y 03_...; si no, el body queda INVALID. El MODIFY falla si
---    quedan filas con D_FECHA_CONTABLE NULL (corregidas solo en la venta):
---    borrarlas antes.
+-- 4) Base que quedo con la version del 09-12-2026 (columna D_FECHA_VENTA y
+--    prc_cambia_fechas con fecha de venta): no se "revierte" con este script.
+--    Ejecutar ACTUALIZAR_20261211.sql (01b + 02 + 03) para dejarla como la
+--    version vigente (D_FECHA_CONTABLE + D_FECHA_IDPAREO). Ese script borra las
+--    correcciones de solo fecha de venta del diseno del 09-12-2026.
 -- ----------------------------------------------------------------------------
--- @version_20261202/02_pkg_f8_cambia_fec_cont_faco_spec.sql
--- @version_20261202/03_pkg_f8_cambia_fec_cont_faco_body.sql
--- DELETE FROM VTA_FACOCAMBIO_FECHA_CONTABLE WHERE D_FECHA_CONTABLE IS NULL;
--- COMMIT;
--- ALTER TABLE VTA_FACOCAMBIO_FECHA_CONTABLE DROP COLUMN D_FECHA_VENTA;
--- ALTER TABLE VTA_FACOCAMBIO_FECHA_CONTABLE MODIFY (D_FECHA_CONTABLE NOT NULL);
+-- @ACTUALIZAR_20261211.sql

@@ -14,30 +14,28 @@ Scripts en `docs/sql/FCDVT-32/`. No se toca `PKG_FACO_F8_INT_SAP` ni ninguna tab
 | Columna | Tipo | Nulo | Uso |
 |---|---|---|---|
 | `A_NUMERO_PAQUETE` | VARCHAR2(100) | NOT NULL, PK `PK_FACOCAMBIO_FECHA_CONTABLE` | Clave (el largo de `VTA_ENVIOCONTAB_FACO`) |
-| `D_FECHA_CONTABLE` | DATE | NOT NULL | Fecha corregida |
+| `D_FECHA_CONTABLE` | DATE | NULL | Fecha de envío corregida (col 10 en la 22; la contable en las demás) |
+| `D_FECHA_IDPAREO` | DATE | NULL | Fecha contable corregida de la 22 (col 4, `N_IDPAREO`) |
 | `D_FECHA_MODIFICACION` | DATE | NULL | `SYSDATE` del último cambio |
 
-No guarda `N_IDPAREO`: en la 22 se deriva de la misma fecha (`yyyymmdd`) en el exe.
+Las dos fechas admiten `NULL` (en la 22 se puede corregir una sola; al menos una debe venir informada). No se guarda `D_FECHA_VENTA`: la venta no se edita.
 
 ## 3. Package `PKG_F8_CAMBIA_FEC_CONT_FACO`
 
 Nombre abreviado: `PKG_F8_CAMBIA_FECHA_CONTABLE_FACO` tiene 33 caracteres (límite 30 en Oracle 10.2).
 
-### `prc_cambia_fecha_contable(p_estado, p_numero_paquete, p_id_guid, p_nueva_fecha)`
+### `prc_cambia_fechas(p_numero_paquete, p_fecha_contable, p_fecha_idpareo)`
 
-| `p_estado` | Acción |
-|---|---|
-| `'POR ENVIAR'` | `MERGE` en la tabla de override (`to_date(p_nueva_fecha,'yyyymmdd')`, `d_fecha_modificacion = sysdate`) |
-| `'CON ERROR EN SAP'` | `UPDATE SAP_ENVIADOS_FACO SET d_fecha_contable = to_date(...), n_idpareo = to_number(p_nueva_fecha) si es la 22, d_fecha_update = trunc(sysdate) WHERE a_id_guid AND a_numero_paquete AND a_estado = 'CON ERROR EN SAP'`. Si no actualiza ninguna fila → `RAISE_APPLICATION_ERROR(-20001, ...)` |
-| otro | no hace nada |
-
-- "Es la 22": `a_operacion IN ('RC.', 'REC.') OR a_movimiento = 'ECH'` (la búsqueda de la 22 filtra por `ECH` y el package conoce `REC.` en `PRC_LOGDET_F8_D`).
+- Las dos fechas viajan como texto `yyyymmdd` o `NULL` (`NULL` = no se cambia).
+- Si las dos vienen `NULL` → `RAISE_APPLICATION_ERROR(-20002, ...)`.
+- `MERGE` en la tabla por `a_numero_paquete`: `d_fecha_contable = NVL(to_date(p_fecha_contable,'yyyymmdd'), d_fecha_contable)`, `d_fecha_idpareo = NVL(...)`, `d_fecha_modificacion = sysdate`. Conserva la fecha ya guardada si el parámetro llega `NULL`.
 - `COMMIT` al final (el proyecto no usa transacciones: cada llamada se confirma sola).
-- La fecha viaja como texto `yyyymmdd` para no depender del NLS.
 
-### `fnc_get_fecha_contable(p_numero_paquete) RETURN DATE`
+En `CON ERROR EN SAP` el exe sigue llamando a `prc_cambia_fecha_contable(p_estado, p_numero_paquete, p_id_guid, p_nueva_fecha)`: `UPDATE SAP_ENVIADOS_FACO` (`d_fecha_contable`, y `n_idpareo` si es la 22). Si no actualiza ninguna fila → ORA-20001. No cambia.
 
-Devuelve el override o `NULL` (`NO_DATA_FOUND`). Se llama desde el exe con `select ... from dual`.
+### `fnc_get_fecha_contable(p_numero_paquete)` y `fnc_get_fecha_idpareo(p_numero_paquete) RETURN DATE`
+
+Devuelven la fecha guardada o `NULL` (`NO_DATA_FOUND`). Se llaman desde el exe con `select ... from dual`.
 
 ## 4. Permisos
 

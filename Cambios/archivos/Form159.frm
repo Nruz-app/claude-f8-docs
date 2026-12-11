@@ -559,18 +559,19 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
-'---INI---- xintec-nruz 09-12-2026 FCDVT-32: fecha de venta nueva elegida en Form177 (solo Colombia en POR ENVIAR; "" = no se cambia) ----
-Public FechaVentaNueva As String
-'---FIN---- xintec-nruz 09-12-2026 FCDVT-32 ----
+'---INI---- xintec-nruz 11-12-2026 FCDVT-32: fecha de envio nueva elegida en Form177 (Colombia, POR ENVIAR, operacion 22; "" = no se cambia) ----
+Public FechaEnvioNueva As String
+'Public FechaVentaNueva As String
+'---FIN---- xintec-nruz 11-12-2026 FCDVT-32 ----
 
 Private Sub DTPicker1_Change()
 dtpFechTer.Value = DateSerial(dtpFechIni.Year, dtpFechIni.Month + 1, 0)
 End Sub
-
 Private Sub btnActFecha_Click()
    Dim resul As Boolean
    Dim iRespuesta As Integer
    Dim contador As Integer
+   Dim fechEnvio As String
      
    '---INI---- xintec-nruz 01-12-2026 FCDVT-27: solo perfiles ADM (9) y CTRCAJACENTRAL (-14) ----
    'If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
@@ -582,16 +583,23 @@ Private Sub btnActFecha_Click()
       Exit Sub
    End If
    '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
-   '---INI---- xintec-nruz 09-12-2026 FCDVT-32: Colombia en POR ENVIAR tambien elige la fecha de venta en Form177 ----
-   FechaVentaNueva = ""
+   '---INI---- xintec-nruz 11-12-2026 FCDVT-32: Colombia en POR ENVIAR tambien elige la fecha de envio (operacion 22) en Form177 ----
+   'FechaVentaNueva = ""
+   FechaEnvioNueva = ""
    'xintec-nruz 09-12-2026 FCDVT-32 (revision): limpia la fecha anterior por si el modal se cierra con la X
    Txtfechacontable.Text = ""
-   '---FIN---- xintec-nruz 09-12-2026 FCDVT-32 ----
+   'xintec-nruz 11-12-2026 FCDVT-32: la operacion se lee antes del modal (el bloque POR ENVIAR de abajo la leia despues)
+   codOpera = ""
+   If (cmbOpera.Text <> "") Then
+      arrOpera = Split(cmbOpera.Text, "-")
+      codOpera = Trim(arrOpera(0))
+   End If
+   '---FIN---- xintec-nruz 11-12-2026 FCDVT-32 ----
    Load Form177
    Form177.Show vbModal
    
    ' fechContable = Txtfechacontable.Text '
-   '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: fecha dentro del mes actual y distinta de la fecha de venta (solo POR ENVIAR) ----
+   '---INI---- xintec-nruz 11-12-2026 FCDVT-27/FCDVT-32: fecha dentro del mes actual y distinta de la fecha de venta (solo POR ENVIAR) ----
    'If (Txtfechacontable.Text <> "" And cmbEstado.Text = "POR ENVIAR") Then
    'xintec-nruz 09-12-2026 FCDVT-32: Colombia valida aparte, con las dos fechas (antes la linea de arriba)
    If (Txtfechacontable.Text <> "" And cmbEstado.Text = "POR ENVIAR" And Flg_Pais$ <> "FACO") Then
@@ -601,26 +609,32 @@ Private Sub btnActFecha_Click()
       End If
    End If
    '---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
-   '---INI---- xintec-nruz 09-12-2026 FCDVT-32: Colombia POR ENVIAR, valida fecha contable (mes actual) y que no quede igual a la venta ----
-   If (Flg_Pais$ = "FACO" And cmbEstado.Text = "POR ENVIAR" And (Txtfechacontable.Text <> "" Or FechaVentaNueva <> "")) Then
-      If Not validaFechasFaco(Txtfechacontable.Text, FechaVentaNueva) Then
+   '---INI---- xintec-nruz 11-12-2026 FCDVT-32: Colombia POR ENVIAR, valida la fecha contable (mes actual) y que no quede igual a la venta ----
+   'xintec-nruz 09-12-2026 FCDVT-32: la segunda fecha era la de venta; ahora es la de envio (col 10) y no se compara con la venta
+   If (Flg_Pais$ = "FACO" And cmbEstado.Text = "POR ENVIAR" And (Txtfechacontable.Text <> "" Or FechaEnvioNueva <> "")) Then
+      If Not validaFechasFaco(Txtfechacontable.Text, FechaEnvioNueva) Then
          Txtfechacontable.Text = ""
-         FechaVentaNueva = ""
+         FechaEnvioNueva = ""
          Exit Sub
       End If
       sMsgFechas = ""
+      'xintec-nruz 11-12-2026 FCDVT-32: en la 22 la Fecha Contable es la col 4 (N_IDPAREO) y la Fecha Envio la col 10
       If (Txtfechacontable.Text <> "") Then
-         sMsgFechas = "la Fecha Contable al " & Txtfechacontable.Text
+         If (codOpera = "22") Then
+            sMsgFechas = "la Fecha Contable (N_IDPAREO) al " & Txtfechacontable.Text
+         Else
+            sMsgFechas = "la Fecha Contable al " & Txtfechacontable.Text
+         End If
       End If
-      If (FechaVentaNueva <> "") Then
+      If (FechaEnvioNueva <> "") Then
          If (sMsgFechas <> "") Then
             sMsgFechas = sMsgFechas & " y "
          End If
-         sMsgFechas = sMsgFechas & "la Fecha de Venta al " & FechaVentaNueva
+         sMsgFechas = sMsgFechas & "la Fecha Envio al " & FechaEnvioNueva
       End If
       iRespuesta = MsgBox("¿Esta seguro de actualizar " & sMsgFechas & " de los Registros seleccionados?", vbYesNo + vbDefaultButton2 + vbQuestion, "Confirmar")
    End If
-   '---FIN---- xintec-nruz 09-12-2026 FCDVT-32 ----
+   '---FIN---- xintec-nruz 11-12-2026 FCDVT-32 ----
   
    'If (Txtfechacontable.Text <> "") Then
    'xintec-nruz 09-12-2026 FCDVT-32: en Colombia POR ENVIAR la confirmacion ya se pidio arriba (antes la linea de arriba)
@@ -685,7 +699,10 @@ Private Sub btnActFecha_Click()
          '---FIN---- xintec-nruz 02-12-2026 FCDVT-27 ----
          '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, todas las operaciones (en RC. tambien Fech Con. = N_IDPAREO) ----
          If (Flg_Pais$ = "FACO") Then
-            fechContable = Format(Txtfechacontable.Text, "yyyymmdd")
+            fechContable = ""
+            If (Txtfechacontable.Text <> "") Then
+                fechContable = Format(Txtfechacontable.Text, "yyyymmdd")
+            End If
             If (cmbEstado.Text = "CON ERROR EN SAP") Then
                 If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
                     resul = cambiarFechaContableFaco(cmbEstado.Text, paquete, Guid, fechContable)
@@ -695,29 +712,34 @@ Private Sub btnActFecha_Click()
                 End If
             ElseIf (cmbEstado.Text = "POR ENVIAR") Then
                 If (estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then
-                    '---INI---- xintec-nruz 09-12-2026 FCDVT-32: fecha contable y/o fecha de venta (antes solo la contable) ----
-                    'resul = cambiarFechaContableFaco(cmbEstado.Text, paquete, Guid, fechContable)
-                    'If (resul = True) Then
-                    '    contador = contador + 1
-                    '    Grid1.TextMatrix(i, 10) = Format(Txtfechacontable.Text, "dd/MM/yyyy")
-                    '    If (operacion = "RC.") Then
-                    '        Grid1.TextMatrix(i, 4) = fechContable
-                    '    End If
-                    'End If
-                    resul = cambiarFechasFaco(paquete, fechContable, Format(FechaVentaNueva, "yyyymmdd"))
+                    '---INI---- xintec-nruz 11-12-2026 FCDVT-32: en RC. (22) Fecha Contable -> col 4 (N_IDPAREO) y Fecha Envio -> col 10 (D_FECHA_CONTABLE);
+                    ' en las demas operaciones solo Fecha Contable -> col 10. No se toca "Fech Ven." (col 9) ----
+                    'xintec-nruz 09-12-2026 FCDVT-32: antes cambiaba fecha contable y/o fecha de venta
+                    'resul = cambiarFechasFaco(paquete, fechContable, Format(FechaVentaNueva, "yyyymmdd"))
+                    fechEnvio = ""
+                    If (FechaEnvioNueva <> "") Then
+                        fechEnvio = Format(FechaEnvioNueva, "yyyymmdd")
+                    End If
+                    If (codOpera = "22") Then
+                        ' cambiarFechasFaco(paquete, D_FECHA_CONTABLE = "Fech Envio.", D_FECHA_IDPAREO = "Fech Con.")
+                        resul = cambiarFechasFaco(paquete, fechEnvio, fechContable)
+                    Else
+                        resul = cambiarFechasFaco(paquete, fechContable, "")
+                    End If
                     If (resul = True) Then
                         contador = contador + 1
-                        If (Txtfechacontable.Text <> "") Then
-                            Grid1.TextMatrix(i, 10) = Format(Txtfechacontable.Text, "dd/MM/yyyy")
-                            If (operacion = "RC.") Then
+                        If (codOpera = "22") Then
+                            If (fechEnvio <> "") Then
+                                Grid1.TextMatrix(i, 10) = Format(FechaEnvioNueva, "dd/MM/yyyy")
+                            End If
+                            If (fechContable <> "") Then
                                 Grid1.TextMatrix(i, 4) = fechContable
                             End If
-                        End If
-                        If (FechaVentaNueva <> "") Then
-                            Grid1.TextMatrix(i, 9) = Format(FechaVentaNueva, "dd/MM/yyyy")
+                        ElseIf (fechContable <> "") Then
+                            Grid1.TextMatrix(i, 10) = Format(Txtfechacontable.Text, "dd/MM/yyyy")
                         End If
                     End If
-                    '---FIN---- xintec-nruz 09-12-2026 FCDVT-32 ----
+                    '---FIN---- xintec-nruz 11-12-2026 FCDVT-32 ----
                 End If
             End If
          End If
@@ -753,7 +775,7 @@ Private Sub btnBuscar_Click()
 End Sub
 Private Sub btnEnviar_Click()
 Dim resul As Boolean
-'xintec-nruz 09-12-2026 FCDVT-32 (revision): Boolean porque va ByRef a obtenerFechaContableFaco / obtenerFechaVentaFaco
+'xintec-nruz 09-12-2026 FCDVT-32 (revision): Boolean porque va ByRef a obtenerFechaContableFaco / obtenerFechaIdPareoFaco
 Dim errLectura As Boolean
 
 
@@ -831,22 +853,25 @@ If (Flg_Pais$ = "FACO" And cmbEstado.Text = "POR ENVIAR" And estado <> "ENVIADO"
     End If
     If (Not IsNull(fechOverride)) Then
         fechCont = fechOverride
-        If (operacion = "RC.") Then
-            pareo = Format(fechOverride, "yyyymmdd")
+    End If
+    '---INI---- xintec-nruz 11-12-2026 FCDVT-32: en RC. (22) el N_IDPAREO (col 4) se corrige aparte de la fecha contable (col 10) ----
+    'fechVentaOverride = obtenerFechaVentaFaco(paquete, errLectura)
+    'If (Not IsNull(fechVentaOverride)) Then
+    '    fechaVen = fechVentaOverride
+    'End If
+    If (operacion = "RC.") Then
+        pareoOverride = obtenerFechaIdPareoFaco(paquete, errLectura)
+        If (errLectura) Then
+            saltarFila = True
+        End If
+        If (Not IsNull(pareoOverride)) Then
+            pareo = Format(pareoOverride, "yyyymmdd")
         End If
     End If
-    '---INI---- xintec-nruz 09-12-2026 FCDVT-32: tambien la fecha de venta corregida del paquete ----
-    fechVentaOverride = obtenerFechaVentaFaco(paquete, errLectura)
-    If (errLectura) Then
-        saltarFila = True
-    End If
+    '---FIN---- xintec-nruz 11-12-2026 FCDVT-32 ----
     If (saltarFila) Then
         nSaltadas = nSaltadas + 1
     End If
-    If (Not IsNull(fechVentaOverride)) Then
-        fechaVen = fechVentaOverride
-    End If
-    '---FIN---- xintec-nruz 09-12-2026 FCDVT-32 ----
 End If
 '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
 'CCG xintec MAPE MPAM SPOR 28-04-2020
@@ -2828,6 +2853,7 @@ oraerror:
 End Function
 
 ' Devuelve la fecha corregida del paquete (Date) o Null si no hay correccion.
+'xintec-nruz 11-12-2026 FCDVT-32: es D_FECHA_CONTABLE (col 10 "Fech Envio." en la operacion 22 y "Fech Con." en las demas)
 ' Si falla la consulta avisa con frmLogOraError y devuelve Null (se envia con la
 ' fecha de la grilla).
 'xintec-nruz 09-12-2026 FCDVT-32 (revision): hayError (opcional) avisa si fallo la lectura, para no enviar la fila (antes sin ese parametro)
@@ -2944,10 +2970,12 @@ Private Function validaFechaContableNueva(ByVal fechaNueva As Date) As Boolean
 End Function
 '---FIN---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32 ----
 
-'---INI---- xintec-nruz 09-12-2026 FCDVT-32: Colombia en POR ENVIAR, fecha contable y fecha de venta ----
+'---INI---- xintec-nruz 11-12-2026 FCDVT-32: Colombia en POR ENVIAR, fecha contable y fecha de envio del paquete (antes la segunda era la fecha de venta) ----
 ' Guarda la correccion del paquete en VTA_FACOCAMBIO_FECHA_CONTABLE. Las fechas van en 'yyyymmdd';
 ' "" = esa fecha no se cambia (llega como NULL y el package conserva la que tenia).
-Private Function cambiarFechasFaco(ByVal paquete As String, ByVal FechaContable As String, ByVal fechaVenta As String) As Boolean
+' p_fechaContable -> D_FECHA_CONTABLE: col 10 "Fech Envio." en la operacion 22 y "Fech Con." en las demas.
+' p_fechaIdPareo  -> D_FECHA_IDPAREO : col 4 "Fech Con." (N_IDPAREO, yyyymmdd) de la operacion 22.
+Private Function cambiarFechasFaco(ByVal paquete As String, ByVal fechaContable As String, ByVal fechaIdPareo As String) As Boolean
 
 Set conex = CreateObject("ADODB.Recordset")
 With conex
@@ -2957,7 +2985,7 @@ With conex
     .LockType = adLockReadOnly
 End With
 
- sq = "  call PKG_F8_CAMBIA_FEC_CONT_FACO.prc_cambia_fechas('" & paquete & "','" & FechaContable & "','" & fechaVenta & "') "
+ sq = "  call PKG_F8_CAMBIA_FEC_CONT_FACO.prc_cambia_fechas('" & paquete & "','" & fechaContable & "','" & fechaIdPareo & "') "
 
 On Error GoTo oraerror
  Call conex.Open(sq)
@@ -2977,13 +3005,13 @@ oraerror:
 
 End Function
 
-' Devuelve la fecha de venta corregida del paquete (Date) o Null si no hay correccion.
-' Si falla la consulta avisa con frmLogOraError y devuelve Null (se envia con la fecha de la grilla).
-'xintec-nruz 09-12-2026 FCDVT-32 (revision): hayError (opcional) avisa si fallo la lectura, para no enviar la fila
-Private Function obtenerFechaVentaFaco(ByVal paquete As String, Optional ByRef hayError As Boolean) As Variant
+' Devuelve el N_IDPAREO corregido del paquete (col 4 "Fech Con." de la operacion 22) o Null si no hay correccion.
+' Si falla la consulta avisa con frmLogOraError y devuelve Null (se envia con el N_IDPAREO de la grilla).
+'xintec-nruz 11-12-2026 FCDVT-32: reemplaza a obtenerFechaVentaFaco (fecha de venta, 09-12-2026)
+Private Function obtenerFechaIdPareoFaco(ByVal paquete As String, Optional ByRef hayError As Boolean) As Variant
 
 hayError = False
-obtenerFechaVentaFaco = Null
+obtenerFechaIdPareoFaco = Null
 
 Set conex = CreateObject("ADODB.Recordset")
 With conex
@@ -2993,14 +3021,14 @@ With conex
     .LockType = adLockReadOnly
 End With
 
- sq = "  select PKG_F8_CAMBIA_FEC_CONT_FACO.fnc_get_fecha_venta('" & paquete & "') from dual "
+ sq = "  select PKG_F8_CAMBIA_FEC_CONT_FACO.fnc_get_fecha_idpareo('" & paquete & "') from dual "
 
 On Error GoTo oraerror
  Call conex.Open(sq)
 
 If (Not conex.EOF) Then
     If (Not IsNull(conex.Fields(0).Value)) Then
-        obtenerFechaVentaFaco = conex.Fields(0).Value
+        obtenerFechaIdPareoFaco = conex.Fields(0).Value
     End If
 End If
 
@@ -3010,9 +3038,9 @@ Exit Function
 
 oraerror:
    Set conex.ActiveConnection = Nothing
-   SystemMsg = "No se pudo leer la fecha de venta corregida del paquete " & paquete & ": " & Err.Number & " " & Err.Description
+   SystemMsg = "No se pudo leer la fecha contable (N_IDPAREO) corregida del paquete " & paquete & ": " & Err.Number & " " & Err.Description
    frmLogOraError.Show 1
-   obtenerFechaVentaFaco = Null
+   obtenerFechaIdPareoFaco = Null
    hayError = True
    Exit Function
 
@@ -3020,20 +3048,20 @@ End Function
 
 ' Valida las fechas elegidas en Form177 (Colombia, POR ENVIAR) antes de actualizar:
 ' 1) la fecha contable, si se cambia, debe estar dentro del mes actual (fecha del servidor);
-' 2) la fecha de venta, si se cambia, no puede ser posterior a hoy (fecha del servidor);
+' 2) la fecha de envio, si se cambia, no puede ser posterior a hoy (fecha del servidor);
 ' 3) en cada fila que se va a actualizar (marcada en col 19 y no ENVIADO) la fecha contable final
-'    debe ser distinta de la fecha de venta final. "Final" = la nueva si se cambia; si no, la de la
-'    grilla: venta = col 9 ("Fech Ven."); contable = col 4 ("Fech Con." = N_IDPAREO yyyymmdd) en la
-'    22 (RC.) y col 10 en las demas. Si alguna coincide no se actualiza ninguna.
-'    (revision 09-12-2026) Si el paquete ya tiene una correccion guardada de la fecha que no se
-'    cambia, se usa esa y no la de la grilla (la busqueda no muestra las correcciones guardadas).
-Private Function validaFechasFaco(ByVal sContable As String, ByVal sVenta As String) As Boolean
+'    debe ser distinta de la fecha de venta (col 9 "Fech Ven."). "Final" = la nueva si se cambia; si
+'    no, la ya guardada para el paquete o la de la grilla. La fecha contable es la col 4
+'    ("Fech Con." = N_IDPAREO yyyymmdd) en la 22 (RC.) y la col 10 en las demas.
+'    Si alguna coincide no se actualiza ninguna.
+'    (11-12-2026) La fecha de envio de la 22 no se compara con la venta; solo tiene el tope de hoy.
+Private Function validaFechasFaco(ByVal sContable As String, ByVal sEnvio As String) As Boolean
     Dim sFec As String
     Dim fHoy As Date
     Dim fIni As Date
     Dim fFin As Date
     Dim fCont As Date
-    Dim fVta As Date
+    Dim fEnvio As Date
     Dim k As Long
     Dim kEstado As String
     Dim kMarcado As String
@@ -3045,7 +3073,7 @@ Private Function validaFechasFaco(ByVal sContable As String, ByVal sVenta As Str
     Dim sIguales As String
     'xintec-nruz 09-12-2026 FCDVT-32 (revision): correcciones ya guardadas del paquete (kErr va ByRef, debe ser Boolean)
     Dim kContGuardada As Variant
-    Dim kVtaGuardada As Variant
+    Dim kIdPareoGuardado As Variant
     Dim kErr As Boolean
 
     validaFechasFaco = False
@@ -3070,10 +3098,10 @@ Private Function validaFechasFaco(ByVal sContable As String, ByVal sVenta As Str
         End If
     End If
 
-    If (sVenta <> "") Then
-        fVta = DateValue(CDate(sVenta))
-        If (fVta > fHoy) Then
-            MsgBox "La fecha de venta no puede ser posterior a hoy (" & Format(fHoy, "dd/mm/yyyy") & ").", vbExclamation, "Fecha de Venta"
+    If (sEnvio <> "") Then
+        fEnvio = DateValue(CDate(sEnvio))
+        If (fEnvio > fHoy) Then
+            MsgBox "La fecha de envio no puede ser posterior a hoy (" & Format(fHoy, "dd/mm/yyyy") & ").", vbExclamation, "Fecha Envio"
             Exit Function
         End If
     End If
@@ -3089,34 +3117,35 @@ Private Function validaFechasFaco(ByVal sContable As String, ByVal sVenta As Str
             kVta = Null
             'xintec-nruz 09-12-2026 FCDVT-32 (revision): la fecha que no se cambia se toma primero de la correccion ya guardada del paquete
             kContGuardada = Null
-            kVtaGuardada = Null
+            kIdPareoGuardado = Null
             kErr = False
             If (sContable = "") Then
-                kContGuardada = obtenerFechaContableFaco(Grid1.TextMatrix(k, 1), kErr)
-            End If
-            If (sVenta = "" And Not kErr) Then
-                kVtaGuardada = obtenerFechaVentaFaco(Grid1.TextMatrix(k, 1), kErr)
+                If (kOperacion = "RC.") Then
+                    kIdPareoGuardado = obtenerFechaIdPareoFaco(Grid1.TextMatrix(k, 1), kErr)
+                Else
+                    kContGuardada = obtenerFechaContableFaco(Grid1.TextMatrix(k, 1), kErr)
+                End If
             End If
             If (kErr) Then
                 Exit Function
             End If
             If (sContable <> "") Then
                 kCont = fCont
-            ElseIf (Not IsNull(kContGuardada)) Then
-                kCont = DateValue(kContGuardada)
             ElseIf (kOperacion = "RC.") Then
-                kPareo = Trim(Grid1.TextMatrix(k, 4))
-                If (Len(kPareo) = 8 And IsNumeric(kPareo)) Then
-                    kCont = DateSerial(CInt(Left(kPareo, 4)), CInt(Mid(kPareo, 5, 2)), CInt(Right(kPareo, 2)))
+                If (Not IsNull(kIdPareoGuardado)) Then
+                    kCont = CDate(kIdPareoGuardado)
+                Else
+                    kPareo = Trim(Grid1.TextMatrix(k, 4))
+                    If (Len(kPareo) = 8 And IsNumeric(kPareo)) Then
+                        kCont = DateSerial(CInt(Left(kPareo, 4)), CInt(Mid(kPareo, 5, 2)), CInt(Right(kPareo, 2)))
+                    End If
                 End If
+            ElseIf (Not IsNull(kContGuardada)) Then
+                kCont = CDate(kContGuardada)
             ElseIf (IsDate(Grid1.TextMatrix(k, 10))) Then
                 kCont = DateValue(CDate(Grid1.TextMatrix(k, 10)))
             End If
-            If (sVenta <> "") Then
-                kVta = fVta
-            ElseIf (Not IsNull(kVtaGuardada)) Then
-                kVta = DateValue(kVtaGuardada)
-            ElseIf (IsDate(Grid1.TextMatrix(k, 9))) Then
+            If (IsDate(Grid1.TextMatrix(k, 9))) Then
                 kVta = DateValue(CDate(Grid1.TextMatrix(k, 9)))
             End If
             If (Not IsNull(kCont) And Not IsNull(kVta)) Then
@@ -3142,6 +3171,6 @@ Private Function validaFechasFaco(ByVal sContable As String, ByVal sVenta As Str
 
     validaFechasFaco = True
 End Function
-'---FIN---- xintec-nruz 09-12-2026 FCDVT-32 ----
+'---FIN---- xintec-nruz 11-12-2026 FCDVT-32 ----
 '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
 

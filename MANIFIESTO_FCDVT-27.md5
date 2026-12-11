@@ -8,11 +8,12 @@
 # 2026-12-09: FCDVT-27/FCDVT-32: fecha contable dentro del mes actual y distinta de la fecha de venta (Form177 nuevo + Form159.validaFechaContableNueva + Form177 en el .vbp). FTEPROD/Form159 se trajo de docs/Cambios (commit 09-12) con respaldo .bak_FCDVT-27_mes. Sin cambios en la base. Se regeneran los hashes al estado del disco.
 # 2026-12-09 (2): la regla de fecha aplica solo a POR ENVIAR; CON ERROR EN SAP como siempre (Form177 mSoloMes, Form159 llama a validaFechaContableNueva solo en POR ENVIAR). Hashes regenerados.
 # 2026-12-10: FCDVT-27/FCDVT-32: Form177 con disposicion nueva (4140x1275 Chile / 1815 Colombia con dos calendarios) y respaldo Form177.frm.bak_FCDVT-27_disposicion. Los hashes de FTEPROD/Form177.frm y Form159.frm y los respaldos .bak que citaban las entradas del 09-12 no correspondian al disco: se regeneraron al estado actual (el .bak de Form159 que existe es _pkg). Sin cambios en la base ni en el codigo de Form159.
-f7bb883718ae6df7e00a8f60e31d9cfc *FTEPROD/Form159.frm
+# 2026-12-11: FCDVT-32: Form159/Form177 con fecha de envio en la operacion 22 (dos calendarios, sin fecha de venta); se agregan archivos/Form177 y diffs/Form177; hashes regenerados al estado del disco.
+ff3bb59c118724f4a70694214d60f164 *FTEPROD/Form159.frm
 249863fbdc083657d6da2f36ed9e41d6 *FTEPROD/Form177.frm.bak_FCDVT-27_disposicion
 65dd8522ab3eec6ad868171d35d65c04 *FTEPROD/Form159.frm.bak_FCDVT-27_pkg
-8ef0e081d700ee1016b458fb53e10306 *FTEPROD/Form177.frm
-d1e4ae80462182b90f1a84e7e9ed722f *docs/README_FCDVT-27.md
+883d86a4c721a8b0792a785222634f2d *FTEPROD/Form177.frm
+91048e4868f050110b1524b072a07a97 *docs/README_FCDVT-27.md
 d716f48c9b0519e57cced5c7140a5d19 *docs/sql/FCDVT-27/00_prechecks.sql
 9b27453675260f463bf222b45c9c42ad *docs/sql/FCDVT-27/00_LEEME.md
 ff8e8286bd66711d7cde3ff2f7c93110 *docs/sql/FCDVT-27/01_tabla_cambio_fecha_contable.sql
@@ -22,9 +23,11 @@ db5a25309ae533ad2a8b03907e8ad8a4 *docs/sql/FCDVT-27/03_pkg_f8_cambia_fecha_conta
 f2054c90fbc11a4c2232fc1bbe7c1a2a *docs/sql/FCDVT-27/05_pruebas.sql
 dfd56fb011000f3a91c9fb0570a65e40 *docs/sql/FCDVT-27/99_rollback.sql
 5c6000bd9610bfeb33f59f9056e63065 *docs/sql/FCDVT-27/INSTALAR.sql
-7e2fd803fc9203d5e68ab69624ca67b4 *docs/Cambios/README.md
-b1af46b3eb1b5386dffc0bb8a878de80 *docs/Cambios/MANIFIESTO.md5
-f7bb883718ae6df7e00a8f60e31d9cfc *docs/Cambios/archivos/Form159.frm
+5b72a4d8753a90b16789878c41e08d1c *docs/Cambios/README.md
+b77554167841f13de22fc66f962c3c27 *docs/Cambios/MANIFIESTO.md5
+ff3bb59c118724f4a70694214d60f164 *docs/Cambios/archivos/Form159.frm
+883d86a4c721a8b0792a785222634f2d *docs/Cambios/archivos/Form177.frm
 2085ea4112222392da1ebc26c523fa4b *docs/Cambios/PROD/Form159.frm
-bd00565c599ac2860922dfd135ab1404 *docs/Cambios/diffs/Form159.frm.diff
-1a126fc37196b8a81e70341aa103d811 *docs/README_FCDVT-32.md
+f76cdf8967dd24978f2a21c66567d5b5 *docs/Cambios/diffs/Form159.frm.diff
+53d13beef6086551275f307da2016375 *docs/Cambios/diffs/Form177.frm.diff
+fab2bd1594bbc7e75975b574d3eb2147 *docs/README_FCDVT-32.md
