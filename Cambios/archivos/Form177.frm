@@ -198,6 +198,8 @@ Private Sub Form_Load()
   Dim fDef As Date
   Dim sOpera As String
   Dim vOpera As Variant
+  'xintec-nruz 14-12-2026 FCDVT-32: el formulario conserva sus variables entre aperturas (Unload no las reinicia)
+  mDosFechas = False
   Me.Top = 100
   Me.Left = 100
   '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: solo POR ENVIAR limita al mes actual; CON ERROR EN SAP como siempre ----

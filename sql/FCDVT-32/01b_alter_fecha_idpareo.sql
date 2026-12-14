@@ -7,7 +7,9 @@
 -- Uso    : para una base donde ya se ejecuto el 01 del 02-12 y el 01b del
 --          09-12-2026 (test). Deja la tabla como la del 01 vigente:
 --            - agrega D_FECHA_IDPAREO (col 4 "Fech Con." de la operacion 22,
---              N_IDPAREO);
+--              N_IDPAREO) y, en los paquetes REC- (22) ya corregidos, le copia
+--              D_FECHA_CONTABLE: antes esa correccion cambiaba las dos fechas
+--              (14-12-2026);
 --            - borra las correcciones de SOLO fecha de venta (D_FECHA_CONTABLE
 --              IS NULL) y quita D_FECHA_VENTA: la venta ya no se corrige;
 --            - deja D_FECHA_CONTABLE aceptando NULL (en la 22 se puede cambiar
@@ -30,6 +32,14 @@ BEGIN
   IF v_n = 0 THEN
     EXECUTE IMMEDIATE
       'ALTER TABLE VTA_FACOCAMBIO_FECHA_CONTABLE ADD (D_FECHA_IDPAREO DATE)';
+    -- 14-12-2026: en las versiones del 02-12 y del 09-12 la correccion de un
+    -- paquete de la 22 (REC-...) en D_FECHA_CONTABLE se aplicaba al enviar a
+    -- las dos fechas (col 10 y N_IDPAREO). Se copia a D_FECHA_IDPAREO para que
+    -- SAP siga recibiendo la fecha contable corregida (la 22 contabiliza por
+    -- N_IDPAREO). Solo corre la primera vez (cuando se agrega la columna).
+    EXECUTE IMMEDIATE
+      'UPDATE VTA_FACOCAMBIO_FECHA_CONTABLE SET D_FECHA_IDPAREO = D_FECHA_CONTABLE ' ||
+      'WHERE A_NUMERO_PAQUETE LIKE ''REC-%'' AND D_FECHA_CONTABLE IS NOT NULL';
   END IF;
 
   SELECT COUNT(*) INTO v_n
@@ -52,6 +62,9 @@ BEGIN
     EXECUTE IMMEDIATE
       'ALTER TABLE VTA_FACOCAMBIO_FECHA_CONTABLE MODIFY (D_FECHA_CONTABLE NULL)';
   END IF;
+
+  -- confirma el UPDATE de los REC- si ningun DDL posterior lo hizo
+  COMMIT;
 END;
 /
 

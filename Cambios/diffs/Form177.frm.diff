@@ -1,6 +1,6 @@
 --- PROD/Form177.frm
 +++ NUEVO/Form177.frm
-@@ -0,0 +1,253 @@
+@@ -0,0 +1,255 @@
 +VERSION 5.00
 +Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 +Begin VB.Form Form177 
@@ -201,6 +201,8 @@
 +  Dim fDef As Date
 +  Dim sOpera As String
 +  Dim vOpera As Variant
++  'xintec-nruz 14-12-2026 FCDVT-32: el formulario conserva sus variables entre aperturas (Unload no las reinicia)
++  mDosFechas = False
 +  Me.Top = 100
 +  Me.Left = 100
 +  '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: solo POR ENVIAR limita al mes actual; CON ERROR EN SAP como siempre ----

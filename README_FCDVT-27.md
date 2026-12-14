@@ -28,12 +28,12 @@ Se revisó el diseño contra el clon (`PKG_FR_F8_INT_SAP` desa) y contra `Cambio
 
 | Punto | Decisión |
 |---|---|
-| Estados | `POR ENVIAR` + `CON ERROR EN SAP` |
+| Estados | **Solo `POR ENVIAR`** desde el 14-12-2026 (D-11 de FCDVT-32): `CON ERROR EN SAP` vuelve a producción (botón para todos los perfiles, `FrmFechaContable`, `PKG_FR_F8_INT_SAP`). Antes: `POR ENVIAR` + `CON ERROR EN SAP` |
 | Filas | solo las marcadas (V) |
 | Perfil autorizado | hardcodeado: `PERFIL_USER_ADM` (9) y `PERFIL_USER_CTRCAJACENTRAL` (-14); desde el 03-12-2026 también `PERFIL_USER_DIEZ` (10) |
 | Operación | solo compensaciones (`a_operacion = 'COMPENSA'`) |
 | POR ENVIAR | se guarda el override en `VTA_CAMBIO_FECHA_CONTABLE` (clave `a_numero_paquete`) y el exe lo aplica al enviar |
-| CON ERROR EN SAP | se actualiza `sap_enviados_fr.d_fecha_contable` (por `a_id_guid` + `a_numero_paquete`) |
+| CON ERROR EN SAP | ~~se actualiza `sap_enviados_fr.d_fecha_contable` con el package nuevo~~; desde el 14-12-2026 como producción (`actFechaConErrorProd` → `cambiarFechaContable`) |
 | Re-búsqueda | no re-buscar en POR ENVIAR (refresca la grilla en memoria) |
 | Fecha permitida | dentro del mes actual (día 1 a fin de mes, fecha del servidor) y distinta de la fecha de venta de cada fila a actualizar; si una coincide no se actualiza ninguna. **Solo POR ENVIAR**; CON ERROR EN SAP sigue como siempre (09-12-2026, Jira 04-12) |
 | Período cerrado / auditoría | no se implementan |
@@ -63,8 +63,8 @@ Por eso la corrección de "POR ENVIAR" se guarda en `VTA_CAMBIO_FECHA_CONTABLE` 
 | Sin re-búsqueda | `btnActFecha_Click` | en `POR ENVIAR` no re-busca (perdería la corrección); en `CON ERROR EN SAP` sí |
 | Función nueva | `cambiarFechaContableNueva(estado, paquete, guid, fecha)` | llama a `PKG_F8_CAMBIA_FECHA_CONTABLE.prc_cambia_fecha_contable` (la función `cambiarFechaContable` vieja no se toca) |
 | Override al enviar | `btnEnviar_Click` | para `COMPENSA` en `POR ENVIAR`, `obtenerFechaContable(paquete, fechCont)` reemplaza `fechCont` con la fecha corregida de la tabla antes de `enviarSap` |
-| Visibilidad | `cmbEstado_Click` (dos ramas) | `btnActFecha` en `POR ENVIAR` y `CON ERROR EN SAP`, solo Chile y solo a los perfiles autorizados |
-| Visibilidad tras buscar | `btnBuscar_Click` | al terminar `listarAsociacion` llama a `cmbEstado_Click` para recalcular la visibilidad; antes solo cambiaba al tocar el combo Estado (03-12-2026) |
+| Visibilidad | `cmbEstado_Click` (dos ramas) | `btnActFecha` en `POR ENVIAR` solo a los perfiles autorizados; en `CON ERROR EN SAP` a todos los perfiles, como producción (14-12-2026); solo Chile |
+| Visibilidad tras buscar | `btnBuscar_Click` | al terminar `listarAsociacion` llama a `cmbEstado_Click` para recalcular la visibilidad; antes solo cambiaba al tocar el combo Estado (03-12-2026). Desde el 14-12-2026 repone `btnEnviar.Enabled` como lo dejó la búsqueda (como producción) |
 | Fecha permitida (09-12-2026, solo POR ENVIAR) | `Form177` (modal) y `btnActFecha_Click` → `validaFechaContableNueva` | en POR ENVIAR el calendario solo deja el mes actual (servidor); antes de confirmar, si alguna fila a actualizar tiene "Fech Ven." (`D_FECHA_VENTA`) igual a la fecha elegida avisa con los paquetes y no actualiza ninguna |
 | Tooltip | diseñador de `btnActFecha` | pasa de "Actualiza Fecha Contable Error SAP" a "Actualiza Fecha Contable (POR ENVIAR o Error SAP)" |
 
@@ -95,7 +95,7 @@ Desde el 09-12-2026 el modal de la fecha es `Form177.frm` (nuevo, agregado al `.
 ## Qué probar
 
 - Chile, perfil ADM (o DIEZ 10 desde el 03-12-2026): filtrar Envío Contable por `POR ENVIAR` con una operación de compensación, marcar filas y "Actualiza Fecha" → avisa la cantidad, la grilla muestra la fecha nueva y al "Enviar" SAP recibe la fecha corregida.
-- Chile, `CON ERROR EN SAP` (compensación): se mantiene la corrección.
+- Chile, `CON ERROR EN SAP`: igual que producción (14-12-2026): botón para cualquier perfil, `FrmFechaContable`, `PKG_FR_F8_INT_SAP`; en la 22, Buscar deja Enviar activo como en producción.
 - Perfil sin permiso: no ve el botón; si lo invoca, "Acceso denegado".
 - SFCL/FACO y operaciones no-COMPENSA: el botón no aparece / no cambia nada.
 
@@ -117,3 +117,4 @@ Desde el 09-12-2026 el modal de la fecha es `Form177.frm` (nuevo, agregado al `.
 - 09-12-2026 (2): por aclaración del usuario, la regla de fecha (mes actual y distinta de la venta) se aplica **solo en POR ENVIAR**. En CON ERROR EN SAP el botón vuelve a funcionar como siempre: `Form177` deja `Date - 1` sin límites (`mSoloMes`) y `btnActFecha_Click` no llama a `validaFechaContableNueva`. Sin cambios en la base.
 - 10-12-2026: disposición del modal `Form177`: se volvió al cliente **4140 × 1275** (en Colombia **1815** con el segundo calendario), con márgenes simétricos de 240, etiqueta y calendario centrados entre sí y botones iguales de 1455; el `.frm` de `FTEPROD/` había quedado agrandado a 4890 × 2040 conservando las coordenadas viejas. Solo diseño. Respaldo `FTEPROD/Form177.frm.bak_FCDVT-27_disposicion`. Los respaldos de `Form177` que citaban las entradas del 09-12 no estaban en el disco. Sin cambios en la base ni en `Form159`; sin compilar. Detalle en `Cambios/README.md` §2.8.
 - 11-12-2026: solo **Colombia** (FCDVT-32). La fecha de venta deja de editarse y en la operación 22, en POR ENVIAR, el modal `Form177` ofrece dos calendarios: **Fecha Contable** (col 4 `N_IDPAREO`) y **Fecha Envío** (col 10 `D_FECHA_CONTABLE`). Renombres compartidos: `chkVenta`/`DTPfechaventa` → `chkEnvio`/`DTPfechaenvio` y `FechaVentaNueva` → `FechaEnvioNueva`; `mDosFechas` exige además operación 22. Chile no cambia: `Form159` sigue llamando a `validaFechaContableNueva` y el modal queda de un solo calendario. Base: no cambia nada de FCDVT-27 (`sql/FCDVT-27/` intacto). Detalle en `Cambios/README.md` §2.8 y `README_FCDVT-32.md`.
+- 14-12-2026: por aclaración del usuario, el cambio de fecha contable de Chile aplica **solo en POR ENVIAR**. En **CON ERROR EN SAP** el botón vuelve a funcionar exactamente como en producción: visible para todos los perfiles, modal `FrmFechaContable` y `cambiarFechaContable` → `PKG_FR_F8_INT_SAP` (todas las operaciones), mediante `actFechaConErrorProd`, copia literal del código de producción. Las ramas CON ERROR de FCDVT-27 (COMPENSA con `PKG_F8_CAMBIA_FECHA_CONTABLE` y la restauración no-COMPENSA del 02-12) quedan comentadas. Base sin cambios: la rama CON ERROR de `prc_cambia_fecha_contable` queda sin uso. Respaldo `FTEPROD/Form159.frm.bak_FCDVT-32_conerror`. Sin compilar. Detalle en `Cambios/README.md` §2.8.

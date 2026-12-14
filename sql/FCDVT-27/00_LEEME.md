@@ -48,3 +48,7 @@ Conectado como el dueño de las tablas `VTA_*` (test/desarrollo/producción):
 ## Contexto
 
 Detalle del requerimiento, decisiones y qué probar: `docs/README_FCDVT-27.md`. Replicación a producción: `docs/Cambios/README.md` §2.8.
+
+## Desde el 14-12-2026
+
+El exe usa este package **solo en POR ENVIAR**. En CON ERROR EN SAP la pantalla vuelve a funcionar como en producción, así que la rama `CON ERROR EN SAP` de `prc_cambia_fecha_contable` ya no se llama. Se deja instalada (no molesta) para no reinstalar en test.

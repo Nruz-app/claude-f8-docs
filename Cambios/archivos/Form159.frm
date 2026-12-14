@@ -567,12 +567,94 @@ Public FechaEnvioNueva As String
 Private Sub DTPicker1_Change()
 dtpFechTer.Value = DateSerial(dtpFechIni.Year, dtpFechIni.Month + 1, 0)
 End Sub
+'---INI---- xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: CON ERROR EN SAP como produccion ----
+' Copia literal de btnActFecha_Click de produccion (Cambios/PROD/Form159.frm). La usa btnActFecha_Click
+' cuando el estado es CON ERROR EN SAP: FrmFechaContable, sin control de perfil, solo Chile (Flg_Pais$ = "")
+' con cambiarFechaContable (PKG_FR_F8_INT_SAP); en los demas paises no actualiza nada, igual que produccion.
+Private Sub actFechaConErrorProd()
+   Dim resul As Boolean
+   Dim iRespuesta As Integer
+   Dim contador As Integer
+     
+   Load FrmFechaContable
+   FrmFechaContable.Show vbModal
+   
+   ' fechContable = Txtfechacontable.Text '
+  
+   If (Txtfechacontable.Text <> "") Then
+ 
+   iRespuesta = MsgBox( _
+                "¿Esta seguro de actualizar la Fecha Contable al " & Txtfechacontable.Text & " de los Registros seleccionados?", _
+                vbYesNo + vbDefaultButton2 + vbQuestion, _
+                "Confirmar")
+   End If
+  If iRespuesta = vbYes Then
+    contador = 0
+    If (cmbOpera.Text <> "") Then
+        arrOpera = Split(cmbOpera.Text, "-")
+        codOpera = Trim(arrOpera(0))
+    End If
+    
+    filas = Grid1.Rows - 1
+
+    If (filas > 0) Then
+        For i = 1 To filas
+         
+         paquete = Grid1.TextMatrix(i, 1)
+         operacion = Grid1.TextMatrix(i, 2)
+         estado = Grid1.TextMatrix(i, 14)
+         Guid = Grid1.TextMatrix(i, 11)
+         marcado = Grid1.TextMatrix(i, 21)
+         
+         If (operacion = "COMPENSA") Then
+            fechContable = Format(Txtfechacontable.Text, "dd/MM/yyyy")
+         Else
+            fechContable = Format(Txtfechacontable.Text, "yyyymmdd")
+         End If
+         
+         
+                    
+            If (Flg_Pais$ = "") Then
+                If (cmbEstado.Text = "CON ERROR EN SAP") Then
+                   ' If (estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then '
+                    If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
+                     resul = cambiarFechaContable(Guid, operacion, fechContable, paquete)
+                     contador = contador + 1
+                    End If
+                End If
+            End If
+        
+        Next i
+        
+        If (contador > 0) Then
+            MsgBox " Se actualizaron " & contador & "  Registros  "
+            Call listarAsociacion("", 2)
+        End If
+        
+        
+    Else
+        btnActFecha.Enabled = True
+        MsgBox " No Existe Registros de Busqueda Para Actualizar "
+        Exit Sub
+    End If
+    
+  End If
+    
+End Sub
+'---FIN---- xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32 ----
+
 Private Sub btnActFecha_Click()
    Dim resul As Boolean
    Dim iRespuesta As Integer
    Dim contador As Integer
    Dim fechEnvio As String
      
+   '---INI---- xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: CON ERROR EN SAP como produccion (FrmFechaContable, sin control de perfil) ----
+   If (cmbEstado.Text = "CON ERROR EN SAP") Then
+      Call actFechaConErrorProd
+      Exit Sub
+   End If
+   '---FIN---- xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32 ----
    '---INI---- xintec-nruz 01-12-2026 FCDVT-27: solo perfiles ADM (9) y CTRCAJACENTRAL (-14) ----
    'If Not (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
    '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
@@ -599,7 +681,7 @@ Private Sub btnActFecha_Click()
    Form177.Show vbModal
    
    ' fechContable = Txtfechacontable.Text '
-   '---INI---- xintec-nruz 11-12-2026 FCDVT-27/FCDVT-32: fecha dentro del mes actual y distinta de la fecha de venta (solo POR ENVIAR) ----
+   '---INI---- xintec-nruz 09-12-2026 FCDVT-27/FCDVT-32: fecha dentro del mes actual y distinta de la fecha de venta (solo POR ENVIAR) ----
    'If (Txtfechacontable.Text <> "" And cmbEstado.Text = "POR ENVIAR") Then
    'xintec-nruz 09-12-2026 FCDVT-32: Colombia valida aparte, con las dos fechas (antes la linea de arriba)
    If (Txtfechacontable.Text <> "" And cmbEstado.Text = "POR ENVIAR" And Flg_Pais$ <> "FACO") Then
@@ -674,12 +756,14 @@ Private Sub btnActFecha_Click()
          
                     
             If (Flg_Pais$ = "") Then
-                If (cmbEstado.Text = "CON ERROR EN SAP") Then
-                    If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
-                        resul = cambiarFechaContableNueva(cmbEstado.Text, paquete, Guid, fechContable)
-                        contador = contador + 1
-                    End If
-                ElseIf (cmbEstado.Text = "POR ENVIAR") Then
+                'xintec-nruz 14-12-2026 FCDVT-27: CON ERROR EN SAP va por actFechaConErrorProd (como produccion); antes:
+                'If (cmbEstado.Text = "CON ERROR EN SAP") Then
+                    'If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
+                        'resul = cambiarFechaContableNueva(cmbEstado.Text, paquete, Guid, fechContable)
+                        'contador = contador + 1
+                    'End If
+                'ElseIf (cmbEstado.Text = "POR ENVIAR") Then
+                If (cmbEstado.Text = "POR ENVIAR") Then
                     If (estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then
                         resul = cambiarFechaContableNueva(cmbEstado.Text, paquete, Guid, fechContable)
                         contador = contador + 1
@@ -690,12 +774,13 @@ Private Sub btnActFecha_Click()
          End If
          '---FIN---- xintec-nruz 01-12-2026 FCDVT-27 ----
          '---INI---- xintec-nruz 02-12-2026 FCDVT-27: restaura operaciones no COMPENSA en CON ERROR EN SAP (como produccion) ----
-         If (Flg_Pais$ = "" And operacion <> "COMPENSA" And cmbEstado.Text = "CON ERROR EN SAP") Then
-            If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
-                resul = cambiarFechaContable(Guid, operacion, Format(Txtfechacontable.Text, "yyyymmdd"), paquete)
-                contador = contador + 1
-            End If
-         End If
+         'xintec-nruz 14-12-2026 FCDVT-27: CON ERROR EN SAP va por actFechaConErrorProd (como produccion); antes:
+         'If (Flg_Pais$ = "" And operacion <> "COMPENSA" And cmbEstado.Text = "CON ERROR EN SAP") Then
+            'If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
+                'resul = cambiarFechaContable(Guid, operacion, Format(Txtfechacontable.Text, "yyyymmdd"), paquete)
+                'contador = contador + 1
+            'End If
+         'End If
          '---FIN---- xintec-nruz 02-12-2026 FCDVT-27 ----
          '---INI---- xintec-nruz 02-12-2026 FCDVT-32: Colombia, todas las operaciones (en RC. tambien Fech Con. = N_IDPAREO) ----
          If (Flg_Pais$ = "FACO") Then
@@ -703,14 +788,16 @@ Private Sub btnActFecha_Click()
             If (Txtfechacontable.Text <> "") Then
                 fechContable = Format(Txtfechacontable.Text, "yyyymmdd")
             End If
-            If (cmbEstado.Text = "CON ERROR EN SAP") Then
-                If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
-                    resul = cambiarFechaContableFaco(cmbEstado.Text, paquete, Guid, fechContable)
-                    If (resul = True) Then
-                        contador = contador + 1
-                    End If
-                End If
-            ElseIf (cmbEstado.Text = "POR ENVIAR") Then
+            'xintec-nruz 14-12-2026 FCDVT-32: CON ERROR EN SAP como produccion (en Colombia no se actualiza); antes:
+            'If (cmbEstado.Text = "CON ERROR EN SAP") Then
+                'If (estado = "CON ERROR EN SAP" And (marcado = "V" Or marcado = "T")) Then
+                    'resul = cambiarFechaContableFaco(cmbEstado.Text, paquete, Guid, fechContable)
+                    'If (resul = True) Then
+                        'contador = contador + 1
+                    'End If
+                'End If
+            'ElseIf (cmbEstado.Text = "POR ENVIAR") Then
+            If (cmbEstado.Text = "POR ENVIAR") Then
                 If (estado <> "ENVIADO" And (marcado = "V" Or marcado = "T")) Then
                     '---INI---- xintec-nruz 11-12-2026 FCDVT-32: en RC. (22) Fecha Contable -> col 4 (N_IDPAREO) y Fecha Envio -> col 10 (D_FECHA_CONTABLE);
                     ' en las demas operaciones solo Fecha Contable -> col 10. No se toca "Fech Ven." (col 9) ----
@@ -768,9 +855,14 @@ Private Sub btnActFecha_Click()
 End Sub
 
 Private Sub btnBuscar_Click()
+    'xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: Enviar queda como lo deja listarAsociacion (como produccion)
+    Dim bEnviarAnt As Boolean
     Call listarAsociacion("", 1)
     '---INI---- xintec-nruz 03-12-2026 FCDVT-27: recalcula la visibilidad de Actualiza Fecha tras Buscar (no depende de tocar Estado) ----
+    'xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: cmbEstado_Click tambien cambia Enviar; se repone el estado que dejo la busqueda
+    bEnviarAnt = btnEnviar.Enabled
     Call cmbEstado_Click
+    btnEnviar.Enabled = bEnviarAnt
     '---FIN---- xintec-nruz 03-12-2026 FCDVT-27 ----
 End Sub
 Private Sub btnEnviar_Click()
@@ -972,7 +1064,11 @@ If (cmbOpera.Text <> "") Then
         'Else
         '    btnActFecha.Visible = False
         'End If
-        If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
+        'xintec-nruz 14-12-2026 FCDVT-27: CON ERROR EN SAP como produccion (boton visible para todos los perfiles); antes:
+        'If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
+        If (cmbEstado.Text = "CON ERROR EN SAP") Then
+            btnActFecha.Visible = True
+        ElseIf (cmbEstado.Text = "POR ENVIAR") Then
             '---INI---- xintec-nruz 03-12-2026 FCDVT-27: agrega perfil DIEZ (10) ----
             'If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
             If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
@@ -997,13 +1093,16 @@ If (cmbOpera.Text <> "") Then
     ElseIf (Flg_Pais$ = "FACO") Then
         '---INI---- xintec-nruz 03-12-2026 FCDVT-32: agrega perfil DIEZ (10) ----
         'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
-        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
+        'xintec-nruz 14-12-2026 FCDVT-32: CON ERROR EN SAP como produccion (en Colombia el boton no aparece); antes:
+        'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
+        If (cmbEstado.Text = "POR ENVIAR" And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
         '---FIN---- xintec-nruz 03-12-2026 FCDVT-32 ----
             btnActFecha.Visible = True
         Else
             btnActFecha.Visible = False
         End If
-        btnEnviar.Enabled = True
+        'xintec-nruz 14-12-2026 FCDVT-32: CON ERROR EN SAP como produccion (no se habilita Enviar para reenviar la 22); antes:
+        'btnEnviar.Enabled = True
     '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
     End If
 Else
@@ -1015,7 +1114,11 @@ Else
         'Else
         '    btnActFecha.Visible = False
         'End If
-        If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
+        'xintec-nruz 14-12-2026 FCDVT-27: CON ERROR EN SAP como produccion (boton visible para todos los perfiles); antes:
+        'If (cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") Then
+        If (cmbEstado.Text = "CON ERROR EN SAP") Then
+            btnActFecha.Visible = True
+        ElseIf (cmbEstado.Text = "POR ENVIAR") Then
             '---INI---- xintec-nruz 03-12-2026 FCDVT-27: agrega perfil DIEZ (10) ----
             'If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL) Then
             If (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ) Then
@@ -1033,7 +1136,9 @@ Else
     If (Flg_Pais$ = "FACO") Then
         '---INI---- xintec-nruz 03-12-2026 FCDVT-32: agrega perfil DIEZ (10) ----
         'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL)) Then
-        If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
+        'xintec-nruz 14-12-2026 FCDVT-32: CON ERROR EN SAP como produccion (en Colombia el boton no aparece); antes:
+        'If ((cmbEstado.Text = "POR ENVIAR" Or cmbEstado.Text = "CON ERROR EN SAP") And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
+        If (cmbEstado.Text = "POR ENVIAR" And (PERFILUSER = PERFIL_USER_ADM Or PERFILUSER = PERFIL_USER_CTRCAJACENTRAL Or PERFILUSER = PERFIL_USER_DIEZ)) Then
         '---FIN---- xintec-nruz 03-12-2026 FCDVT-32 ----
             btnActFecha.Visible = True
         Else
@@ -1138,7 +1243,9 @@ If (codOpera = 22) Then
         estado = cmbEstado.Text
          
         '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se reenvia la 22 CON ERROR EN SAP (antes If (estado = "CON ERROR EN SAP")) ----
-        If (estado = "CON ERROR EN SAP" And Flg_Pais$ <> "FACO") Then
+        'If (estado = "CON ERROR EN SAP" And Flg_Pais$ <> "FACO") Then
+        'xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: CON ERROR EN SAP como produccion (se revierte el reenvio de la 22 en Colombia)
+        If (estado = "CON ERROR EN SAP") Then
         '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
             btnEnviar.Enabled = False
         Else
@@ -2056,7 +2163,9 @@ ElseIf (Flg_Pais$ = "") Then
 Else
     'XINTEC CCG
     '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se reenvia la 22 CON ERROR EN SAP (antes sin Flg_Pais$ <> "FACO") ----
-    If (codOpera = 22 And cmbEstado.Text = "CON ERROR EN SAP" And Flg_Pais$ <> "FACO") Then
+    'If (codOpera = 22 And cmbEstado.Text = "CON ERROR EN SAP" And Flg_Pais$ <> "FACO") Then
+    'xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: CON ERROR EN SAP como produccion (se revierte el reenvio de la 22 en Colombia)
+    If (codOpera = 22 And cmbEstado.Text = "CON ERROR EN SAP") Then
     '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
         btnEnviar.Enabled = False
     Else
@@ -2215,8 +2324,10 @@ Else
     'CCG xintec HTPE || MAPE || MPAM || SPOR 28-04-2020
     If (Flg_Pais$ = "FACO" Or Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "FAIQ" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "SPOR" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "MAPE") Then
         '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se marca tambien la 22 CON ERROR EN SAP (antes sin Or Flg_Pais$ = "FACO") ----
-        If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And (codOpera <> 22 Or Flg_Pais$ = "FACO"))) Then
+        'If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And (codOpera <> 22 Or Flg_Pais$ = "FACO"))) Then
         '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+        'xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: CON ERROR EN SAP como produccion (la 22 CON ERROR no se marca en Colombia)
+        If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And codOpera <> 22)) Then
             If (hdTodos.Text = "T") Then
                 hdTodos.Text = ""
             Else
@@ -2424,8 +2535,10 @@ Else
 'CCG xintec MAPE MPAM SPOR 28-04-2020
 If (Flg_Pais$ = "FACO" Or Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "FAIQ" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "SPOR" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "MAPE") Then
     '---INI---- xintec-nruz 02-12-2026 FCDVT-32: en Colombia se marca tambien la 22 CON ERROR EN SAP (antes sin Or Flg_Pais$ = "FACO") ----
-    If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And (codOpera <> 22 Or Flg_Pais$ = "FACO"))) Then
+    'If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And (codOpera <> 22 Or Flg_Pais$ = "FACO"))) Then
     '---FIN---- xintec-nruz 02-12-2026 FCDVT-32 ----
+    'xintec-nruz 14-12-2026 FCDVT-27/FCDVT-32: CON ERROR EN SAP como produccion (la 22 CON ERROR no se marca en Colombia)
+    If (cmbEstado.Text = "POR ENVIAR" Or (cmbEstado.Text = "CON ERROR EN SAP" And codOpera <> 22)) Then
 
             With Grid1
 
