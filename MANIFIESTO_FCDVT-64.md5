@@ -1,0 +1,24 @@
+# MANIFIESTO FCDVT-64 - estado congelado: Cta Bancaria del Giro ACH con escritura en Falabella Colombia (Form61, Combo12, FACO)
+# Fecha: 2026-12-15. Form61: Combo12 Style 0, vacia al empezar, solo digitos hasta 20, autocompletado y obligatoria en FACO; Peru solo seleccion. Sin scripts de base. Sin compilar ni probar.
+# Incluye el mantenimiento de docs/Cambios del 15-12: Modulo1.bas de produccion movido de archivos/ a PROD/ (cambios check OK).
+# Verificar desde D:\Fala\F8 (Git Bash): grep -v '^#' docs/MANIFIESTO_FCDVT-64.md5 | md5sum -c
+# Convencion: MD5 crudo del disco para todo; texto con CRLF, binarios (.frx/.png/.doc) crudos.
+7313ab6be44e98aae1956f8b8931ac0e *FTEPROD/Form61.frm
+1ccfcedba2a17563d0003eff0aa9f784 *FTEPROD/Form61.frm.bak_FCDVT-64
+8fb0afcd3030c95ea699957be5412c46 *FTEPROD/Form61.frx
+7313ab6be44e98aae1956f8b8931ac0e *docs/Cambios/archivos/Form61.frm
+1ccfcedba2a17563d0003eff0aa9f784 *docs/Cambios/PROD/Form61.frm
+f5c383b73ac38c29403c70ca0d2701e5 *docs/Cambios/diffs/Form61.frm.diff
+74ae3437042f0b079443262a5016fdd3 *docs/Cambios/PROD/Módulo1.bas
+51b0b35134ae391560151cdbd9aa99c3 *docs/Cambios/README.md
+8ac9c12aacde07ee204dabc78395ed1d *docs/Cambios/MANIFIESTO.md5
+3e2db6f636ed7a5932afc35c60ec2860 *docs/README_FCDVT-64.md
+3348429d8a4b070e3dc0e00bc40fc251 *docs/SESION_2026-12-15.md
+6de37def29f44f250b06369bb322700a *docs/REQUERIMIENTOS.md
+e68dcdedd9c10be81f6ad50085ba28a9 *docs/CATALOGO_FORMULARIOS.md
+28e9fad203b2f61aa728191d2920de9f *docs/MODELO_DATOS_E_INTEGRACIONES.md
+0bc52d8235155c702e1f0a9a088392ff *docs/Requerimiento-FCDVT-64/FCDVT-64.doc
+ebe9606821b1c49b08188e46e1d0e15b *docs/Requerimiento-FCDVT-64/image-20261014-013116.png
+88a7cb0d53e793e1c3f1a2223c968952 *docs/Requerimiento-FCDVT-64/image-20261014-013149.png
+f1fea0e4f9d5e56f4f30ec15950b638e *docs/Requerimiento-FCDVT-64/image-20261014-013240.png
+49bbd18465f29f36314511ad426fd4d6 *docs/Requerimiento-FCDVT-64/image-20261126-174630.png

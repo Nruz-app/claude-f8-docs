@@ -1,0 +1,116 @@
+--- PROD/Form61.frm
++++ NUEVO/Form61.frm
+@@ -124,7 +124,7 @@
+       Begin VB.ComboBox Combo12 
+          Height          =   315
+          Left            =   2640
+-         Style           =   2  'Dropdown List
++         Style           =   0  'Dropdown Combo
+          TabIndex        =   64
+          Top             =   1680
+          Visible         =   0   'False
+@@ -2575,7 +2575,14 @@
+          
+          
+          Call Combo_12_Faco
+-         Combo12.ListIndex = 0
++         'xintec-nruz 15-12-2026 FCDVT-64: en Colombia la Cta Bancaria parte vacía para que se ingrese el número de cuenta (antes quedaba elegido el primer ítem de la lista)
++         'Combo12.ListIndex = 0
++         If Flg_Pais$ = "FACO" Then
++             Combo12.ListIndex = -1
++             Combo12.Text = ""
++         Else
++             Combo12.ListIndex = 0
++         End If
+          'Xintec 11-05-2020 MAPE,MPAM y SPOR
+          If (Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "MAPE" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "SPOR") Then
+             Call Combo_13
+@@ -3188,6 +3195,20 @@
+                        Exit Sub
+          End If
+         End If
++        
++        'xintec-nruz 15-12-2026 FCDVT-64: en Colombia la Cta Bancaria del Giro ACH es obligatoria, solo dígitos y de hasta 20 (antes era solo selección de lista y no se validaba)
++        If (Flg_Pais$ = "FACO") And (Combo2.Text = "71") Then
++         If Trim(Combo12.Text) = "" Then
++                       MsgBox " ingrese (cuenta bancaria)", vbCritical + vbDefaultButton1, Me.Caption
++                       Combo12.SetFocus
++                       Exit Sub
++         End If
++         If (Trim(Combo12.Text) Like "*[!0-9]*") Or (Len(Trim(Combo12.Text)) > 20) Then
++                       MsgBox " La Cta Bancaria debe ser numérica, de hasta 20 dígitos", vbCritical + vbDefaultButton1, Me.Caption
++                       Combo12.SetFocus
++                       Exit Sub
++         End If
++        End If
+                 
+         Dim f As Integer
+         Dim contador As Integer
+@@ -4351,6 +4372,56 @@
+    
+ End Sub
+ 
++'xintec-nruz 15-12-2026 FCDVT-64: la Cta Bancaria (Combo12) pasa a lista + escritura (Style 0). En Colombia se escriben solo dígitos, hasta 20, con autocompletado contra la lista; en el resto de los países sigue siendo solo selección
++Private Sub Combo12_KeyPress(KeyAscii As Integer)
++Dim vEscrito As String
++Dim vResto As String
++Dim i As Integer
++
++    If Flg_Pais$ <> "FACO" Then
++        KeyAscii = 0
++        Exit Sub
++    End If
++    
++    'Backspace, Ctrl+C, Ctrl+X y Ctrl+V pasan; lo pegado se valida al grabar
++    If KeyAscii = 8 Or KeyAscii = 3 Or KeyAscii = 24 Or KeyAscii = 22 Then Exit Sub
++    
++    If KeyAscii < 48 Or KeyAscii > 57 Then
++        KeyAscii = 0
++        Exit Sub
++    End If
++    
++    'texto como quedaría con la tecla: lo de antes del cursor + la tecla + lo de después de la selección
++    vEscrito = Left$(Combo12.Text, Combo12.SelStart) & Chr$(KeyAscii)
++    vResto = Mid$(Combo12.Text, Combo12.SelStart + Combo12.SelLength + 1)
++    If Len(vEscrito & vResto) > 20 Then
++        KeyAscii = 0
++        Exit Sub
++    End If
++    
++    'autocompletado: solo si se escribe al final; el resto del ítem queda seleccionado y se reemplaza si se sigue escribiendo
++    If vResto = "" Then
++        For i = 0 To Combo12.ListCount - 1
++            If Len(Combo12.List(i)) > Len(vEscrito) And Left$(Combo12.List(i), Len(vEscrito)) = vEscrito Then
++                Combo12.Text = Combo12.List(i)
++                Combo12.SelStart = Len(vEscrito)
++                Combo12.SelLength = Len(Combo12.List(i)) - Len(vEscrito)
++                KeyAscii = 0
++                Exit Sub
++            End If
++        Next i
++    End If
++End Sub
++
++'xintec-nruz 15-12-2026 FCDVT-64: fuera de Colombia la Cta Bancaria sigue siendo solo selección: no se borra con Supr ni se pega con Shift+Insert
++Private Sub Combo12_KeyDown(KeyCode As Integer, Shift As Integer)
++    If Flg_Pais$ <> "FACO" Then
++        If KeyCode = vbKeyDelete Or (KeyCode = vbKeyInsert And (Shift And vbShiftMask) <> 0) Then
++            KeyCode = 0
++        End If
++    End If
++End Sub
++
+ Private Sub Combo13_Click()
+  If Carga = "SI" Then Exit Sub
+    
+@@ -5648,7 +5719,9 @@
+                 Text_email_co.Text = ConsultaCartaAviso.Fields(21).Value
+                 'Combo6.Text = ConsultaCartaAviso.Fields(22).Value
+                 'Combo12.Text = ConsultaCartaAviso.Fields(23).Value
+-                Combo12.Text = ConsultaCartaAviso.Fields(23).Value
++                'xintec-nruz 15-12-2026 FCDVT-64: "" & evita el error 94 si mov_cta_bco viene nulo; con Style 0 se carga aunque la cuenta no esté en la lista (antes error 383)
++                'Combo12.Text = ConsultaCartaAviso.Fields(23).Value
++                Combo12.Text = "" & ConsultaCartaAviso.Fields(23).Value
+                 Text_rut_co.Text = ConsultaCartaAviso.Fields(24).Value
+                 prueba = ConsultaCartaAviso.Fields(25).Value
+                 
