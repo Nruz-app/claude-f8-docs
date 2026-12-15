@@ -1,11 +1,14 @@
 -- =====================================================================
 -- FCDVT-1 - Paso 02: tablas de la carga masiva de cierres Z (Falabella Chile)
 -- xintec-nruz 23-11-2026
+-- v2 xintec-nruz 15-12-2026: DET con los 84 conceptos del VTA_PAINT_Z CHI de
+--   PRODUCCION (antes 92, tomados de test). En un ambiente donde la DET ya
+--   existe con 92 montos (test, desarrollo) se corrige con 07_migra_det_92a84.sql.
 -- Chile (Flg_Pais$ = "CHI"): tablas SIN prefijo (VTA_CARGA_Z_*).
 -- Las usa PKG_F8_CARGA_MASIVA_Z (Buscar, pasos 03/04) y PKG_F8_GRABA_MASIVA_Z
 -- (Cargar, pasos 04b/04c), llamados desde Form174 (botones Buscar y Cargar).
 --
---   VTA_CARGA_Z_DET : una fila por linea del CSV, ya separada y tipada (92 montos)
+--   VTA_CARGA_Z_DET : una fila por linea del CSV, ya separada y tipada (84 montos)
 --   VTA_CARGA_Z_RES : resumen por fecha / local / terminal (grilla)
 --   VTA_CARGA_Z_LOG : log por carga (INICIO, errores por fila/campo, FIN)
 --   SEQ_VTA_CARGA_Z y SEQ_VTA_CARGA_Z_LOG
@@ -63,13 +66,12 @@ create table VTA_{P}CARGA_Z_DET (
   REC_MAEXPRESS                  number,
   REC_MSODIMAC                   number,
   REC_MCMR                       number,
-  REC_MCHKFALA                   number,
+  REC_MRECTERCERO                number,
   REC_MTREGALO                   number,
   REC_MTOTCONVENIO               number,
   REC_MGIFTGEXT                  number,
   REC_MTOTFACXCOB                number,
   REC_MTDE                       number,
-  REC_MTICKETRESTAURANT          number,
   REC_MTICKETEDENRED             number,
   REC_MTICKETSODEXO              number,
   REC_MGUIACANJEPUNTOS           number,
@@ -78,10 +80,9 @@ create table VTA_{P}CARGA_Z_DET (
   REC_MATESORAMIENTO             number,
   REC_MABONOCMR                  number,
   REC_MTOTSIF                    number,
-  REC_MPAGOGIFTCORP              number,
-  REC_MTOTPAGOBANCO              number,
-  REC_MRECAUDACION               number,
+  REC_MTOTEMPRESA                number,
   REC_MAVANCECMR                 number,
+  REC_MRECAUDACION               number,
   REC_MTRANSFERENCIA             number,
   REC_MREVERSATRANS              number,
   REC_MRETIROTRANS               number,
@@ -93,13 +94,15 @@ create table VTA_{P}CARGA_Z_DET (
   REC_MATRFCMR                   number,
   REC_MATRFCRE                   number,
   REC_MATRFDEB                   number,
-  REC_MTOTALREVTRF               number,
   REC_MREVATRFEFEC               number,
   REC_MREVATRFCMR                number,
   REC_MREVATRFCHK                number,
-  REC_MREVABONOTDE               number,
+  REC_MTOTMISCELANEO             number,
   REC_MABONOTDE                  number,
+  REC_MREVABONOTDE               number,
   REC_MTRASPASOTDE               number,
+  REC_PAGOKIOSCO                 number,
+  REC_REVPAGOKIOSCO              number,
   REC_MSELLOSVRD                 number,
   REC_MEMPRELACION               number,
   REC_MENTRADAS                  number,
@@ -124,25 +127,17 @@ create table VTA_{P}CARGA_Z_DET (
   REC_MREVCANJEPUNTOS            number,
   REC_MCANJEPUNTOSPESOS          number,
   REC_MREVCANJEPUNTOSPESOS       number,
-  REC_MRECTERCERO                number,
   REC_RECTERCEROLINIO            number,
   REC_ECOM                       number,
   REC_DEVRECTERCEROLINIO         number,
   REC_MRECTERCEROCONNECT         number,
-  REC_MTICKETREGNOV              number,
-  REC_MREVTICKETREGNOV           number,
+  REC_MCHKFALA                   number,
   REC_MQUICKPAYCMR               number,
   REC_MQUICKPAYBCO               number,
+  REC_MTICKETREGNOV              number,
+  REC_MREVTICKETREGNOV           number,
   REC_MTOTALPESO                 number,
   REC_FPAY                       number,
-  REC_APP                        number,
-  REC_JVALDEZ                    number,
-  REC_FAZZIL                     number,
-  REC_RAPPI                      number,
-  REC_PEDIDOSYA                  number,
-  REC_SODEXO                     number,
-  REC_UBEREATS                   number,
-  REC_CORNERSHOP                 number,
   det_total           number,
   det_estado          varchar2(10)    not null,
   det_fechahora       date            default sysdate not null,

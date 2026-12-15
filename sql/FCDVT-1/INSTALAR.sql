@@ -4,6 +4,11 @@
 -- 04b (spec Cargar), 04c (body Cargar) y verifica compilacion.
 -- Conectado como dueno de las tablas VTA_* (INTRANETTS en test).
 -- xintec-nruz 23-11-2026
+-- v2 xintec-nruz 15-12-2026: mismos pasos (02 v2 crea la DET con 84 montos).
+--   En desarrollo y test, ANTES: 00_homologa_paint_z.sql (VTA_PAINT_Z CHI =
+--   produccion). Si la v1 ya estaba instalada (DET con 92 montos), no usar
+--   este script: usar traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql (incluye
+--   00_homologa_paint_z.sql y 07_migra_det_92a84.sql).
 -- =====================================================================
 set serveroutput on
 

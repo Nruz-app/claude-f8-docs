@@ -1,5 +1,9 @@
 # FCDVT-1: sesión de prueba 01-12-2026 — Falabella Chile (CHI), local 9001
 
+> **Formato v1 (101 columnas, 15-12-2026):** esta sesión se hizo con la v1 (`VTA_PAINT_Z` de test).
+> Sus CSV ya no pasan el Buscar de la v2 (93 columnas). Para repetirla usar `../pruebas_cargar/` o
+> `../demo_presentacion/`, que ya están en el formato nuevo. Se deja como evidencia.
+
 Nueva sesión de la demo de carga masiva de cierres **Z** de Falabella Chile, con **fecha vigente**
 sacada de la base de test. Mismo guion que `../demo_presentacion/` (una pasada: un Buscar + un Cargar,
 con éxito, pagos mixtos y validación en vivo); solo cambia la fecha.

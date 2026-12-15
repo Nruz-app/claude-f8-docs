@@ -1,5 +1,9 @@
 # FCDVT-1: sesión de prueba — Falabella Chile (CHI), 3 locales
 
+> **Formato v1 (101 columnas, 15-12-2026):** esta sesión se hizo con la v1 (`VTA_PAINT_Z` de test).
+> Sus CSV ya no pasan el Buscar de la v2 (93 columnas). Para repetirla usar `../pruebas_cargar/` o
+> `../demo_presentacion/`, que ya están en el formato nuevo. Se deja como evidencia.
+
 Carga masiva de cierres **Z** de Falabella Chile, **3 locales** (9001, 3660, 510), **misma fecha 21-11-2026**.
 
 - **Archivo:** `carga_masiva_Z_CHI_21-11-2026.csv` — 18 filas (3 locales × 6 terminales), una Z cuadrada

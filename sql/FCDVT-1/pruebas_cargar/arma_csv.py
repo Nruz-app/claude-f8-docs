@@ -8,8 +8,11 @@
 #   py arma_csv.py
 #   py arma_csv.py --local 9001 --fecha 21-11-2026
 #
-# No se conecta a la base: usa encabezado.txt (101 columnas) y
+# No se conecta a la base: usa encabezado.txt (93 columnas) y
 # paint_z_chi.csv (validadorzzz/signo para la formula). CSV en ASCII CRLF.
+# v2 xintec-nruz 15-12-2026: VTA_PAINT_Z CHI de PRODUCCION (84 conceptos;
+#   antes 92 de test); la formula usa solo los conceptos editables (pop_up 0),
+#   como PKG_F8_CARGA_MASIVA_Z.fn_diferencia_det.
 # =====================================================================
 import argparse, os, sys
 
@@ -20,8 +23,8 @@ def leer_encabezado():
         enc = f.read().strip()
     cols = enc.split(";")
     ident, montos = cols[:9], cols[9:]
-    if len(ident) != 9 or len(montos) != 92:
-        sys.exit(f"encabezado.txt tiene {len(cols)} columnas; se esperaban 101 (9 + 92)")
+    if len(ident) != 9 or len(montos) != 84:
+        sys.exit(f"encabezado.txt tiene {len(cols)} columnas; se esperaban 93 (9 + 84)")
     return ident, montos
 
 def leer_formula():
@@ -37,6 +40,8 @@ def leer_formula():
                 continue
             col = f_[1].strip().upper()
             vld = int(f_[3] or 0)
+            if int(f_[2] or 0) != 0:   # solo conceptos editables (pop_up 0)
+                continue
             signo = -1 if f_[4].strip() == "-" else 1
             if 1 <= vld <= 7 and col:
                 grupos.setdefault(vld, []).append((col, signo))
@@ -118,7 +123,7 @@ def main():
     for nombre, lineas in casos.items():
         escribir(nombre, lineas)
 
-    print("Encabezado: 101 columnas (9 + 92). Listo.")
+    print("Encabezado: 93 columnas (9 + 84). Listo.")
 
 if __name__ == "__main__":
     main()

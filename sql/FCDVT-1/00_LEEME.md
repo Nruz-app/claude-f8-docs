@@ -1,56 +1,98 @@
 # FCDVT-1: scripts de base de datos (carga masiva de cierres Z - Falabella Chile)
 
-Requerimiento: `../Requerimiento-FCDVT-1/README_FCDVT-1.md`. Los scripts no llevan prefijo de
+Requerimiento: `../../Requerimiento-FCDVT-1/README_FCDVT-1.md`. Los scripts no llevan prefijo de
 esquema; se ejecutan conectado como el dueño de las tablas `VTA_*` (en test: `INTRANETTS`).
 
 Chile (`Flg_Pais$ = "CHI"`): tablas **sin prefijo** (`VTA_CARGA_Z_*`, `VTA_LIBVTA`, `VTA_ZZZ`,
 `VTA_TERMSTAT`, `VTA_ESTATUS`, `VTA_TERMINALES`) y techkey `VTA_TEC_SEC`. Solo Z (no hay Y).
 
-> **PASO PREVIO (obligatorio en desarrollo/test; NUNCA en producción):** ejecutar
-> `00_homologa_paint_z.sql` para corregir el concepto duplicado de `VTA_PAINT_Z` CHI
-> (homologa con producción: elimina 'REV PAGO KIOSCO' y 'ECOMPAY').
->
-> Además, en **desarrollo** (el clon `INTRANETDE` está desactualizado): ejecutar
-> `00_homologa_zzz.sql` para agregar la columna `REC_APP` a `VTA_ZZZ`. La columna existe
-> en producción/test (`INTRANETTS.VTA_ZZZ`, `NUMBER(15,2)`), falta en el clon de desarrollo
-> y sin ella `PKG_F8_GRABA_MASIVA_Z` no compila (`ORA-00904 "REC_APP"`).
+> **v2 (15-12-2026): alineada con el `VTA_PAINT_Z` CHI de PRODUCCIÓN.** La v1 (23-11-2026) se armó
+> con el `VTA_PAINT_Z` de test, que **no es igual al de producción** (108 filas y 92 conceptos
+> editables contra 100 y 84, con otros órdenes y otras fórmulas de cuadratura). Fuente de verdad:
+> `../../Requerimiento-FCDVT-1/vta_paint_z_PROD_CHI_2026-12-15.csv` (export de producción). La v1 queda
+> congelada en `anterior_2026-12-15/` (no se ejecuta; es la base del rollback de test).
+
+## Qué ejecutar según el ambiente
+
+| Ambiente | Qué ejecutar |
+|---|---|
+| **Test** (o desarrollo) **con la v1 ya instalada** | `traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` (deja `VTA_PAINT_Z` CHI igual a producción, migra la DET de 92 a 84 montos y recompila los packages). Rollback: `traspaso_test/ROLLBACK_TEST_FCDVT-1_v2.sql`. Ver `traspaso_test/LEEME.md` |
+| Test / desarrollo **sin** FCDVT-1 | `00_homologa_paint_z.sql`, `01_menu_ingreso_masivo_z.sql` e `INSTALAR.sql` |
+| **Producción** | `00_prechecks.sql` (las secciones 11 y 12 deben dar **0 filas**), `01_menu_ingreso_masivo_z.sql` e `INSTALAR.sql`. **Nunca** `00_homologa_paint_z.sql` ni `07_migra_det_92a84.sql` |
+
+> `00_homologa_zzz.sql` (columna `REC_APP` en `VTA_ZZZ` de desarrollo) **ya no es requisito**: la v2
+> no usa `REC_APP` (no está en producción).
+
+## Por qué fallaba Form19 en test ("Error 13: No coinciden los tipos")
+
+`Form19` (Ingreso de Cierres de Terminal) arma la grilla con las filas de `VTA_PAINT_Z` CHI ordenadas
+por `vta_order_z` y, en la rama Chile, lee **números de fila fijos**: `GrabarTerceraZZZ` hace
+`CDbl(Grid1.TextMatrix(58,1)) + CDbl(Grid1.TextMatrix(96,1))` (recaudación) y las filas 59 + 97
+(reversa), y `Grid1_KeyPress` suma los totales de las filas 7, 13, 24, 43, 49, 62, 65 y 75. Con el
+`VTA_PAINT_Z` de test la fila 59 es un título vacío y `CDbl("")` da el error 13. Con el de producción
+todas esas filas calzan (`00_homologa_paint_z.sql` V4 y `00_prechecks.sql` §12 lo verifican). El
+exe no cambia.
+
+## Scripts
 
 | Orden | Script | Qué hace | Estado |
 |---|---|---|---|
-| 0 | `00_prechecks.sql` | Solo lectura: conceptos CHI, columnas, secuencia, menú 462 libre, perfiles con permiso 15, volumen | Sin ejecutar |
-| 1 | `01_menu_ingreso_masivo_z.sql` | Permiso **462** "Ingreso de cierre de terminal Z masivo" (CHILE): 1 INSERT en `VTA_MENU` + 1 en `VTA_RELPERMEN` por perfil. No reejecutable (PK) | Sin ejecutar |
-| 2 | `02_tablas_carga_z.sql` | Crea `VTA_CARGA_Z_DET` (92 montos), `VTA_CARGA_Z_RES`, `VTA_CARGA_Z_LOG` y `SEQ_VTA_CARGA_Z[_LOG]`. Solo crea lo que no existe | Sin ejecutar |
-| 3 | `03_pkg_carga_masiva_z_spec.sql` | Spec de `PKG_F8_CARGA_MASIVA_Z`: `c_encabezado` (101 col), `fn_encabezado`, `prc_inicia`, `prc_inserta_linea`, `prc_procesa` | Sin ejecutar |
-| 4 | `04_pkg_carga_masiva_z_body.sql` | Body de Buscar: validaciones de lectura/validación, **cuadratura 7 fórmulas**, resumen | Sin ejecutar |
-| 4b | `04b_pkg_f8_graba_masiva_z_spec.sql` | Spec de `PKG_F8_GRABA_MASIVA_Z` (`c_estado_grabado`, `prc_graba`) | Sin ejecutar |
-| 4c | `04c_pkg_f8_graba_masiva_z_body.sql` | Body de Cargar: INGRESAR (reemplazo) y MODIFICAR (update parcial), `C_MASIVA`, cuadratura, `vta_strecauda` | Sin ejecutar |
-| 5 | `05_grants_sinonimos.sql` | Solo si el exe usa usuario ≠ dueño (referencia; normalmente no se ejecuta) | Sin ejecutar |
-| 6 | `06_pruebas.sql` | Solo lectura: últimas cargas, resumen, errores y qué grabó Cargar en libvta/zzz/termstat | Sin ejecutar |
-| 98 | `98_limpia_prueba.sql` | **Solo test.** Borra lo que grabó Cargar en los grupos GRABADO y los deja en CARGADO | Sin ejecutar |
-| — | `INSTALAR.sql` | Ejecuta 02, 03, 04, 04b, 04c y verifica `user_objects`/`user_errors` | Sin ejecutar |
-| 99 | `99_rollback.sql` | Por partes: A quita permiso 462; B desinstala tablas/secuencias; C drop packages | Sin ejecutar |
+| 0 | `00_homologa_paint_z.sql` | **Solo desa/test.** Respaldo `VTA_PAINT_Z_CHI_BK1215` y deja `VTA_PAINT_Z` CHI = producción (100 filas; `VTA_DENOM` se conserva del respaldo). Reejecutable. v2 | Sin ejecutar |
+| 0 | `00_prechecks.sql` | Solo lectura: conceptos CHI, columnas, secuencia, menú 462 libre, perfiles, volumen; v2: §11 `VTA_PAINT_Z` CHI = producción y §12 filas fijas de Form19 (0 filas) | Sin ejecutar |
+| 1 | `01_menu_ingreso_masivo_z.sql` | Permiso **462** "Ingreso de cierre de terminal Z masivo" (CHILE): 1 INSERT en `VTA_MENU` + 1 en `VTA_RELPERMEN` por perfil. No reejecutable (PK) | Sin cambios en v2 |
+| 2 | `02_tablas_carga_z.sql` | Crea `VTA_CARGA_Z_DET` (**84 montos**, v2), `VTA_CARGA_Z_RES`, `VTA_CARGA_Z_LOG` y `SEQ_VTA_CARGA_Z[_LOG]`. Solo crea lo que no existe | v2 |
+| 3 | `03_pkg_carga_masiva_z_spec.sql` | Spec de `PKG_F8_CARGA_MASIVA_Z`: `c_encabezado` (**93 col**), `fn_encabezado`, `prc_inicia`, `prc_inserta_linea`, `prc_procesa` | v2 |
+| 4 | `04_pkg_carga_masiva_z_body.sql` | Body de Buscar: lectura y validaciones, **cuadratura con los 7 grupos de producción**, total de venta de 5 conceptos, MODIFICAR sin identificación | v2 |
+| 4b | `04b_pkg_f8_graba_masiva_z_spec.sql` | Spec de `PKG_F8_GRABA_MASIVA_Z` (`c_estado_grabado`, `prc_graba`) | Sin cambios en v2 |
+| 4c | `04c_pkg_f8_graba_masiva_z_body.sql` | Body de Cargar: INGRESAR (reemplazo) y MODIFICAR (update parcial); v2: totales de Form19 en ZZZ, recaudación como Form19, cuadratura de producción | v2 |
+| 5 | `05_grants_sinonimos.sql` | Solo si el exe usa usuario ≠ dueño (referencia; normalmente no se ejecuta) | Sin cambios |
+| 6 | `06_pruebas.sql` | Solo lectura: últimas cargas, resumen, errores, libvta/termstat/zzz; v2: binds (sin `&`), §8 totales de ZZZ y §9 control de recaudación | v2 |
+| 7 | `07_migra_det_92a84.sql` | **Solo donde ya se ejecutó `02` v1** (test/desa): `VTA_CARGA_Z_DET` +4 / −12 columnas. Reejecutable. Va antes de recompilar 04/04c | Nuevo v2 |
+| 98 | `98_limpia_prueba.sql` | **Solo test.** Borra lo que grabó Cargar en los grupos GRABADO y los deja en CARGADO | Sin cambios |
+| — | `INSTALAR.sql` | Ejecuta 02, 03, 04, 04b, 04c y verifica `user_objects`/`user_errors` | Nota v2 |
+| 99 | `99_rollback.sql` | Por partes: A quita permiso 462; B desinstala tablas/secuencias; C drop packages; **D** (v2) borra el respaldo `VTA_PAINT_Z_CHI_BK1215` | v2 |
+| — | `traspaso_test/` | `TRASPASO_TEST_FCDVT-1_v2.sql`, `ROLLBACK_TEST_FCDVT-1_v2.sql` y `LEEME.md` | Nuevo v2 |
 
 Archivos de carga (CSV, formato `FORMATO_CARGA_Z_CHI.md`):
 
 | Archivo | Qué es |
 |---|---|
-| `plantilla_carga_Z_CHI.csv` | Encabezado de **101 columnas** (9 identif + 92 conceptos) y 1 fila de ejemplo (montos en 0) |
+| `plantilla_carga_Z_CHI.csv` | Encabezado de **93 columnas** (9 identif. + 84 conceptos) y 1 fila de ejemplo (montos en 0) |
+| `pruebas_cargar/` | Casos s01 a s10 y generador `arma_csv.py` (v2, 93 columnas) |
+| `demo_presentacion/` | Demo de 3 terminales y `arma_demo.ps1` (v2) |
+| `prueba_2026_11_23/`, `prueba_2026_11_24/`, `prueba_2026_12_01/` | Evidencia de sesiones con la v1 (**101 columnas**: no sirven con la v2) |
+| `Homologacion_Columnas_Z_CHI.xlsx` | Columnas de la carga contra `VTA_PAINT_Z` de producción (v2) |
+
+## Qué cambió en la v2 (15-12-2026)
+
+| Tema | v1 (23-11-2026) | v2 |
+|---|---|---|
+| `VTA_PAINT_Z` CHI | El de test (108 filas) | El de producción (100 filas) |
+| Conceptos del CSV | 92 (101 columnas) | 84 (93 columnas). Agrega `REC_MTOTEMPRESA`, `REC_MTOTMISCELANEO`, `REC_PAGOKIOSCO`, `REC_REVPAGOKIOSCO`; quita `REC_MTICKETRESTAURANT`, `REC_MPAGOGIFTCORP`, `REC_MTOTPAGOBANCO`, `REC_MTOTALREVTRF`, `REC_APP`, `REC_JVALDEZ`, `REC_FAZZIL`, `REC_RAPPI`, `REC_PEDIDOSYA`, `REC_SODEXO`, `REC_UBEREATS`, `REC_CORNERSHOP` |
+| Cuadratura | Grupos de test | Grupos de producción (§ "Notas") |
+| `vta_totalvta` | BOLETAS + N.CREDITO + FACTURA | + N.DEBITO + GUIAS (fila 7 de Form19 = grupo 1) |
+| Totales de ZZZ | No se grababan | Se graban como Form19 (`REC_MTARJ`, `REC_MTICKETRESTAURANT`, `REC_MTOTATRF`, `REC_MTOTALREVTRF`, `REC_MTELEFONIA`, `REC_MRECAUDACIONES` = `REC_MTOTRECAUDA`, `REC_MREVRECAUDACION` = `REC_MTOTREVRECAUDA`). Con `REC_MTOTATRF` y `REC_MTOTALREVTRF` el trigger calcula `REC_MGIFTPERCORP` |
+| `vta_recaudacion` / `vta_revrecauda` | Suma de las recaudaciones de terceros | Como Form19: PAGO KIOSCO + TICKET REGALO NOVIOS / REV PAGO KIOSCO + REV T. REGALO NOVIOS |
+| MODIFICAR en Buscar | Exigía la identificación, vacío = 0 y cuadraba solo la fila | Identificación 4 a 8 opcional, vacío = no cambia, la cuadratura la valida Cargar (`ORA-20013`) |
 
 ## Notas
 
-- **Encabezado 101 columnas** = 9 de identificación + 92 conceptos (`vta_paint_z.vta_cmp_asoc` con
-  `pop_up = 0` de CHI, en orden `vta_order_z`). Los 9 "totales" (`pop_up = 3`) **no** se piden: los
-  calcula la carga o el trigger `TRG_VTA_ZZZ_I` (p. ej. `rec_mefectivo`).
+- **Encabezado 93 columnas** = 9 de identificación + 84 conceptos (`vta_paint_z.vta_cmp_asoc` con
+  `pop_up = 0` de CHI de producción, en orden `vta_order_z`). Los 9 "totales" (`pop_up = 3`) **no** se
+  piden: los calcula la carga (como Form19) o el trigger `TRG_VTA_ZZZ_I` (`rec_mefectivo`).
 - **Cuadratura** (rechazo de descuadre): las 7 fórmulas de `vta_validadorzzz`, `diferencia =
-  x7 − x6 − x5 − x4 − x3 − x2 − x1` (mismo cálculo que `FuncMontoValidaZZZ` de `Módulo1.bas`).
-  Un grupo descuadrado queda `ERROR` y no se graba (DEC-023).
+  x7 − x6 − x5 − x4 − x3 − x2 − x1` (mismo cálculo que `FuncMontoValidaZZZ` de `Módulo1.bas`). Grupos de
+  producción: x1 venta (5 conceptos), x2 pagos (5), x3 recaudación de terceros y reversas
+  (22), x4 dotaciones/atesoramiento (2), x5 envío de dinero (6), x6 activación gift y ECOMPAY
+  (9), x7 formas de pago (23). Detalle en `FORMATO_CARGA_Z_CHI.md` §3. Un grupo descuadrado queda
+  `ERROR` y no se graba (DEC-023).
 - **MODIFICAR**: `TIPO_CARGA = MODIFICAR` cambia solo los montos informados (vacío = no cambia);
-  la identificación se conserva. Si la Z no existe o queda descuadrada, se rechaza.
+  la identificación se conserva (columnas 4 a 8 pueden ir vacías). Si la Z no existe o queda
+  descuadrada, Cargar la rechaza sin grabar.
 - **`C_MASIVA`**: `TERMSTAT.ter_cerradopor` y `LIBVTA.vta_traspasado_por`.
 - **Permiso 462 solo con el exe nuevo** (el exe anterior cae al `Else` de `SubBuscarOpcionMenu` y
   revienta el índice).
 - El package de Cargar usa `PKG_F8_CARGA_MASIVA_Z.c_estado_ok`, así que va después de 03/04.
+- `Form174` no cambia en la v2: lee el encabezado con `fn_encabezado` y las glosas de `VTA_PAINT_Z`.
 - **`fn_encabezado` faltaba en el body** (`03` la declaraba pero `04` no la definía; el body quedaba
-  INVALID con `PLS-00323`). Corregido el 23-11-2026: `fn_encabezado` agregada justo antes de
-  `prc_inicia` (llama `pr_config` y devuelve `c_encabezado`, 101 columnas). Verificado en desarrollo:
-  body VALID y `fn_encabezado('CHI')` responde 101 campos.
+  INVALID con `PLS-00323`). Corregido el 23-11-2026.

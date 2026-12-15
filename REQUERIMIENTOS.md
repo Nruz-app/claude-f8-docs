@@ -9,7 +9,7 @@
 - FCDVT-56 (HU-14.2): cierre automático de los terminales FACO activos sin venta;
 - FCDVT-14: carga masiva de cierres Z/Y desde CSV (`Form174`);
 - FCDVT-10 (HU-03): la misma carga para Tottus Chile (`SFCL`), con packages `_SFCL` propios y, desde el 19-11-2026, las mismas reglas que FCDVT-14 (solo cambian los campos de concepto);
-- FCDVT-1: la misma carga para Falabella Chile (`CHI`), solo cierres Z (`Form174`, packages `PKG_F8_*_MASIVA_Z`); no tiene `README_` propio, el análisis está en `docs/Requerimiento-FCDVT-1/`;
+- FCDVT-1: la misma carga para Falabella Chile (`CHI`), solo cierres Z (`Form174`, packages `PKG_F8_*_MASIVA_Z`); no tiene `README_` propio, el análisis está en `docs/Requerimiento-FCDVT-1/`; desde el 15-12-2026 (v2) usa el `VTA_PAINT_Z` CHI de producción (84 conceptos, 93 columnas) y `sql/FCDVT-1/00_homologa_paint_z.sql` deja test igual a producción (corrige el error 13 de `Form19` en test);
 - FCDVT-259 (HU02-EXT): exportar a CSV los cierres Y y Z en el formato de la plantilla de carga (`Form176`, FACO, permiso 461, submenú `EXPYZ` del botón Y, `PKG_F8_EXPORTA_MASIVA_YZ`);
 - FCDVT-287 (HU04-EXT): la misma exportación para Tottus Chile (`SFCL`, permiso 461, `PKG_F8_EXPORTA_MASIVA_YZ_SFCL`);
 - FCDVT-285 (HU03-EXT): la exportación para Falabella Chile, solo Z (`CHI`, permiso 463, submenú `EXPZ` del botón Z, `PKG_F8_EXPORTA_MASIVA_Z`). Además agregó `INGZ` como **primer** `ButtonMenu` del botón Z, lo que desplazó `ZLV`, `INGZMA` y `EXPZ` a los índices 2–4;

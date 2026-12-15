@@ -9,6 +9,10 @@ scripts SQL en `sql/FCDVT-1/` y cambios VB6 en `FTEPROD/`.
 > PATH) y por regla del proyecto no ejecuta DDL/DML. Los datos duros que faltan se obtienen con
 > `11_SELECTS_VERIFICACION.sql` (solo lectura, lo corre el usuario).
 
+> **v2 (15-12-2026): `VTA_PAINT_Z` CHI de test ≠ producción.** La implementación (`../sql/FCDVT-1/`) se
+> rehízo con el `VTA_PAINT_Z` CHI de **producción** (`vta_paint_z_PROD_CHI_2026-12-15.csv`, en esta
+> carpeta). Ver §5 (historial y decisiones) y `../sql/FCDVT-1/00_LEEME.md`.
+
 ---
 
 ## 1. Qué pide el ticket
@@ -95,3 +99,51 @@ Regla de lectura: **`02` y `03` son hechos verificados**; todo lo que en `04`/`0
 - No regenera manifiestos ni copia nada a `Cambios\` (eso se hace cuando exista el cambio real).
 - No reemplaza la revisión de negocio: las decisiones de `09_RIESGOS_Y_PENDIENTES.md` §2 las tiene que
   confirmar el usuario antes de que Claude Code escriba los scripts.
+
+---
+
+## 5. Historial y decisiones de la implementación
+
+| Fecha | Qué |
+|---|---|
+| 23-11-2026 | v1 de los scripts (`../sql/FCDVT-1/`): CSV de 101 columnas (9 + 92 conceptos) armado con el `VTA_PAINT_Z` CHI de **test** |
+| 24-11 a 01-12-2026 | Sesiones de prueba en test con la v1 (`prueba_2026_11_23`, `prueba_2026_11_24`, `prueba_2026_12_01`) |
+| 15-12-2026 | **v2**: el usuario entrega el `VTA_PAINT_Z` CHI de producción (`vta_paint_z_PROD_CHI_2026-12-15.csv`) y el error 13 de `Form19` en test. La v1 queda en `../sql/FCDVT-1/anterior_2026-12-15/` |
+
+### 5.1 Diagnóstico del 15-12-2026
+
+- **Test ≠ producción.** Producción: 100 filas (84 conceptos editables, 9 totales, 7 títulos). Test: 108
+  filas (92 editables). Solo en producción: `REC_MTOTEMPRESA`, `REC_MTOTMISCELANEO`, `REC_PAGOKIOSCO`, `REC_REVPAGOKIOSCO`. Solo en test:
+  `REC_MTICKETRESTAURANT`, `REC_MPAGOGIFTCORP`, `REC_MTOTPAGOBANCO`, `REC_MTOTALREVTRF`, `REC_APP`, `REC_JVALDEZ`, `REC_FAZZIL`, `REC_RAPPI`, `REC_PEDIDOSYA`, `REC_SODEXO`, `REC_UBEREATS`, `REC_CORNERSHOP`, `REC_MRECARGATEL`, `REC_MRECARGATV`. `REC_MTICKETRESTAURANT` y
+  `REC_MTOTALREVTRF` son totales en producción y editables en test. Los grupos de `vta_validadorzzz`
+  y los órdenes también difieren.
+- **Error 13 de `Form19` en test** ("No coinciden los tipos", Ingreso de Cierres de Terminal): `Form19`
+  usa números de fila fijos de la grilla (`GrabarTerceraZZZ`: `CDbl(Grid1.TextMatrix(58,1)) +
+  CDbl(Grid1.TextMatrix(96,1))` y 59 + 97; `Grid1_KeyPress`: totales de las filas 7, 13, 24, 43, 49, 62,
+  65 y 75). Con el `VTA_PAINT_Z` de test la fila 59 es un título vacío y `CDbl("")` falla. Con el de
+  producción todas calzan: el exe no cambia, se corrige la tabla de test.
+- El `00_homologa_paint_z.sql` de la v1 partía de una premisa equivocada: "REV PAGO KIOSCO" y "ECOMPAY"
+  **sí** existen en producción (órdenes 58 y 52).
+- Fallas propias de la v1 (independientes de la tabla): `vta_totalvta` sin N.DEBITO ni GUIAS; los
+  totales de Form19 no se grababan en `VTA_ZZZ` (con `REC_MTOTATRF`/`REC_MTOTALREVTRF` nulos el trigger
+  deja `REC_MGIFTPERCORP` nulo); `vta_recaudacion` no seguía la regla de Form19; MODIFICAR en Buscar
+  exigía la identificación, convertía los vacíos en 0 y cuadraba solo la fila.
+
+### 5.2 Decisiones del usuario (15-12-2026)
+
+1. **Test igual a producción**: `VTA_PAINT_Z` CHI de test se reemplaza por el de producción
+   (`00_homologa_paint_z.sql`, con respaldo `VTA_PAINT_Z_CHI_BK1215`); el flujo FCDVT-1 se alinea a
+   producción (v2). `VTA_DENOM` no viene en el export: se conserva el de test para el mismo concepto.
+2. **Recaudación como Form19**: `vta_recaudacion` = PAGO KIOSCO + TICKET REGALO NOVIOS y
+   `vta_revrecauda` = REV PAGO KIOSCO + REV T. REGALO NOVIOS.
+3. **DET de test con ALTER** (`07_migra_det_92a84.sql`: +4 / −12 columnas), sin perder las cargas de prueba.
+
+Además (para replicar Form19): `vta_totalvta` = BOLETAS + N.CREDITO + FACTURA + N.DEBITO + GUIAS; la
+carga graba los totales de Form19 en `VTA_ZZZ`; MODIFICAR no exige la identificación, deja sin cambio
+los montos vacíos y se cuadra en Cargar (`ORA-20013`).
+
+### 5.3 Pendiente
+
+- Ejecutar en test `../sql/FCDVT-1/traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` y probar Form19 (sin
+  error 13) y Form174 (s01 a s10). Ver `../sql/FCDVT-1/traspaso_test/LEEME.md`.
+- Producción: `00_prechecks.sql` §11 y §12 en 0 filas antes de `INSTALAR.sql`.

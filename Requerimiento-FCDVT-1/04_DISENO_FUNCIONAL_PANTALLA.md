@@ -157,11 +157,20 @@ FECHA;LOCAL;TERMINAL;HORA;SECUENCIA;NUM_BOLETA;VENDEDOR;CONT_REPOSICION;TIPO_CAR
 > montos de las columnas que traen valor. El `vta_cmp_asoc` que empieza con `VTA_` va a `VTA_LIBVTA`;
 > el resto a `VTA_ZZZ`. Ver `05_DISENO_TECNICO_BD.md` §7.
 
+> **v2 (15-12-2026):** la lista quedó fija con los 84 conceptos del `VTA_PAINT_Z` CHI de **producción**
+> (93 columnas; detalle en `../sql/FCDVT-1/FORMATO_CARGA_Z_CHI.md`). La de test (92) no sirve.
+
 **La lista de conceptos de Chile NO está en el repo** (solo están las de FACO y SFCL). Se obtiene con
 `11_SELECTS_VERIFICACION.sql` (Q1). Como referencia de formato, el análogo SFCL está en
 `sql/FCDVT-10/pruebas_cargar/paint_z_sfcl.csv` (columnas `FILA;VTA_CMP_ASOC;VTA_POP_UP;VTA_VALIDADORZZZ;VTA_SIGNO;VTAGLOSA_Z`).
 
 ### 5.3 Columnas que **no** van en el archivo
+
+> **Implementado (v2 (15-12-2026)):** `VTA_TOTALVTA` suma también N.DEBITO y GUIAS; `vta_recaudacion` /
+> `vta_revrecauda` siguen la regla de `Form19` (PAGO KIOSCO + TICKET REGALO NOVIOS / REV PAGO KIOSCO +
+> REV T. REGALO NOVIOS, decisión del usuario); la carga graba en `VTA_ZZZ` los 9 totales de Form19
+> (incluidos `REC_MTICKETRESTAURANT` y `REC_MTOTALREVTRF`, que en producción son totales). Detalle en
+> `../sql/FCDVT-1/FORMATO_CARGA_Z_CHI.md` §2.3.
 
 - `VTA_TOTALVTA` (TOTALES): la calcula la carga (BOLETAS + N.CREDITO + FACTURA, como `Form19`).
 - `REC_MTOTRECAUDA` / `REC_MTOTREVRECAUDA`: en Chile `Form19` las **duplica** en `ZZZ` desde

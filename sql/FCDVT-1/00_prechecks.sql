@@ -4,6 +4,8 @@
 --      de VTA_* (alter session set current_schema = INTRANETTS).
 --      Confirma conceptos, columnas, secuencia, menu 462 libre, perfiles
 --      y terminales de prueba antes de instalar.
+-- v2 xintec-nruz 15-12-2026: secciones 11 y 12 (guardas: VTA_PAINT_Z CHI
+--   igual a produccion y filas fijas de Form19).
 -- =====================================================================
 set linesize 250 pagesize 1000 feedback on
 
@@ -69,3 +71,326 @@ select z.vta_validadorzzz, z.vta_signo, z.vta_order_z, z.vtaglosa_z, z.vta_cmp_a
  where z.vta_localiz = 'CHI'
    and z.vta_validadorzzz is not null
  order by z.vta_validadorzzz, z.vta_order_z;
+
+prompt === 11. VTA_PAINT_Z CHI distinto de produccion (esperado: 0 filas; si hay, ejecutar 00_homologa_paint_z.sql en desa/test) ===
+with prod as (
+  select   0 orden, 'VENTAS' glosa, null cmp, 1 pop_up, 0 validador, '+' signo from dual
+  union all
+  select   1 orden, ' BOLETAS' glosa, 'VTA_MONTOBOL' cmp, 0 pop_up, 1 validador, '+' signo from dual
+  union all
+  select   2 orden, ' N.CREDITO' glosa, 'VTA_MONTONCR' cmp, 0 pop_up, 1 validador, '+' signo from dual
+  union all
+  select   3 orden, ' FACTURA' glosa, 'VTA_MONTOFAC' cmp, 0 pop_up, 1 validador, '+' signo from dual
+  union all
+  select   4 orden, ' N.DEBITO' glosa, 'VTA_MONTONDB' cmp, 0 pop_up, 1 validador, '+' signo from dual
+  union all
+  select   5 orden, ' GUIAS FACTURABLES' glosa, 'REC_MTOTALGUIA' cmp, 0 pop_up, 1 validador, '+' signo from dual
+  union all
+  select   6 orden, 'TOTALES' glosa, 'VTA_TOTALVTA' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select   7 orden, 'FORMAS DE PAGO' glosa, null cmp, 1 pop_up, 0 validador, '+' signo from dual
+  union all
+  select   8 orden, 'EFECTIVO' glosa, 'REC_MEFECTIVO' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select   9 orden, 'EFECTIVO P.O.S' glosa, 'REC_MEFECTIVOPOS' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  10 orden, 'CHEQUES AL DIA' glosa, 'REC_MCHKDIA' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  11 orden, 'CHEQUES A FECHA' glosa, 'REC_MCHKFECHA' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  12 orden, 'TOTAL TARJETAS' glosa, 'REC_MTARJ' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  13 orden, '  TRANSBANK' glosa, 'REC_MTRANSBANK' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  14 orden, '  3CSI' glosa, 'REC_MAEXPRESS' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  15 orden, 'DEBITO' glosa, 'REC_MSODIMAC' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  16 orden, 'CMR' glosa, 'REC_MCMR' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  17 orden, 'REC. TERCERO' glosa, 'REC_MRECTERCERO' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  18 orden, 'GIFT CARD' glosa, 'REC_MTREGALO' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  19 orden, 'GIFT CARD EMPRESA' glosa, 'REC_MTOTCONVENIO' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  20 orden, 'GIFT CARD EXT.' glosa, 'REC_MGIFTGEXT' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  21 orden, 'FACTURAS X COBRAR' glosa, 'REC_MTOTFACXCOB' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  22 orden, 'TDE' glosa, 'REC_MTDE' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  23 orden, 'TICKET RESTAURANT' glosa, 'REC_MTICKETRESTAURANT' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  24 orden, '  EDENRED' glosa, 'REC_MTICKETEDENRED' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  25 orden, '  SODEXO' glosa, 'REC_MTICKETSODEXO' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  26 orden, 'GUIAS CANJE PUNTOS' glosa, 'REC_MGUIACANJEPUNTOS' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select  27 orden, 'OTROS INGRESOS Y EGRESOS' glosa, null cmp, 1 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  28 orden, 'DOTACIONES' glosa, 'REC_MDOTACIONES' cmp, 0 pop_up, 4 validador, '+' signo from dual
+  union all
+  select  29 orden, 'RETIROS' glosa, 'REC_MRETIROS' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  30 orden, 'ATESORAMIENTO' glosa, 'REC_MATESORAMIENTO' cmp, 0 pop_up, 4 validador, '+' signo from dual
+  union all
+  select  31 orden, 'PAGO CMR' glosa, 'REC_MABONOCMR' cmp, 0 pop_up, 2 validador, '+' signo from dual
+  union all
+  select  32 orden, 'PAGO FACTURAS' glosa, 'REC_MTOTSIF' cmp, 0 pop_up, 2 validador, '+' signo from dual
+  union all
+  select  33 orden, 'PAGO GIFT CORP' glosa, 'REC_MTOTEMPRESA' cmp, 0 pop_up, 2 validador, '+' signo from dual
+  union all
+  select  34 orden, 'AVANCE CMR' glosa, 'REC_MAVANCECMR' cmp, 0 pop_up, 2 validador, '+' signo from dual
+  union all
+  select  35 orden, 'PAGO.CHEQUE FALABELLA.' glosa, 'REC_MRECAUDACION' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  36 orden, 'ENVIO DINERO NAC. WU.' glosa, 'REC_MTRANSFERENCIA' cmp, 0 pop_up, 5 validador, '+' signo from dual
+  union all
+  select  37 orden, 'REV.ENV.DINERO NAC. WU.' glosa, 'REC_MREVERSATRANS' cmp, 0 pop_up, 5 validador, '+' signo from dual
+  union all
+  select  38 orden, 'RETIRO DINERO NAC. WU.' glosa, 'REC_MRETIROTRANS' cmp, 0 pop_up, 5 validador, '+' signo from dual
+  union all
+  select  39 orden, 'ENVIO DINERO INT.WU.' glosa, 'REC_MTRANSFERENCIAINT' cmp, 0 pop_up, 5 validador, '+' signo from dual
+  union all
+  select  40 orden, 'REV.ENV.DINERO INT.WU.' glosa, 'REC_MREVERSATRANSINT' cmp, 0 pop_up, 5 validador, '+' signo from dual
+  union all
+  select  41 orden, 'RETIRO DINERO INT.WU.' glosa, 'REC_MRETIROTRANSINT' cmp, 0 pop_up, 5 validador, '+' signo from dual
+  union all
+  select  42 orden, 'ACT. GIFT CARD' glosa, 'REC_MTOTATRF' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  43 orden, '      EFECTIVO' glosa, 'REC_MATRFEFEC' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  44 orden, '      CHEQUE' glosa, 'REC_MATRFCHK' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  45 orden, '      CMR' glosa, 'REC_MATRFCMR' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  46 orden, '      TRANSBANK' glosa, 'REC_MATRFCRE' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  47 orden, '      DEBITO' glosa, 'REC_MATRFDEB' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  48 orden, 'REVERSA ACTIVACION' glosa, 'REC_MTOTALREVTRF' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  49 orden, '      EFECTIVO' glosa, 'REC_MREVATRFEFEC' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  50 orden, '      CMR' glosa, 'REC_MREVATRFCMR' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  51 orden, '      TRANSBANK' glosa, 'REC_MREVATRFCHK' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  52 orden, '       ECOMPAY' glosa, 'REC_MTOTMISCELANEO' cmp, 0 pop_up, 6 validador, '+' signo from dual
+  union all
+  select  53 orden, 'ABONO TDE' glosa, 'REC_MABONOTDE' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  54 orden, 'REVERSA ABONO TDE' glosa, 'REC_MREVABONOTDE' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  55 orden, 'REAJUSTE UF' glosa, null cmp, 1 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  56 orden, 'TRASPASO TDE' glosa, 'REC_MTRASPASOTDE' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  57 orden, 'PAGO KIOSCO' glosa, 'REC_PAGOKIOSCO' cmp, 0 pop_up, 2 validador, '+' signo from dual
+  union all
+  select  58 orden, 'REV PAGO KIOSCO' glosa, 'REC_REVPAGOKIOSCO' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  62 orden, 'SELLOS VERDES' glosa, 'REC_MSELLOSVRD' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  63 orden, null glosa, null cmp, 1 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  64 orden, 'RECAUDACION' glosa, 'REC_MRECAUDACIONES' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  81 orden, ' EMPRESAS RELACIONADAS' glosa, 'REC_MEMPRELACION' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  82 orden, ' ENTRADAS' glosa, 'REC_MENTRADAS' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  83 orden, ' TELEFONIA' glosa, 'REC_MTELEFONIA' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select  84 orden, '    MOVISTAR' glosa, 'REC_MMOVISTAR' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  85 orden, '    ENTEL' glosa, 'REC_MENTEL' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  86 orden, '    CLARO' glosa, 'REC_MCLARO' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  87 orden, '    BLUETEL' glosa, 'REC_MBLUETEL' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  88 orden, ' NOVIOS W.PLANNER' glosa, 'REC_MWPLANNER' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  89 orden, ' DEV. TDE NOVIOS' glosa, 'REC_MDEVTDENOVIOS' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  91 orden, ' PATENTES' glosa, 'REC_MPATENTES' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  92 orden, ' SERVICIOS' glosa, 'REC_MSERVICIOS' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select  93 orden, ' DONACIONES POR VUELTO' glosa, 'REC_MDONACIONESVUELTO' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 110 orden, 'REVERSAS  RECAUDACION' glosa, 'REC_MREVRECAUDACION' cmp, 3 pop_up, 0 validador, '+' signo from dual
+  union all
+  select 111 orden, '  EMPRESA RELACIONADAS' glosa, 'REC_MREVEMPRELACION' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 112 orden, '  ENTRADAS' glosa, 'REC_MREVENTRADAS' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 113 orden, '  NOVIOS W.PLANNER' glosa, 'REC_MREVWPLANNER' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 114 orden, '  DEV. TDE NOVIOS' glosa, 'REC_MREVDEVTDENOV' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 115 orden, '  ELIM. TDE NOVIOS' glosa, 'REC_MREVELITDENOV' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 116 orden, '  PATENTES' glosa, 'REC_MREVPATENTES' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 117 orden, '  SERVICIOS' glosa, 'REC_MREVSERVICIOS' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 118 orden, '  DONACIONES POR VUELTO' glosa, 'REC_MREVDONACVUELTO' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 119 orden, 'CANJE DE PUNTOS' glosa, 'REC_MCANJEPUNTOS' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select 120 orden, 'REVERSA CANJE PUNTOS' glosa, 'REC_MREVCANJEPUNTOS' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select 121 orden, 'CAJ. PUNTOS MAS $$$' glosa, 'REC_MCANJEPUNTOSPESOS' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select 122 orden, 'REV. PUNTOS  MAS $$$' glosa, 'REC_MREVCANJEPUNTOSPESOS' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select 124 orden, 'VALIDACION ZZZ' glosa, 'REC_MDIFERENCIAZ' cmp, 1 pop_up, 5 validador, '+' signo from dual
+  union all
+  select 126 orden, '  REC. TERCERO LINIO' glosa, 'REC_RECTERCEROLINIO' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select 127 orden, '  REC. TERCERO ECOMPAY' glosa, 'REC_ECOM' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select 128 orden, '  DEV. TERCERO LINIO' glosa, 'REC_DEVRECTERCEROLINIO' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select 129 orden, '  REC. TERCERO CONNECT' glosa, 'REC_MRECTERCEROCONNECT' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select 130 orden, 'CHEQUES FALABELLA' glosa, 'REC_MCHKFALA' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select 131 orden, 'QUICKPAYCMR' glosa, 'REC_MQUICKPAYCMR' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select 132 orden, 'QUICKPAYDEBITO' glosa, 'REC_MQUICKPAYBCO' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select 133 orden, 'TICKET REGALO NOVIOS' glosa, 'REC_MTICKETREGNOV' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 134 orden, 'REV T. REGALO NOVIOS' glosa, 'REC_MREVTICKETREGNOV' cmp, 0 pop_up, 3 validador, '+' signo from dual
+  union all
+  select 135 orden, 'AJUSTE LEY 20956' glosa, 'REC_MTOTALPESO' cmp, 0 pop_up, 0 validador, '+' signo from dual
+  union all
+  select 136 orden, 'FPAY' glosa, 'REC_FPAY' cmp, 0 pop_up, 7 validador, '+' signo from dual
+  union all
+  select 137 orden, null glosa, null cmp, 1 pop_up, 0 validador, '+' signo from dual
+)
+select 'FALTA en la base (esta en produccion)' problema, p.orden, p.glosa, p.cmp, p.pop_up, p.validador, p.signo
+  from (select orden, glosa, cmp, pop_up, validador, signo from prod
+        minus
+        select vta_order_z, rtrim(vtaglosa_z), upper(trim(vta_cmp_asoc)), nvl(vta_pop_up, 0),
+               nvl(vta_validadorzzz, 0), vta_signo
+          from vta_paint_z where vta_localiz = 'CHI') p
+union all
+select 'SOBRA en la base (no esta en produccion)', b.orden, b.glosa, b.cmp, b.pop_up, b.validador, b.signo
+  from (select vta_order_z orden, rtrim(vtaglosa_z) glosa, upper(trim(vta_cmp_asoc)) cmp,
+               nvl(vta_pop_up, 0) pop_up, nvl(vta_validadorzzz, 0) validador, vta_signo signo
+          from vta_paint_z where vta_localiz = 'CHI'
+        minus
+        select orden, glosa, cmp, pop_up, validador, signo from prod) b
+ order by 2, 1;
+
+prompt === 12. Filas fijas de Form19 que no calzan (esperado: 0 filas) ===
+with f19 as (
+  select   2 fila, 'VTA_MONTOBOL' esperado from dual
+  union all
+  select   3 fila, 'VTA_MONTONCR' esperado from dual
+  union all
+  select   4 fila, 'VTA_MONTOFAC' esperado from dual
+  union all
+  select   5 fila, 'VTA_MONTONDB' esperado from dual
+  union all
+  select   6 fila, 'REC_MTOTALGUIA' esperado from dual
+  union all
+  select   7 fila, 'VTA_TOTALVTA' esperado from dual
+  union all
+  select  13 fila, 'REC_MTARJ' esperado from dual
+  union all
+  select  14 fila, 'REC_MTRANSBANK' esperado from dual
+  union all
+  select  15 fila, 'REC_MAEXPRESS' esperado from dual
+  union all
+  select  24 fila, 'REC_MTICKETRESTAURANT' esperado from dual
+  union all
+  select  25 fila, 'REC_MTICKETEDENRED' esperado from dual
+  union all
+  select  26 fila, 'REC_MTICKETSODEXO' esperado from dual
+  union all
+  select  43 fila, 'REC_MTOTATRF' esperado from dual
+  union all
+  select  44 fila, 'REC_MATRFEFEC' esperado from dual
+  union all
+  select  45 fila, 'REC_MATRFCHK' esperado from dual
+  union all
+  select  46 fila, 'REC_MATRFCMR' esperado from dual
+  union all
+  select  47 fila, 'REC_MATRFCRE' esperado from dual
+  union all
+  select  48 fila, 'REC_MATRFDEB' esperado from dual
+  union all
+  select  49 fila, 'REC_MTOTALREVTRF' esperado from dual
+  union all
+  select  50 fila, 'REC_MREVATRFEFEC' esperado from dual
+  union all
+  select  51 fila, 'REC_MREVATRFCMR' esperado from dual
+  union all
+  select  52 fila, 'REC_MREVATRFCHK' esperado from dual
+  union all
+  select  58 fila, 'REC_PAGOKIOSCO' esperado from dual
+  union all
+  select  59 fila, 'REC_REVPAGOKIOSCO' esperado from dual
+  union all
+  select  62 fila, 'REC_MRECAUDACIONES' esperado from dual
+  union all
+  select  63 fila, 'REC_MEMPRELACION' esperado from dual
+  union all
+  select  64 fila, 'REC_MENTRADAS' esperado from dual
+  union all
+  select  65 fila, 'REC_MTELEFONIA' esperado from dual
+  union all
+  select  66 fila, 'REC_MMOVISTAR' esperado from dual
+  union all
+  select  67 fila, 'REC_MENTEL' esperado from dual
+  union all
+  select  68 fila, 'REC_MCLARO' esperado from dual
+  union all
+  select  69 fila, 'REC_MBLUETEL' esperado from dual
+  union all
+  select  70 fila, 'REC_MWPLANNER' esperado from dual
+  union all
+  select  71 fila, 'REC_MDEVTDENOVIOS' esperado from dual
+  union all
+  select  72 fila, 'REC_MPATENTES' esperado from dual
+  union all
+  select  73 fila, 'REC_MSERVICIOS' esperado from dual
+  union all
+  select  74 fila, 'REC_MDONACIONESVUELTO' esperado from dual
+  union all
+  select  75 fila, 'REC_MREVRECAUDACION' esperado from dual
+  union all
+  select  76 fila, 'REC_MREVEMPRELACION' esperado from dual
+  union all
+  select  77 fila, 'REC_MREVENTRADAS' esperado from dual
+  union all
+  select  78 fila, 'REC_MREVWPLANNER' esperado from dual
+  union all
+  select  79 fila, 'REC_MREVDEVTDENOV' esperado from dual
+  union all
+  select  80 fila, 'REC_MREVELITDENOV' esperado from dual
+  union all
+  select  81 fila, 'REC_MREVPATENTES' esperado from dual
+  union all
+  select  82 fila, 'REC_MREVSERVICIOS' esperado from dual
+  union all
+  select  83 fila, 'REC_MREVDONACVUELTO' esperado from dual
+  union all
+  select  96 fila, 'REC_MTICKETREGNOV' esperado from dual
+  union all
+  select  97 fila, 'REC_MREVTICKETREGNOV' esperado from dual
+)
+select f.fila, f.esperado, z.vta_cmp_asoc encontrado
+  from f19 f,
+       (select row_number() over (order by vta_order_z) fila, vta_cmp_asoc
+          from vta_paint_z where vta_localiz = 'CHI') z
+ where z.fila (+) = f.fila
+   and nvl(upper(trim(z.vta_cmp_asoc)), '-') <> f.esperado
+ order by f.fila;

@@ -54,7 +54,7 @@ det_vendedor  number,
 det_cont_repo number,
 det_tipo_carga varchar2(20),
 -- <conceptos de Chile: una columna por vta_cmp_asoc con pop_up=0, en el orden vta_order_z>,
-det_total     number,          -- BOLETAS + N.CREDITO + FACTURA (vta_totalvta)
+det_total     number,          -- v2: BOLETAS + N.CREDITO + FACTURA + N.DEBITO + GUIAS (vta_totalvta)
 det_estado    varchar2(10) not null,
 det_fechahora date default sysdate not null,
 constraint PK_VTA_CARGA_Z_DET primary key (det_carga, det_linea)
@@ -215,6 +215,11 @@ end PKG_F8_GRABA_MASIVA_Z;
 
 ## 5. Cuadratura de Chile (rechazo por descuadre)
 
+> **Implementado (v2 (15-12-2026)):** las 7 fórmulas son las del `VTA_PAINT_Z` CHI de **producción** (todas
+> con signo `+`), fijas en `fn_diferencia_det` (Buscar) y `fn_diferencia_z` (Cargar), sin
+> `REC_MDIFERENCIAZ` (es el resultado). Grupos en `../sql/FCDVT-1/FORMATO_CARGA_Z_CHI.md` §3.
+> MODIFICAR se cuadra solo en Cargar (`ORA-20013`).
+
 Chile no valida "suma de Y"; valida la **diferencia interna del Z** con las fórmulas de
 `VTA_PAINT_Z`. AS-IS en `Módulo1.bas:4105` (`FuncMontoValidaZZZ`): 7 fórmulas `FuncValidaZZZ(1..7)`
 sobre `LIBVTA`+`ZZZ`, resultado `x7 − x6 − x5 − x4 − x3 − x2 − x1` (`:4152`), guardado en
@@ -239,6 +244,16 @@ calcular, marca el grupo ERROR.
 ---
 
 ## 6. Reglas de grabado columna a columna (Chile)
+
+> **Implementado (v2 (15-12-2026)), distinto de la propuesta de abajo en:**
+> - `vta_totalvta` = BOLETAS + N.CREDITO + FACTURA + N.DEBITO + GUIAS (fila 7 de Form19);
+> - `vta_recaudacion` = `REC_PAGOKIOSCO` + `REC_MTICKETREGNOV` y `vta_revrecauda` = `REC_REVPAGOKIOSCO`
+>   + `REC_MREVTICKETREGNOV` (decisión del usuario: igual que `Form19`, filas 58 + 96 y 59 + 97 del
+>   `VTA_PAINT_Z` de producción);
+> - `VTA_ZZZ` recibe los 80 conceptos `REC_*` y los totales de Form19: `REC_MTARJ`,
+>   `REC_MTICKETRESTAURANT`, `REC_MTOTATRF`, `REC_MTOTALREVTRF`, `REC_MTELEFONIA`,
+>   `REC_MRECAUDACIONES` = `REC_MTOTRECAUDA` y `REC_MREVRECAUDACION` = `REC_MTOTREVRECAUDA`
+>   (`REC_MEFECTIVO` y `REC_MGIFTPERCORP` los calcula el trigger `TRG_VTA_ZZZ_I`).
 
 Replican `Form19` (AS-IS en `02` §1.8-1.11). Los índices de grilla (58, 96, 97…) **no** se usan: se
 calculan por `vta_cmp_asoc`/`vta_pop_up`.

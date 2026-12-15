@@ -7,7 +7,10 @@ el test.
 
 - **Archivo:** `carga_masiva_Z_CHI_24-11-2026.csv` — local **9001**, fecha **24-11-2026**,
   3 terminales, 3 filas (una Z por terminal).
-- **Formato:** 101 columnas (9 de identificación + 92 conceptos), separador `;`, ASCII, CRLF.
+- **Formato (v2, 15-12-2026):** 93 columnas (9 de identificación + 84 conceptos del `VTA_PAINT_Z`
+  CHI de producción), separador `;`, ASCII, CRLF. Mismos montos que la v1 (101 columnas, en
+  `../anterior_2026-12-15/demo_presentacion/`). `carga_masiva_Z_CHI_21-11-2026.csv` (18 filas, 3 locales)
+  también se pasó al formato nuevo.
   Encabezado = `PKG_F8_CARGA_MASIVA_Z.c_encabezado` (idéntico al de las demás pruebas).
 - **Validación (distinta a Tottus):** la cuadratura de las 7 fórmulas de `vta_validadorzzz`
   (`diferencia = x7 − x6 − x5 − x4 − x3 − x2 − x1`). Un grupo con `diferencia ≠ 0` queda ERROR.
@@ -35,9 +38,9 @@ y se puede repetir o limpiar sin problema.
 
 1. Confirmar en test que el **local 9001** y los **terminales 1, 10 y 12** están vigentes al
    24-11-2026 y sin `vta_termstat` en estado 1/2 de ese día (`../00_prechecks.sql` sección 9).
-2. **Paso previo obligatorio en test:** `../00_homologa_paint_z.sql` ejecutado (corrige el concepto
-   duplicado de `VTA_PAINT_Z` CHI). En desarrollo además `../00_homologa_zzz.sql` (columna `REC_APP`).
-3. `INSTALAR.sql` y `01_menu_ingreso_masivo_z.sql` ejecutados; exe nuevo compilado (permiso 462).
+2. **Paso previo obligatorio en test:** `../traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` ejecutado
+   (`VTA_PAINT_Z` CHI igual a producción y packages v2).
+3. `01_menu_ingreso_masivo_z.sql` ejecutado; exe con `Form174` compilado (permiso 462).
 
 ## Cómo mostrarlo
 
@@ -49,7 +52,8 @@ y se puede repetir o limpiar sin problema.
 
 ## Regenerar o cambiar local / fecha / montos
 
-`arma_demo.ps1` genera el CSV y valida 101 campos por línea y la cuadratura antes de escribirlo:
+`arma_demo.ps1` genera el CSV y valida 93 campos por línea y la cuadratura (grupos x1 y x7 de
+producción) antes de escribirlo:
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File .\arma_demo.ps1

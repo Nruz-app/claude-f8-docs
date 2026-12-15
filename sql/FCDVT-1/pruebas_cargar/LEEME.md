@@ -3,10 +3,13 @@
 CSV listos para **Buscar** y **Cargar** en `Form174` ("Ingreso Z Masivo", submenú `INGZMA` del botón Z),
 el equivalente para Chile de `sql/FCDVT-10/pruebas_cargar/`.
 
-- **Formato:** el de `../FORMATO_CARGA_Z_CHI.md`: **101 columnas** (9 de identificación + 92 conceptos),
-  separador `;`, ASCII y CRLF. Sin `NRO_Y` ni `TIPO` (Chile es solo Z).
+- **Formato (v2, 15-12-2026):** el de `../FORMATO_CARGA_Z_CHI.md`: **93 columnas** (9 de identificación +
+  84 conceptos del `VTA_PAINT_Z` CHI de producción), separador `;`, ASCII y CRLF. Sin `NRO_Y` ni `TIPO`
+  (Chile es solo Z). Los montos de cada caso son los mismos de la v1 (101 columnas, en
+  `../anterior_2026-12-15/pruebas_cargar/`); solo cambió el formato.
 - **Encabezado:** fijo = `PKG_F8_CARGA_MASIVA_Z.c_encabezado` (idéntico a `encabezado.txt`).
-  `paint_z_chi.csv` es el `VTA_PAINT_Z` completo de CHI (110 filas), solo como referencia de glosas.
+  `paint_z_chi.csv` es el `VTA_PAINT_Z` CHI de **producción** (100 filas, `FILA` = `vta_order_z`); de ahí
+  salen las glosas y los grupos de la cuadratura.
 - **Datos:** local **9001**, fecha **21-11-2026** (sin Z previas en test; cualquier terminal está libre).
   Terminales: T1, T2, T10, T12, T19, T20, T21, T40, T100, T501.
 - **Cuadratura:** las 7 fórmulas de `vta_validadorzzz` (`diferencia = x7 − x6 − x5 − x4 − x3 − x2 − x1`).
@@ -15,7 +18,8 @@ el equivalente para Chile de `sql/FCDVT-10/pruebas_cargar/`.
 
 ## Antes de empezar
 
-1. `INSTALAR.sql` ejecutado en test: `PKG_F8_CARGA_MASIVA_Z` y `PKG_F8_GRABA_MASIVA_Z` en **VALID**.
+1. `../traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` ejecutado en test (o `INSTALAR.sql` en una base
+   nueva): `PKG_F8_CARGA_MASIVA_Z` y `PKG_F8_GRABA_MASIVA_Z` en **VALID** y `VTA_PAINT_Z` CHI = producción.
 2. Exe compilado con `Form174`, `Form175` y `MDIForm1` de FCDVT-1 (permiso 462).
 3. `01_menu_ingreso_masivo_z.sql` ejecutado y un usuario de Chile con el permiso 462.
 4. Entrar a F8 con el usuario de Chile (local 9001) y la fecha del archivo.
@@ -33,7 +37,7 @@ en una fila abre `Form175` con el log del grupo.
 | 3 | `s03_mixto.csv` | T12, T19, T20, T100 | — | Buscar: 1 CARGADO y 3 ERROR; Cargar: 1 GRABADO |
 | 4 | `s04_reemplazo_v1.csv` | T21 | — | 1 GRABADO |
 | 5 | `s05_reemplazo_v2.csv` | T21 | `s04` | 1 GRABADO, reemplaza lo de `s04` |
-| 6 | `s06_modificar.csv` | T1 | `s01` | 1 GRABADO (MODIFICAR: 890.000 → 950.000) |
+| 6 | `s06_modificar.csv` | T1 | `s01` | Buscar: CARGADO "MODIFICAR: la cuadratura se valida al Cargar"; Cargar: 1 GRABADO (890.000 → 950.000) |
 | 7 | `s07_modificar_inexistente.csv` | T501 | — | 1 grupo ERROR ("La Z no existe; no se puede MODIFICAR") |
 | 8 | `s08_descuadre.csv` | T40 | — | 1 grupo ERROR ("Z descuadrada: diferencia -1000") |
 | 9 | `s09_errores.csv` | T20, T19, T12 | — | 3 filas ERROR (FECHA inválida, TIPO_CARGA inválido, monto no numérico) |
@@ -67,6 +71,8 @@ Dos Z cuadradas (890.000 y 1.250.000). **Cargar:** 2 grupos GRABADOS.
 
 ### s06_modificar.csv — MODIFICAR (T1, requiere s01)
 `TIPO_CARGA = MODIFICAR`, identificación vacía, `VTA_MONTOBOL = REC_MEFECTIVOPOS = 950.000`.
+- **Buscar:** `CARGADO`, "MODIFICAR: la cuadratura se valida al Cargar" (v2; con la v1 la fila quedaba
+  en ERROR porque exigía la identificación).
 - **Cargar:** "Modificado: Z (solo montos informados)". La Z de T1 pasa de 890.000 a 950.000; la
   identificación (hora, secuencia, boleta, vendedor, contador) se conserva.
 
@@ -90,7 +96,8 @@ DML a mano, por partes (`v_parte`):
 
 ## Verificar en la base
 
-`../06_pruebas.sql` (solo lectura; completar fecha `21-11-2026` y local `9001`). Para el detalle de una
+`../06_pruebas.sql` (solo lectura; completar el número de carga, la fecha `21-11-2026` y el local `9001`
+en el bloque `EDITAR`; §8 y §9 revisan los totales de ZZZ y la recaudación). Para el detalle de una
 carga, `Form175` (clic en la fila de la grilla).
 
 ## Limpieza
@@ -110,15 +117,15 @@ py arma_csv.py --local 9001 --fecha 21-11-2026
 ```
 
 Si se cambia el local o la fecha, antes confirmar que los terminales estén libres (`../00_prechecks.sql`
-sección 9). Si Chile agrega un concepto, hay que sumarlo a `02`, `03`, `04` y `04c` y volver a correr el
-generador: Buscar compara el encabezado completo.
+sección 9). Si Chile agrega un concepto en producción, hay que sumarlo a `02`, `03`, `04` y `04c`, actualizar
+`paint_z_chi.csv` y `encabezado.txt` y volver a correr el generador: Buscar compara el encabezado completo.
 
 ## Archivos
 
 | Archivo | Qué es |
 |---|---|
-| `encabezado.txt` | Encabezado de 101 columnas (= `c_encabezado`) |
-| `paint_z_chi.csv` | `VTA_PAINT_Z` de CHI en orden `vta_order_z` (110 filas) |
+| `encabezado.txt` | Encabezado de 93 columnas (= `c_encabezado`) |
+| `paint_z_chi.csv` | `VTA_PAINT_Z` CHI de producción en orden `vta_order_z` (100 filas) |
 | `s01_ok.csv` | Un terminal-día correcto |
 | `s02_dos_terminales.csv` | Dos terminal-día correctos |
 | `s03_mixto.csv` | Un grupo correcto y tres con error esperado |
