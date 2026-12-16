@@ -6,6 +6,9 @@
 --      y terminales de prueba antes de instalar.
 -- v2 xintec-nruz 15-12-2026: secciones 11 y 12 (guardas: VTA_PAINT_Z CHI
 --   igual a produccion y filas fijas de Form19).
+-- v2.1 xintec-nruz 16-12-2026: secciones 13 a 15 (enfoque produccion: columnas que
+--   usa la carga, NOT NULL sin default y columnas de VTA_ZZZ que no estan
+--   en produccion). Correr tambien en PRODUCCION antes de instalar.
 -- =====================================================================
 set linesize 250 pagesize 1000 feedback on
 
@@ -394,3 +397,833 @@ select f.fila, f.esperado, z.vta_cmp_asoc encontrado
  where z.fila (+) = f.fila
    and nvl(upper(trim(z.vta_cmp_asoc)), '-') <> f.esperado
  order by f.fila;
+
+prompt === 13. Columnas que usa la carga y faltan en este ambiente (esperado: 0 filas) ===
+with req as (
+  select 'VTA_ZZZ' tabla, 'REC_TECHKEY' columna from dual
+  union all
+  select 'VTA_ZZZ', 'REC_FECHAPROCESO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTALGUIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MEFECTIVOPOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCHKDIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCHKFECHA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRANSBANK' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MAEXPRESS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MSODIMAC' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECTERCERO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTREGALO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTCONVENIO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MGIFTGEXT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTFACXCOB' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETEDENRED' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETSODEXO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MGUIACANJEPUNTOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDOTACIONES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRETIROS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATESORAMIENTO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MABONOCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTSIF' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTEMPRESA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MAVANCECMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECAUDACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRANSFERENCIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVERSATRANS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRETIROTRANS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRANSFERENCIAINT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVERSATRANSINT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRETIROTRANSINT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFEFEC' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFCHK' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFCRE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFDEB' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVATRFEFEC' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVATRFCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVATRFCHK' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTMISCELANEO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MABONOTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVABONOTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRASPASOTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_PAGOKIOSCO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_REVPAGOKIOSCO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MSELLOSVRD' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MEMPRELACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MENTRADAS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MMOVISTAR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MENTEL' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCLARO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MBLUETEL' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MWPLANNER' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDEVTDENOVIOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MPATENTES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MSERVICIOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDONACIONESVUELTO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVEMPRELACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVENTRADAS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVWPLANNER' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVDEVTDENOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVELITDENOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVPATENTES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVSERVICIOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVDONACVUELTO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCANJEPUNTOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVCANJEPUNTOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCANJEPUNTOSPESOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVCANJEPUNTOSPESOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_RECTERCEROLINIO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_ECOM' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_DEVRECTERCEROLINIO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECTERCEROCONNECT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCHKFALA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MQUICKPAYCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MQUICKPAYBCO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETREGNOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVTICKETREGNOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTALPESO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_FPAY' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTARJ' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETRESTAURANT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTATRF' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTALREVTRF' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTELEFONIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECAUDACIONES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTRECAUDA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVRECAUDACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTREVRECAUDA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDIFERENCIAZ' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MPREPCLARO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MEFECTIVO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MGIFTPERCORP' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_FECHA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_LOCAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TERMINAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TIPOREG' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_SECUENCIA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_FECHA_VENTA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTOBOL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTOFAC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTONCR' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TOTALVTA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NUMBOL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NUMFAC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NUMNCR' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONBOL_IVA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONBOL_AD' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONBOL_EX' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONIVA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONADIC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_BOLINICIAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_BOLFINAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_CANTBOL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NROLLO' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_CREPO_INICIAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_CREPO_FINAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_ESTADO' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TIPOF8' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_SECUENCIA_SRX' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_HORA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_VENDEDOR' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TECHKEY' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MMONTOBOLPER' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MMONTOTKRUC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MMONTONDB' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MNETOTKT' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_RECAUDACION' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_REVRECAUDA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTONDB' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTOGUIA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TRASPASADO_POR' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_LOCAL' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_TERMINAL' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_FECHA' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_ESTADO' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_NOTAS' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_CERRADOPOR' from dual
+  union all
+  select 'VTA_ESTATUS', 'VTA_STFECHA' from dual
+  union all
+  select 'VTA_ESTATUS', 'VTA_STLOCAL' from dual
+  union all
+  select 'VTA_ESTATUS', 'VTA_STRECAUDA' from dual
+  union all
+  select 'VTA_TERMINALES', 'TER_LOCAL' from dual
+  union all
+  select 'VTA_TERMINALES', 'TER_TERMINAL' from dual
+  union all
+  select 'VTA_TERMINALES', 'TER_FECHABAJA' from dual
+)
+select r.tabla, r.columna
+  from req r
+ where not exists (select 1 from user_tab_columns c
+                    where c.table_name = r.tabla and c.column_name = r.columna)
+ order by r.tabla, r.columna;
+
+prompt === 14. NOT NULL sin default que la carga no escribe en VTA_ZZZ / VTA_LIBVTA (esperado: 0 filas; si hay, ORA-01400 al Cargar) ===
+with req as (
+  select 'VTA_ZZZ' tabla, 'REC_TECHKEY' columna from dual
+  union all
+  select 'VTA_ZZZ', 'REC_FECHAPROCESO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTALGUIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MEFECTIVOPOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCHKDIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCHKFECHA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRANSBANK' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MAEXPRESS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MSODIMAC' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECTERCERO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTREGALO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTCONVENIO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MGIFTGEXT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTFACXCOB' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETEDENRED' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETSODEXO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MGUIACANJEPUNTOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDOTACIONES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRETIROS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATESORAMIENTO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MABONOCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTSIF' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTEMPRESA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MAVANCECMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECAUDACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRANSFERENCIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVERSATRANS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRETIROTRANS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRANSFERENCIAINT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVERSATRANSINT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRETIROTRANSINT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFEFEC' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFCHK' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFCRE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MATRFDEB' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVATRFEFEC' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVATRFCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVATRFCHK' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTMISCELANEO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MABONOTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVABONOTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTRASPASOTDE' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_PAGOKIOSCO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_REVPAGOKIOSCO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MSELLOSVRD' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MEMPRELACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MENTRADAS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MMOVISTAR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MENTEL' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCLARO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MBLUETEL' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MWPLANNER' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDEVTDENOVIOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MPATENTES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MSERVICIOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDONACIONESVUELTO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVEMPRELACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVENTRADAS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVWPLANNER' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVDEVTDENOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVELITDENOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVPATENTES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVSERVICIOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVDONACVUELTO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCANJEPUNTOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVCANJEPUNTOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCANJEPUNTOSPESOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVCANJEPUNTOSPESOS' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_RECTERCEROLINIO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_ECOM' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_DEVRECTERCEROLINIO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECTERCEROCONNECT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MCHKFALA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MQUICKPAYCMR' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MQUICKPAYBCO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETREGNOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVTICKETREGNOV' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTALPESO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_FPAY' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTARJ' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTICKETRESTAURANT' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTATRF' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTALREVTRF' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTELEFONIA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MRECAUDACIONES' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTRECAUDA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MREVRECAUDACION' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MTOTREVRECAUDA' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MDIFERENCIAZ' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MPREPCLARO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MEFECTIVO' from dual
+  union all
+  select 'VTA_ZZZ', 'REC_MGIFTPERCORP' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_FECHA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_LOCAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TERMINAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TIPOREG' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_SECUENCIA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_FECHA_VENTA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTOBOL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTOFAC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTONCR' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TOTALVTA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NUMBOL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NUMFAC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NUMNCR' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONBOL_IVA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONBOL_AD' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONBOL_EX' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONIVA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONADIC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_BOLINICIAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_BOLFINAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_CANTBOL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_NROLLO' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_CREPO_INICIAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_CREPO_FINAL' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_ESTADO' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TIPOF8' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_SECUENCIA_SRX' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_HORA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_VENDEDOR' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TECHKEY' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MMONTOBOLPER' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MMONTOTKRUC' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MMONTONDB' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MNETOTKT' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_RECAUDACION' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_REVRECAUDA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTONDB' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_MONTOGUIA' from dual
+  union all
+  select 'VTA_LIBVTA', 'VTA_TRASPASADO_POR' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_LOCAL' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_TERMINAL' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_FECHA' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_ESTADO' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_NOTAS' from dual
+  union all
+  select 'VTA_TERMSTAT', 'TER_CERRADOPOR' from dual
+  union all
+  select 'VTA_ESTATUS', 'VTA_STFECHA' from dual
+  union all
+  select 'VTA_ESTATUS', 'VTA_STLOCAL' from dual
+  union all
+  select 'VTA_ESTATUS', 'VTA_STRECAUDA' from dual
+  union all
+  select 'VTA_TERMINALES', 'TER_LOCAL' from dual
+  union all
+  select 'VTA_TERMINALES', 'TER_TERMINAL' from dual
+  union all
+  select 'VTA_TERMINALES', 'TER_FECHABAJA' from dual
+)
+select c.table_name, c.column_name, c.data_type
+  from user_tab_columns c
+ where c.table_name in ('VTA_ZZZ', 'VTA_LIBVTA')
+   and c.nullable = 'N'
+   and c.default_length is null
+   and not exists (select 1 from req r where r.tabla = c.table_name and r.columna = c.column_name)
+ order by c.table_name, c.column_id;
+
+prompt === 15. Columnas de VTA_ZZZ que no estan en produccion (produccion: 0 filas; test: 9, se ignoran) ===
+with prod as (
+  select 'REC_TECHKEY' columna from dual
+  union all
+  select 'REC_MEFECTIVO' from dual
+  union all
+  select 'REC_MCHKDIA' from dual
+  union all
+  select 'REC_MCHKFECHA' from dual
+  union all
+  select 'REC_MTRANSBANK' from dual
+  union all
+  select 'REC_MAEXPRESS' from dual
+  union all
+  select 'REC_MCMR' from dual
+  union all
+  select 'REC_MCHKFALA' from dual
+  union all
+  select 'REC_MTREGALO' from dual
+  union all
+  select 'REC_MDOTACIONES' from dual
+  union all
+  select 'REC_MRETIROS' from dual
+  union all
+  select 'REC_MABONOCMR' from dual
+  union all
+  select 'REC_MAVANCECMR' from dual
+  union all
+  select 'REC_MATRFEFEC' from dual
+  union all
+  select 'REC_MATRFCHK' from dual
+  union all
+  select 'REC_MATRFCMR' from dual
+  union all
+  select 'REC_MTOTATRF' from dual
+  union all
+  select 'REC_MRECAUDACION' from dual
+  union all
+  select 'REC_MSELLOSVRD' from dual
+  union all
+  select 'REC_MTRANSFERENCIA' from dual
+  union all
+  select 'REC_MREVERSATRANS' from dual
+  union all
+  select 'REC_MRETIROTRANS' from dual
+  union all
+  select 'REC_MTOTRECAUDA' from dual
+  union all
+  select 'REC_MTOTREVRECAUDA' from dual
+  union all
+  select 'REC_MRECAUDAEFEC' from dual
+  union all
+  select 'REC_MTOTCONVENIO' from dual
+  union all
+  select 'REC_MTOTFACXCOB' from dual
+  union all
+  select 'REC_FECHAPROCESO' from dual
+  union all
+  select 'REC_MTOTSUPERAVANCE' from dual
+  union all
+  select 'REC_MTOTPAGOBANCO' from dual
+  union all
+  select 'REC_MTOTMISCELANEO' from dual
+  union all
+  select 'REC_MTOTSIF' from dual
+  union all
+  select 'REC_MTOTEMPRESA' from dual
+  union all
+  select 'REC_MCANJEPUNTOS' from dual
+  union all
+  select 'REC_MREVCANJEPUNTOS' from dual
+  union all
+  select 'REC_MTDE' from dual
+  union all
+  select 'REC_MABONOTDE' from dual
+  union all
+  select 'REC_MTRASPASOTDE' from dual
+  union all
+  select 'REC_MINTERESES' from dual
+  union all
+  select 'REC_MSODIMAC' from dual
+  union all
+  select 'REC_MTARJ' from dual
+  union all
+  select 'REC_MRETIROTRANSCMP' from dual
+  union all
+  select 'REC_MPRESTO' from dual
+  union all
+  select 'REC_MTRASPASOTDECMP' from dual
+  union all
+  select 'REC_MATESORAMIENTO' from dual
+  union all
+  select 'REC_MPREPMOVISTAR' from dual
+  union all
+  select 'REC_MATRFDEB' from dual
+  union all
+  select 'REC_MATRFCRE' from dual
+  union all
+  select 'REC_MREVABONOTDE' from dual
+  union all
+  select 'REC_MREVATRFEFEC' from dual
+  union all
+  select 'REC_MREVATRFCHK' from dual
+  union all
+  select 'REC_MREVATRFCMR' from dual
+  union all
+  select 'REC_MTRANSFERENCIAINT' from dual
+  union all
+  select 'REC_MREVERSATRANSINT' from dual
+  union all
+  select 'REC_MRETIROTRANSINT' from dual
+  union all
+  select 'REC_MCANJEPUNTOSPESOS' from dual
+  union all
+  select 'REC_MREVCANJEPUNTOSPESOS' from dual
+  union all
+  select 'REC_MPREPENTEL' from dual
+  union all
+  select 'REC_MPREPCLARO' from dual
+  union all
+  select 'REC_NVERSION' from dual
+  union all
+  select 'REC_MGIFTGEXT' from dual
+  union all
+  select 'REC_MTOTALREVTRF' from dual
+  union all
+  select 'REC_MEFECTIVOPOS' from dual
+  union all
+  select 'REC_MNDEBITO' from dual
+  union all
+  select 'REC_MRECAUDACIONES' from dual
+  union all
+  select 'REC_MEMPRELACION' from dual
+  union all
+  select 'REC_MENTRADAS' from dual
+  union all
+  select 'REC_MTELEFONIA' from dual
+  union all
+  select 'REC_MMOVISTAR' from dual
+  union all
+  select 'REC_MENTEL' from dual
+  union all
+  select 'REC_MCLARO' from dual
+  union all
+  select 'REC_MBLUETEL' from dual
+  union all
+  select 'REC_MWPLANNER' from dual
+  union all
+  select 'REC_MDEVTDENOVIOS' from dual
+  union all
+  select 'REC_MELIMTDENOVIOS' from dual
+  union all
+  select 'REC_MPATENTES' from dual
+  union all
+  select 'REC_MSERVICIOS' from dual
+  union all
+  select 'REC_MDONACIONESVUELTO' from dual
+  union all
+  select 'REC_MREVRECAUDACION' from dual
+  union all
+  select 'REC_MREVEMPRELACION' from dual
+  union all
+  select 'REC_MREVENTRADAS' from dual
+  union all
+  select 'REC_MREVWPLANNER' from dual
+  union all
+  select 'REC_MREVDEVTDENOV' from dual
+  union all
+  select 'REC_MREVELITDENOV' from dual
+  union all
+  select 'REC_MREVPATENTES' from dual
+  union all
+  select 'REC_MREVSERVICIOS' from dual
+  union all
+  select 'REC_MREVDONACVUELTO' from dual
+  union all
+  select 'REC_MDIFERENCIAZ' from dual
+  union all
+  select 'REC_MGIFTPERCORP' from dual
+  union all
+  select 'REC_MTOTALGUIA' from dual
+  union all
+  select 'REC_MTICKETRESTAURANT' from dual
+  union all
+  select 'REC_MTICKETEDENRED' from dual
+  union all
+  select 'REC_MTICKETSODEXO' from dual
+  union all
+  select 'REC_MGUIACANJEPUNTOS' from dual
+  union all
+  select 'REC_MRECARGATEL' from dual
+  union all
+  select 'REC_MRECARGATV' from dual
+  union all
+  select 'REC_MRECTERCERO' from dual
+  union all
+  select 'REC_MQUICKPAYCMR' from dual
+  union all
+  select 'REC_MQUICKPAYBCO' from dual
+  union all
+  select 'REC_MREVTICKETREGNOV' from dual
+  union all
+  select 'REC_MTICKETREGNOV' from dual
+  union all
+  select 'REC_MTOTALPESO' from dual
+  union all
+  select 'REC_RECTERCEROLINIO' from dual
+  union all
+  select 'REC_DEVRECTERCEROLINIO' from dual
+  union all
+  select 'REC_SUMRECTERCEROLINIO' from dual
+  union all
+  select 'REC_FPAY' from dual
+  union all
+  select 'REC_ECOM' from dual
+  union all
+  select 'REC_MRECTERCEROCONNECT' from dual
+  union all
+  select 'REC_PAGOKIOSCO' from dual
+  union all
+  select 'REC_REVPAGOKIOSCO' from dual
+)
+select c.column_id, c.column_name
+  from user_tab_columns c
+ where c.table_name = 'VTA_ZZZ'
+   and not exists (select 1 from prod p where p.columna = c.column_name)
+ order by c.column_id;

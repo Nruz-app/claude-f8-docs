@@ -109,6 +109,7 @@ Regla de lectura: **`02` y `03` son hechos verificados**; todo lo que en `04`/`0
 | 23-11-2026 | v1 de los scripts (`../sql/FCDVT-1/`): CSV de 101 columnas (9 + 92 conceptos) armado con el `VTA_PAINT_Z` CHI de **test** |
 | 24-11 a 01-12-2026 | Sesiones de prueba en test con la v1 (`prueba_2026_11_23`, `prueba_2026_11_24`, `prueba_2026_12_01`) |
 | 15-12-2026 | **v2**: el usuario entrega el `VTA_PAINT_Z` CHI de producción (`vta_paint_z_PROD_CHI_2026-12-15.csv`) y el error 13 de `Form19` en test. La v1 queda en `../sql/FCDVT-1/anterior_2026-12-15/` |
+| 16-12-2026 | El usuario ejecuta en test `00_homologa_paint_z.sql` y entrega las columnas de `VTA_ZZZ` de test y producción (`VTA_ZZZ_columnas_TEST_PROD_2026-12-16.txt`). **v2.1 enfocada en producción** (§5.3). Lo anterior queda en `../sql/FCDVT-1/anterior_2026-12-16/` |
 
 ### 5.1 Diagnóstico del 15-12-2026
 
@@ -142,8 +143,33 @@ Además (para replicar Form19): `vta_totalvta` = BOLETAS + N.CREDITO + FACTURA +
 carga graba los totales de Form19 en `VTA_ZZZ`; MODIFICAR no exige la identificación, deja sin cambio
 los montos vacíos y se cuadra en Cargar (`ORA-20013`).
 
-### 5.3 Pendiente
+### 5.3 v2.1 (16-12-2026): `VTA_ZZZ` de test ≠ producción
+
+- En el txt, los nombres de producción vienen cortados en 2 caracteres (`C_TECHKEY` = `REC_TECHKEY`).
+- Producción: 110 columnas. Test: 119 (igual al clon `docs/ddl/test_2026-10-26`). **A test no le falta
+  ninguna columna de producción** (desa tampoco); le sobran 9: `REC_MPAGOGIFTCORP`, `REC_JVALDEZ`, `REC_FAZZIL`, `REC_RAPPI`, `REC_PEDIDOSYA`, `REC_SODEXO`, `REC_UBEREATS`, `REC_CORNERSHOP`, `REC_APP`. El orden de las columnas
+  difiere; no afecta porque `Form19.arma_query_rec` y los packages insertan con lista de columnas.
+- La carga v2 usa 95 columnas de `VTA_ZZZ` (80 conceptos, 9 totales, techkey, fecha, diferencia,
+  `rec_mprepclaro`, y `rec_mefectivo`/`rec_mgiftpercorp` del trigger): **todas existen en producción**. La v1
+  usaba `REC_APP`, `REC_JVALDEZ`, etc. y en producción no habría compilado (`ORA-00904`).
+- `00_homologa_zzz.sql` (v1) decía que `REC_APP` existía en producción: **falso**; se reescribió.
+
+**Decisión del usuario (16-12-2026):** el flujo y los packages se enfocan **siempre en producción**;
+producción **no se crea ni se edita**; si producción tiene una columna que test no tiene, se entrega el
+script para crearla **solo en test** (`00_homologa_zzz.sql`); las columnas que sobran en test son error
+de ambiente y **se ignoran**.
+
+**Cambios v2.1:** `04c` solo con columnas de producción y montos con `nvl(…, 0)` (una columna `NOT NULL`
+con default igual rechaza un `null` explícito); `00_homologa_zzz.sql` reescrito (agrega las de producción
+que falten, no borra nada); `00_prechecks.sql` §13 a §15 para correr en producción antes de instalar
+(columnas que usa la carga en `VTA_ZZZ`, `VTA_LIBVTA`, `VTA_TERMSTAT`, `VTA_ESTATUS` y `VTA_TERMINALES`;
+`NOT NULL` sin default que la carga no llena; columnas de `VTA_ZZZ` que no están en producción);
+`TRASPASO_TEST_FCDVT-1_v2.sql` con el paso `00_homologa_zzz.sql`.
+
+### 5.4 Pendiente
 
 - Ejecutar en test `../sql/FCDVT-1/traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` y probar Form19 (sin
   error 13) y Form174 (s01 a s10). Ver `../sql/FCDVT-1/traspaso_test/LEEME.md`.
-- Producción: `00_prechecks.sql` §11 y §12 en 0 filas antes de `INSTALAR.sql`.
+- Producción (solo lectura): `00_prechecks.sql` §11 a §15 en 0 filas antes de `INSTALAR.sql`. Solo
+  hay inventario de producción de `VTA_PAINT_Z` y `VTA_ZZZ`; `VTA_LIBVTA`, `VTA_TERMSTAT`,
+  `VTA_ESTATUS` y `VTA_TERMINALES` los revisa §13/§14 en el momento.

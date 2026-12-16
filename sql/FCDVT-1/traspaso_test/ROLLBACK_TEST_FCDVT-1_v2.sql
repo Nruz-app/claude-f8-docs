@@ -14,6 +14,9 @@
 -- VTA_TERMSTAT: limpiarlos antes con ../98_limpia_prueba.sql.
 -- OJO: con A, Form19 vuelve a dar el error 13 en CHI (la tabla de test no
 -- calza con sus filas fijas).
+-- v2.1 xintec-nruz 16-12-2026: el paso 2 del traspaso (../00_homologa_zzz.sql) no
+-- agrega columnas en test (ya tiene las de produccion); si agregara alguna
+-- (lo informa con 'Agregada:'), se quita a mano solo si no tiene datos.
 -- =====================================================================
 set echo on
 set serveroutput on

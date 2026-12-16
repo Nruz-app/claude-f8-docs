@@ -3,6 +3,8 @@
 -- Revertir el permiso 462, las tablas/secuencias y los packages.
 -- v2 xintec-nruz 15-12-2026: parte D (respaldo de 00_homologa_paint_z.sql).
 -- Para volver de la v2 a la v1 en test: traspaso_test/ROLLBACK_TEST_FCDVT-1_v2.sql.
+-- v2.1 xintec-nruz 16-12-2026: 00_homologa_zzz.sql no tiene rollback aqui (en test
+--   no agrega columnas; las que sobran en test no se tocan).
 -- xintec-nruz 23-11-2026
 -- =====================================================================
 

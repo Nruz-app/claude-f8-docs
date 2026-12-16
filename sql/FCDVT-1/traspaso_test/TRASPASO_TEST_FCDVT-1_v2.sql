@@ -13,12 +13,16 @@
 -- scripts de la carpeta de arriba.
 --
 --   1) ../00_homologa_paint_z.sql   VTA_PAINT_Z CHI = produccion (100 filas)
---   2) ../07_migra_det_92a84.sql    VTA_CARGA_Z_DET: +4 / -12 columnas
---   3) ../03_pkg_carga_masiva_z_spec.sql
---   4) ../04_pkg_carga_masiva_z_body.sql
---   5) ../04b_pkg_f8_graba_masiva_z_spec.sql
---   6) ../04c_pkg_f8_graba_masiva_z_body.sql
---   7) verificacion (user_objects / user_errors)
+--   2) ../00_homologa_zzz.sql       VTA_ZZZ: crea las columnas de produccion que
+--                                   falten (hoy ninguna); las que sobran se ignoran
+--   3) ../07_migra_det_92a84.sql    VTA_CARGA_Z_DET: +4 / -12 columnas
+--   4) ../03_pkg_carga_masiva_z_spec.sql
+--   5) ../04_pkg_carga_masiva_z_body.sql
+--   6) ../04b_pkg_f8_graba_masiva_z_spec.sql
+--   7) ../04c_pkg_f8_graba_masiva_z_body.sql
+--   8) verificacion (user_objects / user_errors)
+-- v2.1 xintec-nruz 16-12-2026: paso 2 (enfoque produccion: produccion no se
+--   modifica; a test se le crean las columnas de produccion que le falten).
 --
 -- NUNCA en produccion: alli VTA_PAINT_Z ya es la fuente de verdad y la DET
 -- se crea directo con 84 montos (INSTALAR.sql).
@@ -29,13 +33,16 @@ set serveroutput on
 set linesize 250 pagesize 1000
 whenever sqlerror exit failure rollback
 
-prompt ===== 1/7 VTA_PAINT_Z CHI = produccion =====
+prompt ===== 1/8 VTA_PAINT_Z CHI = produccion =====
 @@../00_homologa_paint_z.sql
 
-prompt ===== 2/7 VTA_CARGA_Z_DET 92 -> 84 montos =====
+prompt ===== 2/8 VTA_ZZZ: columnas de produccion que falten =====
+@@../00_homologa_zzz.sql
+
+prompt ===== 3/8 VTA_CARGA_Z_DET 92 -> 84 montos =====
 @@../07_migra_det_92a84.sql
 
-prompt ===== 3/7 a 6/7 packages v2 =====
+prompt ===== 4/8 a 7/8 packages v2 =====
 @@../03_pkg_carga_masiva_z_spec.sql
 @@../04_pkg_carga_masiva_z_body.sql
 @@../04b_pkg_f8_graba_masiva_z_spec.sql
@@ -43,7 +50,7 @@ prompt ===== 3/7 a 6/7 packages v2 =====
 
 whenever sqlerror continue
 
-prompt ===== 7/7 verificacion =====
+prompt ===== 8/8 verificacion =====
 prompt === Objetos (esperado: todos VALID) ===
 select object_name, object_type, status
   from user_objects

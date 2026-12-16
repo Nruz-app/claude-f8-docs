@@ -9,6 +9,10 @@
 --   produccion). Si la v1 ya estaba instalada (DET con 92 montos), no usar
 --   este script: usar traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql (incluye
 --   00_homologa_paint_z.sql y 07_migra_det_92a84.sql).
+-- v2.1 xintec-nruz 16-12-2026: enfocado en produccion. En desarrollo/test, antes,
+--   tambien 00_homologa_zzz.sql (crea las columnas de VTA_ZZZ de produccion
+--   que falten). En PRODUCCION, antes: 00_prechecks.sql secciones 11 a 15
+--   en 0 filas (produccion no se modifica).
 -- =====================================================================
 set serveroutput on
 

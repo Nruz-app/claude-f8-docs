@@ -12,16 +12,26 @@ Chile (`Flg_Pais$ = "CHI"`): tablas **sin prefijo** (`VTA_CARGA_Z_*`, `VTA_LIBVT
 > `../../Requerimiento-FCDVT-1/vta_paint_z_PROD_CHI_2026-12-15.csv` (export de producción). La v1 queda
 > congelada en `anterior_2026-12-15/` (no se ejecuta; es la base del rollback de test).
 
+> **v2.1 (16-12-2026): ENFOCADO EN PRODUCCIÓN.** Regla del usuario: producción manda y **no se modifica**;
+> si producción tiene una columna que test/desa no tiene, se crea **solo en test/desa**
+> (`00_homologa_zzz.sql`); las columnas que sobran en test son error de ambiente y **se ignoran**.
+> `VTA_ZZZ` de producción tiene 110 columnas y la de test 119 (fuente: `../../Requerimiento-FCDVT-1/VTA_ZZZ_columnas_TEST_PROD_2026-12-16.txt`;
+> ahí los nombres de producción vienen cortados: `C_X` = `REC_X`). A test no le falta ninguna; le
+> sobran 9 (`REC_MPAGOGIFTCORP`, `REC_JVALDEZ`, `REC_FAZZIL`, `REC_RAPPI`, `REC_PEDIDOSYA`, `REC_SODEXO`, `REC_UBEREATS`, `REC_CORNERSHOP`, `REC_APP`), que la carga no usa. Las 95 columnas de
+> `VTA_ZZZ` que usa la carga están en producción (verificado). El orden de las columnas también
+> difiere, pero no afecta: todos los insert llevan lista de columnas. Lo anterior a este cambio
+> está en `anterior_2026-12-16/`.
+
 ## Qué ejecutar según el ambiente
 
 | Ambiente | Qué ejecutar |
 |---|---|
-| **Test** (o desarrollo) **con la v1 ya instalada** | `traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` (deja `VTA_PAINT_Z` CHI igual a producción, migra la DET de 92 a 84 montos y recompila los packages). Rollback: `traspaso_test/ROLLBACK_TEST_FCDVT-1_v2.sql`. Ver `traspaso_test/LEEME.md` |
-| Test / desarrollo **sin** FCDVT-1 | `00_homologa_paint_z.sql`, `01_menu_ingreso_masivo_z.sql` e `INSTALAR.sql` |
-| **Producción** | `00_prechecks.sql` (las secciones 11 y 12 deben dar **0 filas**), `01_menu_ingreso_masivo_z.sql` e `INSTALAR.sql`. **Nunca** `00_homologa_paint_z.sql` ni `07_migra_det_92a84.sql` |
+| **Test** (o desarrollo) **con la v1 ya instalada** | `traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` (deja `VTA_PAINT_Z` CHI igual a producción, crea en `VTA_ZZZ` las columnas de producción que falten —hoy ninguna—, migra la DET de 92 a 84 montos y recompila los packages). Rollback: `traspaso_test/ROLLBACK_TEST_FCDVT-1_v2.sql`. Ver `traspaso_test/LEEME.md` |
+| Test / desarrollo **sin** FCDVT-1 | `00_homologa_paint_z.sql`, `00_homologa_zzz.sql`, `01_menu_ingreso_masivo_z.sql` e `INSTALAR.sql` |
+| **Producción** | `00_prechecks.sql` (las secciones **11 a 15** deben dar **0 filas**), `01_menu_ingreso_masivo_z.sql` e `INSTALAR.sql`. **Nunca** `00_homologa_paint_z.sql`, `00_homologa_zzz.sql` ni `07_migra_det_92a84.sql`: producción no se modifica |
 
-> `00_homologa_zzz.sql` (columna `REC_APP` en `VTA_ZZZ` de desarrollo) **ya no es requisito**: la v2
-> no usa `REC_APP` (no está en producción).
+> `00_homologa_zzz.sql` se reescribió en la v2.1: la v1 agregaba `REC_APP` diciendo que existía en
+> producción, y **no existe**. Ahora solo crea en desa/test las columnas de producción que falten.
 
 ## Por qué fallaba Form19 en test ("Error 13: No coinciden los tipos")
 
@@ -38,20 +48,21 @@ exe no cambia.
 | Orden | Script | Qué hace | Estado |
 |---|---|---|---|
 | 0 | `00_homologa_paint_z.sql` | **Solo desa/test.** Respaldo `VTA_PAINT_Z_CHI_BK1215` y deja `VTA_PAINT_Z` CHI = producción (100 filas; `VTA_DENOM` se conserva del respaldo). Reejecutable. v2 | Sin ejecutar |
-| 0 | `00_prechecks.sql` | Solo lectura: conceptos CHI, columnas, secuencia, menú 462 libre, perfiles, volumen; v2: §11 `VTA_PAINT_Z` CHI = producción y §12 filas fijas de Form19 (0 filas) | Sin ejecutar |
+| 0 | `00_homologa_zzz.sql` | **Solo desa/test.** Crea en `VTA_ZZZ` las columnas de producción que falten (tipo del clon de test; hoy no agrega nada) e informa las que sobran, sin borrarlas. Reejecutable. v2.1 | Sin ejecutar |
+| 0 | `00_prechecks.sql` | Solo lectura: conceptos CHI, columnas, secuencia, menú 462 libre, perfiles, volumen; v2: §11 `VTA_PAINT_Z` CHI = producción y §12 filas fijas de Form19; v2.1: §13 columnas que usa la carga, §14 `NOT NULL` sin default que la carga no llena, §15 columnas de `VTA_ZZZ` que no están en producción. **Correr también en producción antes de instalar** (todo en 0 filas; en test §15 lista las sobrantes) | Sin ejecutar |
 | 1 | `01_menu_ingreso_masivo_z.sql` | Permiso **462** "Ingreso de cierre de terminal Z masivo" (CHILE): 1 INSERT en `VTA_MENU` + 1 en `VTA_RELPERMEN` por perfil. No reejecutable (PK) | Sin cambios en v2 |
 | 2 | `02_tablas_carga_z.sql` | Crea `VTA_CARGA_Z_DET` (**84 montos**, v2), `VTA_CARGA_Z_RES`, `VTA_CARGA_Z_LOG` y `SEQ_VTA_CARGA_Z[_LOG]`. Solo crea lo que no existe | v2 |
 | 3 | `03_pkg_carga_masiva_z_spec.sql` | Spec de `PKG_F8_CARGA_MASIVA_Z`: `c_encabezado` (**93 col**), `fn_encabezado`, `prc_inicia`, `prc_inserta_linea`, `prc_procesa` | v2 |
 | 4 | `04_pkg_carga_masiva_z_body.sql` | Body de Buscar: lectura y validaciones, **cuadratura con los 7 grupos de producción**, total de venta de 5 conceptos, MODIFICAR sin identificación | v2 |
 | 4b | `04b_pkg_f8_graba_masiva_z_spec.sql` | Spec de `PKG_F8_GRABA_MASIVA_Z` (`c_estado_grabado`, `prc_graba`) | Sin cambios en v2 |
-| 4c | `04c_pkg_f8_graba_masiva_z_body.sql` | Body de Cargar: INGRESAR (reemplazo) y MODIFICAR (update parcial); v2: totales de Form19 en ZZZ, recaudación como Form19, cuadratura de producción | v2 |
+| 4c | `04c_pkg_f8_graba_masiva_z_body.sql` | Body de Cargar: INGRESAR (reemplazo) y MODIFICAR (update parcial); v2: totales de Form19 en ZZZ, recaudación como Form19, cuadratura de producción; v2.1: solo columnas de `VTA_ZZZ` de producción y montos con `nvl(…, 0)` | v2.1 |
 | 5 | `05_grants_sinonimos.sql` | Solo si el exe usa usuario ≠ dueño (referencia; normalmente no se ejecuta) | Sin cambios |
 | 6 | `06_pruebas.sql` | Solo lectura: últimas cargas, resumen, errores, libvta/termstat/zzz; v2: binds (sin `&`), §8 totales de ZZZ y §9 control de recaudación | v2 |
 | 7 | `07_migra_det_92a84.sql` | **Solo donde ya se ejecutó `02` v1** (test/desa): `VTA_CARGA_Z_DET` +4 / −12 columnas. Reejecutable. Va antes de recompilar 04/04c | Nuevo v2 |
 | 98 | `98_limpia_prueba.sql` | **Solo test.** Borra lo que grabó Cargar en los grupos GRABADO y los deja en CARGADO | Sin cambios |
 | — | `INSTALAR.sql` | Ejecuta 02, 03, 04, 04b, 04c y verifica `user_objects`/`user_errors` | Nota v2 |
 | 99 | `99_rollback.sql` | Por partes: A quita permiso 462; B desinstala tablas/secuencias; C drop packages; **D** (v2) borra el respaldo `VTA_PAINT_Z_CHI_BK1215` | v2 |
-| — | `traspaso_test/` | `TRASPASO_TEST_FCDVT-1_v2.sql`, `ROLLBACK_TEST_FCDVT-1_v2.sql` y `LEEME.md` | Nuevo v2 |
+| — | `traspaso_test/` | `TRASPASO_TEST_FCDVT-1_v2.sql` (v2.1: paso 2 `00_homologa_zzz.sql`), `ROLLBACK_TEST_FCDVT-1_v2.sql` y `LEEME.md` | v2.1 |
 
 Archivos de carga (CSV, formato `FORMATO_CARGA_Z_CHI.md`):
 
