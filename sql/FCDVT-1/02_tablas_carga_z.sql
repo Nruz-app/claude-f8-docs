@@ -4,6 +4,14 @@
 -- v2 xintec-nruz 15-12-2026: DET con los 84 conceptos del VTA_PAINT_Z CHI de
 --   PRODUCCION (antes 92, tomados de test). En un ambiente donde la DET ya
 --   existe con 92 montos (test, desarrollo) se corrige con 07_migra_det_92a84.sql.
+-- v2.2 xintec-nruz 16-12-2026: DDL directo (create table / index / sequence),
+--   sin bloque PL/SQL ni execute immediate (antes: procedimiento "crea" con
+--   marca {P} de prefijo; Chile no lleva prefijo).
+--   NO es reejecutable: si un objeto ya existe, Oracle responde ORA-00955
+--   ("name is already used by an existing object") y se sigue con el
+--   siguiente (INSTALAR.sql no corta por error). Para recrearlas: antes,
+--   99_rollback.sql parte B.
+--
 -- Chile (Flg_Pais$ = "CHI"): tablas SIN prefijo (VTA_CARGA_Z_*).
 -- Las usa PKG_F8_CARGA_MASIVA_Z (Buscar, pasos 03/04) y PKG_F8_GRABA_MASIVA_Z
 -- (Cargar, pasos 04b/04c), llamados desde Form174 (botones Buscar y Cargar).
@@ -13,35 +21,15 @@
 --   VTA_CARGA_Z_LOG : log por carga (INICIO, errores por fila/campo, FIN)
 --   SEQ_VTA_CARGA_Z y SEQ_VTA_CARGA_Z_LOG
 --
--- Solo crea lo que NO existe. Buscar no graba cierres; Cargar (prc_graba)
--- graba en VTA_LIBVTA / VTA_ZZZ / VTA_TERMSTAT los grupos CARGADO.
+-- Buscar no graba cierres; Cargar (prc_graba) graba en VTA_LIBVTA /
+-- VTA_ZZZ / VTA_TERMSTAT los grupos CARGADO.
 --
 -- res_estado: PENDIENTE / ERROR / CARGADO / GRABADO.
 -- log_etapa: INICIO, LECTURA, VALIDACION, RESUMEN, GRABADO, FIN, ERROR.
 -- =====================================================================
-set serveroutput on
 
-declare
-  v_prefijo varchar2(10) := '';   -- EDITAR: Chile = '' (sin prefijo)
-  v_p       varchar2(10);
-
-  procedure crea (p_nombre in varchar2, p_tipo in varchar2, p_ddl in varchar2) is
-    v_n number;
-  begin
-    select count(*) into v_n from user_objects
-     where object_name = p_nombre and object_type = p_tipo;
-    if v_n > 0 then
-      dbms_output.put_line('Ya existe, no se crea: ' || p_tipo || ' ' || p_nombre);
-    else
-      execute immediate replace(p_ddl, '{P}', v_p);
-      dbms_output.put_line('Creado: ' || p_tipo || ' ' || p_nombre);
-    end if;
-  end crea;
-begin
-  v_p := upper(trim(v_prefijo));
-
-  crea('VTA_' || v_p || 'CARGA_Z_DET', 'TABLE', q'[
-create table VTA_{P}CARGA_Z_DET (
+prompt === 1. VTA_CARGA_Z_DET (una fila por linea del CSV) ===
+create table VTA_CARGA_Z_DET (
   det_carga           number          not null,
   det_linea           number          not null,
   det_texto           varchar2(4000),
@@ -54,6 +42,8 @@ create table VTA_{P}CARGA_Z_DET (
   det_vendedor        number,
   det_cont_repo       number,
   det_tipo_carga      varchar2(20),
+  -- 84 conceptos: vta_cmp_asoc de VTA_PAINT_Z CHI de produccion
+  -- (pop_up = 0), en orden vta_order_z = columnas 10 a 93 del CSV
   VTA_MONTOBOL                   number,
   VTA_MONTONCR                   number,
   VTA_MONTOFAC                   number,
@@ -141,11 +131,11 @@ create table VTA_{P}CARGA_Z_DET (
   det_total           number,
   det_estado          varchar2(10)    not null,
   det_fechahora       date            default sysdate not null,
-  constraint PK_VTA_{P}CARGA_Z_DET primary key (det_carga, det_linea)
-)]');
+  constraint PK_VTA_CARGA_Z_DET primary key (det_carga, det_linea)
+);
 
-  crea('VTA_' || v_p || 'CARGA_Z_RES', 'TABLE', q'[
-create table VTA_{P}CARGA_Z_RES (
+prompt === 2. VTA_CARGA_Z_RES (resumen por fecha / local / terminal) ===
+create table VTA_CARGA_Z_RES (
   res_carga           number          not null,
   res_fecha           date            not null,
   res_local           number          not null,
@@ -157,11 +147,11 @@ create table VTA_{P}CARGA_Z_RES (
   res_mensaje         varchar2(1000),
   res_usuario         varchar2(50),
   res_fechahora       date            default sysdate not null,
-  constraint PK_VTA_{P}CARGA_Z_RES primary key (res_carga, res_fecha, res_local, res_terminal)
-)]');
+  constraint PK_VTA_CARGA_Z_RES primary key (res_carga, res_fecha, res_local, res_terminal)
+);
 
-  crea('VTA_' || v_p || 'CARGA_Z_LOG', 'TABLE', q'[
-create table VTA_{P}CARGA_Z_LOG (
+prompt === 3. VTA_CARGA_Z_LOG (log por carga) ===
+create table VTA_CARGA_Z_LOG (
   log_id              number          not null,
   log_carga           number          not null,
   log_linea           number,
@@ -171,15 +161,24 @@ create table VTA_{P}CARGA_Z_LOG (
   log_motivo          varchar2(1000),
   log_usuario         varchar2(50),
   log_fechahora       date            default sysdate not null,
-  constraint PK_VTA_{P}CARGA_Z_LOG primary key (log_id)
-)]');
+  constraint PK_VTA_CARGA_Z_LOG primary key (log_id)
+);
 
-  crea('IND_VTA_' || v_p || 'CARGA_Z_LOG_01', 'INDEX',
-       'create index IND_VTA_{P}CARGA_Z_LOG_01 on VTA_{P}CARGA_Z_LOG (log_carga, log_linea)');
+create index IND_VTA_CARGA_Z_LOG_01 on VTA_CARGA_Z_LOG (log_carga, log_linea);
 
-  crea('SEQ_VTA_' || v_p || 'CARGA_Z', 'SEQUENCE',
-       'create sequence SEQ_VTA_{P}CARGA_Z start with 1 increment by 1 nocache nocycle');
-  crea('SEQ_VTA_' || v_p || 'CARGA_Z_LOG', 'SEQUENCE',
-       'create sequence SEQ_VTA_{P}CARGA_Z_LOG start with 1 increment by 1 nocache nocycle');
-end;
-/
+prompt === 4. Secuencias ===
+create sequence SEQ_VTA_CARGA_Z     start with 1 increment by 1 nocache nocycle;
+create sequence SEQ_VTA_CARGA_Z_LOG start with 1 increment by 1 nocache nocycle;
+
+prompt === Verificacion: objetos (esperado: 6 filas, todas VALID) ===
+select object_name, object_type, status
+  from user_objects
+ where object_name in ('VTA_CARGA_Z_DET', 'VTA_CARGA_Z_RES', 'VTA_CARGA_Z_LOG',
+                       'IND_VTA_CARGA_Z_LOG_01', 'SEQ_VTA_CARGA_Z', 'SEQ_VTA_CARGA_Z_LOG')
+ order by object_type, object_name;
+
+prompt === Verificacion: montos de VTA_CARGA_Z_DET (esperado: 84) ===
+select count(*) montos
+  from user_tab_columns
+ where table_name = 'VTA_CARGA_Z_DET'
+   and (column_name like 'REC\_%' escape '\' or column_name like 'VTA\_%' escape '\');

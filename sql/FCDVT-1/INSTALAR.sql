@@ -13,6 +13,8 @@
 --   tambien 00_homologa_zzz.sql (crea las columnas de VTA_ZZZ de produccion
 --   que falten). En PRODUCCION, antes: 00_prechecks.sql secciones 11 a 15
 --   en 0 filas (produccion no se modifica).
+-- v2.2 xintec-nruz 16-12-2026: 02 con create directos (sin PL/SQL); si las
+--   tablas ya existen da ORA-00955 y sigue con el resto.
 -- =====================================================================
 set serveroutput on
 

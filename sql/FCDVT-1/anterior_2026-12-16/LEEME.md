@@ -11,5 +11,6 @@ comparar.
 | `04c_pkg_f8_graba_masiva_z_body.sql` | Montos con `nvl(…, 0)` al insertar en `VTA_ZZZ` y `VTA_LIBVTA`; encabezado con la regla de producción |
 | `traspaso_test/*` | Paso 2 `00_homologa_zzz.sql` |
 | `INSTALAR.sql`, `99_rollback.sql`, `00_LEEME.md` | Notas |
+| `02_tablas_carga_z.sql` | v2.2 (16-12-2026): los `create` pasaron de un bloque PL/SQL (`crea` + `execute immediate`, marca `{P}`) a DDL directo; mismas columnas, tipos y claves |
 
 La versión v1 completa (23-11-2026) sigue en `../anterior_2026-12-15/`.
