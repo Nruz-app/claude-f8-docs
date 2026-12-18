@@ -108,7 +108,8 @@ create or replace package body PKG_F8_GRABA_MASIVA_YZ_FACO as
             vta_bolinicial, vta_bolfinal, vta_cantbol, vta_nrollo,
             vta_crepo_inicial, vta_crepo_final, vta_estado, vta_tipof8,
             vta_secuencia_srx, vta_hora, vta_vendedor, vta_techkey,
-            vta_mmontobolper, vta_mmontotkruc, vta_mmontondb, vta_mnetotkt)
+            vta_mmontobolper, vta_mmontotkruc, vta_mmontondb, vta_mnetotkt,
+            vta_nserie)
          select d.det_fecha, d.det_local, d.det_terminal, :1, :2, d.det_fecha,
                 d.vta_montobol, d.vta_montofac, d.vta_montoncr, d.det_total,
                 0, 0, 0, 0,
@@ -116,7 +117,7 @@ create or replace package body PKG_F8_GRABA_MASIVA_YZ_FACO as
                 :3, d.det_num_boleta, d.det_num_boleta - :4 + 1, :5,
                 d.det_cont_repo, d.det_cont_repo, 'A', 'N',
                 d.det_secuencia, to_number(replace(d.det_hora, ':')), d.det_vendedor, :6,
-                0, 0, 0, 0
+                0, 0, 0, 0, '0'
            from VTA_FACOCARGA_YZ_DET d
           where d.det_carga = :7
             and d.det_linea = :8]'

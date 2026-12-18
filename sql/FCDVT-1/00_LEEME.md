@@ -73,6 +73,7 @@ Archivos de carga (CSV, formato `FORMATO_CARGA_Z_CHI.md`):
 | `demo_presentacion/` | Demo de 3 terminales y `arma_demo.ps1` (v2) |
 | `prueba_2026_11_23/`, `prueba_2026_11_24/`, `prueba_2026_12_01/` | Evidencia de sesiones con la v1 (**101 columnas**: no sirven con la v2) |
 | `prueba_2026_12_16/` | **Sesión v2.1** (solo INGRESAR y reemplazo): T1 con los 84 conceptos de producción distintos de 0, T10 mínima, T12 descuadrada; `verifica_sesion.sql` compara columna por columna `VTA_LIBVTA`, `VTA_ZZZ`, triggers, `VTA_TARJ` y `VTA_MOVDET` 'AL' (esperado: 0 filas); generador `arma_sesion.py` |
+| `prueba_2026_12_17/` | **Sesión v2.1** con datos del **16-12-2026** (local 9001): repite `prueba_2026_12_16/` con otra fecha, mismos montos y esperados; generador `arma_sesion.py --fecha 16-12-2026` |
 | `Homologacion_Columnas_Z_CHI.xlsx` | Columnas de la carga contra `VTA_PAINT_Z` de producción (v2) |
 
 ## Qué cambió en la v2 (15-12-2026)

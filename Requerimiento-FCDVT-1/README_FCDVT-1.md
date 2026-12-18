@@ -111,6 +111,7 @@ Regla de lectura: **`02` y `03` son hechos verificados**; todo lo que en `04`/`0
 | 15-12-2026 | **v2**: el usuario entrega el `VTA_PAINT_Z` CHI de producción (`vta_paint_z_PROD_CHI_2026-12-15.csv`) y el error 13 de `Form19` en test. La v1 queda en `../sql/FCDVT-1/anterior_2026-12-15/` |
 | 16-12-2026 | El usuario ejecuta en test `00_homologa_paint_z.sql` y entrega las columnas de `VTA_ZZZ` de test y producción (`VTA_ZZZ_columnas_TEST_PROD_2026-12-16.txt`). **v2.1 enfocada en producción** (§5.3). Lo anterior queda en `../sql/FCDVT-1/anterior_2026-12-16/` |
 | 16-12-2026 | `02_tablas_carga_z.sql` con `create` directos (v2.2). Sesión de prueba `../sql/FCDVT-1/prueba_2026_12_16/` para test: **solo INGRESAR** (decisión del usuario: el flujo normal es borrar y volver a cargar; MODIFICAR no se prueba), con los 84 conceptos de producción distintos de 0, reemplazo y comparación columna por columna. Sin ejecutar |
+| 17-12-2026 | Sesión `../sql/FCDVT-1/prueba_2026_12_17/`: repite la del 16-12 (v2.1, solo INGRESAR y reemplazo) con fecha de datos **16-12-2026**, local 9001; mismos montos y esperados. Sin ejecutar |
 
 ### 5.1 Diagnóstico del 15-12-2026
 
@@ -171,7 +172,8 @@ que falten, no borra nada); `00_prechecks.sql` §13 a §15 para correr en produc
 
 - Ejecutar en test `../sql/FCDVT-1/traspaso_test/TRASPASO_TEST_FCDVT-1_v2.sql` y probar Form19 (sin
   error 13) y Form174 (s01 a s10). Ver `../sql/FCDVT-1/traspaso_test/LEEME.md`.
-- Sesión `../sql/FCDVT-1/prueba_2026_12_16/` (v2.1, 84 columnas de producción): bloques A, B y C de
+- Sesión `../sql/FCDVT-1/prueba_2026_12_16/` (v2.1, 84 columnas de producción) y su repetición con
+  datos del 16-12-2026 `../sql/FCDVT-1/prueba_2026_12_17/`: bloques A, B y C de
   `verifica_sesion.sql` con todas las comparaciones en 0 filas, y Form19 mostrando la Z cargada.
 - Producción (solo lectura): `00_prechecks.sql` §11 a §15 en 0 filas antes de `INSTALAR.sql`. Solo
   hay inventario de producción de `VTA_PAINT_Z` y `VTA_ZZZ`; `VTA_LIBVTA`, `VTA_TERMSTAT`,

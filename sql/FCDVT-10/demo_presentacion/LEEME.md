@@ -81,6 +81,7 @@ fecha esté libre y los terminales vigentes; recuerde que la FECHA de la carga d
 hoy. La cuadratura se verifica a mano (T1 y T2 cuadran; T3 descuadra a propósito).
 
 La sesión del 01-12-2026 reutiliza este guion con fecha 29-11-2026: ver `../prueba_2026_12_01/`.
+La sesión del 17-12-2026 lo reutiliza con fecha 16-12-2026: ver `../prueba_2026_12_17/`.
 
 ## Limpieza
 
