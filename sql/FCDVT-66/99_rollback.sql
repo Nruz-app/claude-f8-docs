@@ -1,0 +1,40 @@
+-- ============================================================================
+-- FCDVT-66 - Paso 99: rollback, por partes (ejecutar solo la parte que corresponda)
+-- Objeto : PKG_FACO_F8_INT_SAP, VTA_FACOPARAM (tipo 50219) y
+--          VTA_FACOMOVDET.MOV_CONTROL_BANCOS
+-- En el exe, la vuelta atras es copiar el original de produccion
+-- docs/Cambios/PROD/Form61.frm (sin FCDVT-64 ni FCDVT-66). El respaldo local
+-- FTEPROD/Form61.frm.bak_FCDVT-66 es el estado con solo FCDVT-64: no es produccion.
+-- Orden: primero el exe, despues la base (el exe nuevo necesita la columna y
+-- las filas 50219).
+-- Ejecutar conectado como el duenio de las tablas VTA_* (sin prefijo de esquema).
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1) Volver el package al body anterior
+--    a) Ambiente cuyo body era igual al clon (00_prechecks Q3 = IGUAL):
+--       SQL*Plus con NLS_LANG=AMERICAN_AMERICA.WE8ISO8859P1 y
+-- @anterior/PKG_FACO_F8_INT_SAP_body_desa_2026-10-26.sql
+--    b) Produccion o un ambiente con body DISTINTO: recompilar el body que se
+--       respaldo antes de instalar (ver 00_LEEME.md), o quitar a mano las lineas
+--       marcadas '-- xintec-nruz 16-12-2026 FCDVT-66' (inverso de
+--       03_parche_PRC_LOGDET_F8.diff).
+-- ----------------------------------------------------------------------------
+
+-- ----------------------------------------------------------------------------
+-- 2) Borrar las opciones de Control Bancos (con el exe anterior ya publicado)
+-- ----------------------------------------------------------------------------
+-- delete from vta_facoparam
+--  where vta_ccodtipo = 50219
+--    and vta_ccodigo in ('01', '08');
+-- commit;
+
+-- ----------------------------------------------------------------------------
+-- 3) Quitar la columna (SOLO si no hay que conservar los valores grabados y el
+--    package ya no la lee: primero la parte 1). Se pierden los 01/08 de los
+--    Giros ACH grabados con el exe nuevo.
+-- ----------------------------------------------------------------------------
+-- select count(*) from vta_facomovdet where mov_control_bancos is not null;
+-- alter table vta_facomovdet drop column mov_control_bancos;
+-- Despues, recompilar los dependientes INVALID (mismo bloque del paso 01):
+-- select object_name, object_type from user_objects where status = 'INVALID';

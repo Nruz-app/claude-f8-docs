@@ -26,7 +26,7 @@ Movido desde `CLAUDE.md` §5 el 16-11-2026. El nombre `FormNNN` no indica la fun
   - otros: `Form45` / `Form42` [Form128.frm] observaciones, `Form112` / `Form120` / `Form111` sobrantes de vale de crédito, `Form54` ticket uniforme contado, `Form55`, `Form171` carga masiva de compensaciones, `Form71` interfaz de diferencia.
 - **Cartas aviso**: `Form16`, `Form18`, `Form56`, `Form60`, `Form63`, `Form93`; `Form63_2` transacciones Posnet / transferencia bancaria.
 - **Certificados, documentos y vales**:
-  - certificados: `Form61`, `Form64`, `Form64_2`, `Form94`, y `Form160` certificado por código de barra (Cornershop). `Form61` es Ingreso/Modificación de Certificados; en Giros ACH de Colombia (tipo 71), Cta Bancaria con escritura: `README_FCDVT-64.md`;
+  - certificados: `Form61`, `Form64`, `Form64_2`, `Form94`, y `Form160` certificado por código de barra (Cornershop). `Form61` es Ingreso/Modificación de Certificados; en Giros ACH de Colombia (tipo 71), Cta Bancaria con escritura: `README_FCDVT-64.md`; y casilla Control Bancos 01/08 (`Combo16`, `vta_facoparam` 50219): `README_FCDVT-66.md`;
   - documentos: `Form77`, `Form100`;
   - vales y efectivo: `Form137` vales de alimentos, `Form99` [Form124.frm] efectivo.
 - **Cheques**: `Form49` gestión de cheques, `Form49_2` auditoría, `Form101`, `Form102`, `Form103` y `Form138` (cheques y su detalle), `Form96` cheque a depósito.

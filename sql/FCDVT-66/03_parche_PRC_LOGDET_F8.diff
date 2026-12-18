@@ -1,0 +1,64 @@
+--- anterior/PKG_FACO_F8_INT_SAP_body (clon desa)
++++ 03_pkg_faco_f8_int_sap_body (FCDVT-66)
+@@ -5736,8 +5736,11 @@
+     MAIL          VARCHAR2(50);
+     TRATAMIENTO   VARCHAR2(50);
+     REGION        VARCHAR2(50);
+     TIPO_NIF      VARCHAR2(50);
++    -- INI xintec-nruz 16-12-2026 FCDVT-66: Clave control bancos del Giro ACH (01 Corriente / 08 Ahorros)
++    CTRL_BANCOS   VARCHAR2(15);
++    -- FIN xintec-nruz 16-12-2026 FCDVT-66
+     APARTADO      VARCHAR2(50);
+     
+     COD_ATORIZA  VARCHAR2(50);
+     TARJETA      VARCHAR2(50);
+@@ -5763,16 +5766,20 @@
+                          
+                          
+                         IF Tipogroup <> '0' then
+                           --************************************************************************
++                             -- INI xintec-nruz 16-12-2026 FCDVT-66: se agrega t.mov_control_bancos -> CTRL_BANCOS
+                              SELECT t.mov_clave_banco, t.mov_rut, t.mov_cta_bco, t.mov_pobl,
+                                     t.mov_calle, t.mov_nombre_ach, t.mov_email, t.Mov_Prefijo,
+-                                    t.Mov_Region, t.Mov_Tipo_Nif 
++                                    -- antes: t.Mov_Region, t.Mov_Tipo_Nif
++                                    t.Mov_Region, t.Mov_Tipo_Nif, t.mov_control_bancos
+                                     INTO
+                                     CLAVE_BANCO, RUT, CTA_BANCO, POBLACION,
+                                     CALLE, NOMBRE_ACH, MAIL, TRATAMIENTO,
+-                                    REGION, TIPO_NIF
++                                    -- antes: REGION, TIPO_NIF
++                                    REGION, TIPO_NIF, CTRL_BANCOS
+                               FROM vta_facomovdet t where t.MOV_NUMNC = 71 AND t.MOV_LLAVE_SAP=Tipogroup;
++                             -- FIN xintec-nruz 16-12-2026 FCDVT-66
+                               
+                               select Count(trim (t.vta_xglosa)) INTO CONTADOR_APARTADO 
+                                  from vta_facoparam t,vta_facomovdet d
+                                        Where t.vta_ccodtipo > 50183 and t.vta_ccodtipo <= 50216
+@@ -5789,8 +5796,11 @@
+                                     MAIL := '';
+                                     TRATAMIENTO := '';
+                                     REGION := '';
+                                     TIPO_NIF := '';
++                                    -- INI xintec-nruz 16-12-2026 FCDVT-66: limpia la Clave control bancos
++                                    CTRL_BANCOS := '';
++                                    -- FIN xintec-nruz 16-12-2026 FCDVT-66
+                                     CONTADOR_APARTADO := 0;
+                         END IF; 
+                                                                                                         
+                           IF (CONTADOR_APARTADO=0) THEN
+@@ -5826,9 +5836,13 @@
+                                    XMLElement("NumeroRutCliente",RUT),
+                                    XMLElement("Apartado",APARTADO), --APARTADO                              
+                                    XMLElement("TipoNIF",TIPO_NIF),                               
+                                    XMLElement("Region",REGION),                                
+-                                   XMLElement("PersonaFisica",'')
++                                   -- INI xintec-nruz 16-12-2026 FCDVT-66: tag ClaveControlBancos PROVISIONAL, confirmar nombre y posicion con SAP
++                                   -- antes: XMLElement("PersonaFisica",'')
++                                   XMLElement("PersonaFisica",''),
++                                   XMLElement("ClaveControlBancos",CTRL_BANCOS)
++                                   -- FIN xintec-nruz 16-12-2026 FCDVT-66
+                                    ) into ITEM
+                                     FROM DUAL;
+ 
+                                    XML_DETALLE_DOCUMENTO:= ITEM.getclobval();

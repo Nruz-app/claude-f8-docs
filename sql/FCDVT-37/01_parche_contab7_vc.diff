@@ -1,0 +1,59 @@
+FCDVT-37 - parche de PKG_F8_INT_SAP.PRC_INS_SEL_DOC_CONTAB7 (operacion 1 VC, POR ENVIAR).
+Numeros de linea = los de user_source / del editor de la base (linea 1 =
+'package body PKG_F8_INT_SAP is'); en el archivo del clon son +2.
+Usarlo cuando 00_prechecks Q1 de DISTINTO: aplicar los 4 bloques a mano sobre
+el body del ambiente, respaldado antes con 00b_respaldo_body.sql.
+
+--- anterior/PKG_F8_INT_SAP_body (clon desa)
++++ 01_pkg_f8_int_sap_body (FCDVT-37)
+@@ -1930,8 +1930,12 @@
+         QRY := QRY || '  a.DESCRIPCION_PROBLEMA,  ';
+         QRY := QRY || '  a.A_TIPOGROUP_SAP  ';
+       
+-        QRY := QRY ||
+-               '  from ( select ''COM-VC-''||TO_CHAR(d.ven_fecha,''YYYYMMDD'')||''-''||d.ven_local||''-''||d.ven_rut AS NUMERO_PAQUETE,  ';
++        -- INI xintec-nruz 16-12-2026 FCDVT-37: un paquete por fecha de venta y local, como PKG_FR_F8_INT_SAP
++        -- (Falabella Chile), en vez de uno por cajero
++        -- antes: '  from ( select ''COM-VC-''||TO_CHAR(d.ven_fecha,''YYYYMMDD'')||''-''||d.ven_local||''-''||d.ven_rut AS NUMERO_PAQUETE,  ';
++        QRY := QRY ||
++               '  from ( select ''COM-VC-''||TO_CHAR(d.ven_fecha,''YYYYMMDD'')||''-''||d.ven_local AS NUMERO_PAQUETE,  ';
++        -- FIN xintec-nruz 16-12-2026 FCDVT-37
+         QRY := QRY || '  ''COMPENSA'' as OPERACION,  ';
+         QRY := QRY || '  ''VC'' as MOVIMIENTO,  ';
+         QRY := QRY || '  ''0'' as IDPAREO,  ';
+@@ -1950,8 +1954,11 @@
+                '  NVL(PKG_F8_INT_SAP.OBTIENE_RUTBP(d.ven_local,1),''0'') AS BP,  ';
+         QRY := QRY || '  d.ven_local AS MLOCAL,  ';
+         QRY := QRY || '  ''POR ENVIAR'' AS ESTADO,  ';
+-        QRY := QRY ||
+-               '  ''COMPENSACION-VC-''||TO_CHAR(d.ven_fecha,''YYYYMMDD'')||''-''||d.ven_local||''-''||d.ven_rut AS DESCRIPCION,  ';
++        -- INI xintec-nruz 16-12-2026 FCDVT-37: texto del asiento (TextoPosicion en SAP) sin el RUT del cajero
++        -- antes: '  ''COMPENSACION-VC-''||TO_CHAR(d.ven_fecha,''YYYYMMDD'')||''-''||d.ven_local||''-''||d.ven_rut AS DESCRIPCION,  ';
++        QRY := QRY ||
++               '  ''COMPENSACION-VC-''||TO_CHAR(d.ven_fecha,''YYYYMMDD'')||''-''||d.ven_local AS DESCRIPCION,  ';
++        -- FIN xintec-nruz 16-12-2026 FCDVT-37
+         QRY := QRY || '  ''0'' AS NUMDEPOSITO, ';
+         QRY := QRY || '  ''0'' AS NUMERO_SAP, ';
+         QRY := QRY || '  ''0'' AS DESCRIPCION_PROBLEMA, ';
+@@ -1967,9 +1974,18 @@
+           QRY := QRY || ' where d.ven_fecha between ''' || FECHA_DESDE ||
+                  ''' and ''' || FECHA_HASTA || '''  ';
+         END IF;
+-      
+-        QRY := QRY ||
+-               ' group by d.ven_rut,d.ven_local,d.ven_fecha having sum(d.ven_monto)<>0 ) a  ';
++        -- INI xintec-nruz 16-12-2026 FCDVT-37: transicion. No entra en el grupo un movimiento que ya
++        -- salio en un paquete por cajero (COM-VC-<fecha>-<local>-<rut>, formato anterior):
++        -- asi no se envia dos veces a SAP. Con ven_rut nulo da el mismo texto que el paquete viejo.
++        QRY := QRY || ' AND NOT EXISTS (select 1 from sap_enviados2 s  ';
++        QRY := QRY || '  where s.a_numero_paquete = ''COM-VC-''||TO_CHAR(d.ven_fecha,''YYYYMMDD'')||''-''||d.ven_local||''-''||d.ven_rut)  ';
++        -- FIN xintec-nruz 16-12-2026 FCDVT-37
++      
++        -- INI xintec-nruz 16-12-2026 FCDVT-37: se agrupa por local y fecha de venta, sin d.ven_rut
++        -- antes: ' group by d.ven_rut,d.ven_local,d.ven_fecha having sum(d.ven_monto)<>0 ) a  ';
++        QRY := QRY ||
++               ' group by d.ven_local,d.ven_fecha having sum(d.ven_monto)<>0 ) a  ';
++        -- FIN xintec-nruz 16-12-2026 FCDVT-37
+         QRY := QRY || ' left join sap_enviados2 e  ';
+         QRY := QRY || ' on a.NUMERO_PAQUETE=e.a_numero_paquete  ';
+         QRY := QRY || ' where e.a_numero_paquete is null  ';
