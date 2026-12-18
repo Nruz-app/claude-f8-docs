@@ -1,0 +1,21 @@
+# MANIFIESTO FCDVT-37 - estado congelado: Vendedor/Cajero de Tottus Chile (SFCL) a SAP agrupado por fecha de venta y local
+# Fecha: 2026-12-16. Solo base: PKG_F8_INT_SAP.PRC_INS_SEL_DOC_CONTAB7 (op. 1, POR ENVIAR) en docs/sql/FCDVT-37. El exe no cambia. Scripts sin ejecutar.
+# Verificar desde D:\Fala\F8 (Git Bash): grep -v '^#' docs/MANIFIESTO_FCDVT-37.md5 | md5sum -c
+# Convencion: MD5 crudo del disco para todo; texto con CRLF, binarios (.png/.doc) crudos.
+a92e33385da8775770edfdef0ed21073 *docs/sql/FCDVT-37/00_LEEME.md
+190f996f8c597b0ac24898fd0e91428c *docs/sql/FCDVT-37/00_prechecks.sql
+8c20762b131665f31d164708b22072a5 *docs/sql/FCDVT-37/00b_respaldo_body.sql
+e1e53aa72ddc469bc62fa140d1fd3574 *docs/sql/FCDVT-37/01_parche_contab7_vc.diff
+6ef15e1d2313ecf495cd0097d552ebc0 *docs/sql/FCDVT-37/01_pkg_f8_int_sap_body.sql
+87ba105e73c7441b1d07cfa93f9a9680 *docs/sql/FCDVT-37/10_pruebas.sql
+6cc97a201f8cb2175728eaa01f13c5f3 *docs/sql/FCDVT-37/99_rollback.sql
+8f097a44a1336167095f0274c1afae1b *docs/sql/FCDVT-37/INSTALAR.sql
+a1678e8b920bfdf407d7e5b315bdaca6 *docs/sql/FCDVT-37/anterior/PKG_F8_INT_SAP_body_desa_2026-10-26.sql
+3933031ad42a3d495dc48cf30ad1cc65 *docs/Requerimiento-FCDVT-37/FCDVT-37.doc
+dc020bc5db39fc18867cdd5a0d9f8064 *docs/Requerimiento-FCDVT-37/image-20261013-201004.png
+0bee3d2cc58bda237b32edfa65cfcef1 *docs/Requerimiento-FCDVT-37/image-20261013-201025.png
+2898215ca4c747aa43c8ac18d1e74f63 *docs/Requerimiento-FCDVT-37/image-20261013-201048.png
+97103cb4cedab3b08539d1245473b9d5 *docs/Requerimiento-FCDVT-37/image-20261013-201104.png
+88a7cb0d53e793e1c3f1a2223c968952 *docs/Requerimiento-FCDVT-37/image-20261013-201158.png
+f1fea0e4f9d5e56f4f30ec15950b638e *docs/Requerimiento-FCDVT-37/image-20261013-201259.png
+1f36c97344edd5b21622ef4a29af5c64 *docs/README_FCDVT-37.md

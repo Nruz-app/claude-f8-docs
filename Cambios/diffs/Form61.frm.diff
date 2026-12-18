@@ -1,6 +1,43 @@
 --- PROD/Form61.frm
 +++ NUEVO/Form61.frm
-@@ -124,7 +124,7 @@
+@@ -112,6 +112,36 @@
+       TabIndex        =   24
+       Top             =   2640
+       Width           =   9975
++      Begin VB.ComboBox Combo16 
++         Height          =   315
++         Left            =   7440
++         Style           =   2  'Dropdown List
++         TabIndex        =   72
++         Top             =   1080
++         Visible         =   0   'False
++         Width           =   1695
++      End
++      Begin VB.Label Label_ctrl_bancos 
++         AutoSize        =   -1  'True
++         BackStyle       =   0  'Transparent
++         Caption         =   "Control Bancos"
++         BeginProperty Font 
++            Name            =   "MS Sans Serif"
++            Size            =   8.25
++            Charset         =   0
++            Weight          =   700
++            Underline       =   0   'False
++            Italic          =   0   'False
++            Strikethrough   =   0   'False
++         EndProperty
++         ForeColor       =   &H00000080&
++         Height          =   195
++         Left            =   6000
++         TabIndex        =   73
++         Top             =   1200
++         Visible         =   0   'False
++         Width           =   1305
++      End
+       Begin VB.ComboBox Combo15 
+          Height          =   315
+          Left            =   5880
+@@ -124,7 +154,7 @@
        Begin VB.ComboBox Combo12 
           Height          =   315
           Left            =   2640
@@ -9,7 +46,39 @@
           TabIndex        =   64
           Top             =   1680
           Visible         =   0   'False
-@@ -2575,7 +2575,14 @@
+@@ -1052,6 +1082,8 @@
+ Attribute VB_Creatable = False
+ Attribute VB_PredeclaredId = True
+ Attribute VB_Exposed = False
++'xintec-nruz 16-12-2026 FCDVT-66: códigos de Control Bancos (vta_facoparam tipo 50219), en el mismo orden que la lista de Combo16
++Private mCodCtrlBancos() As String
+ 
+ Sub HabilitaSegunPago(prt_tipo_pago As String)
+     Frame2.Enabled = True
+@@ -1087,6 +1119,9 @@
+     Combo10.Visible = False
+     Combo11.Visible = False
+     Label_region.Visible = False
++    'xintec-nruz 16-12-2026 FCDVT-66: Control Bancos solo se muestra en Giros ACH de Colombia
++    Combo16.Visible = False
++    Label_ctrl_bancos.Visible = False
+ ' CHILE
+ '1   Regalo
+ '2   CMR
+@@ -2567,6 +2602,12 @@
+             Combo10.ListIndex = 0
+             Combo11.ListIndex = Combo10.ListIndex
+             
++            'xintec-nruz 16-12-2026 FCDVT-66: Control Bancos (01 Corriente / 08 Ahorros) desde vta_facoparam; parte vacío y es obligatorio
++            Label_ctrl_bancos.Visible = True
++            Combo16.Visible = True
++            Call Combo_16_Faco
++            Combo16.ListIndex = -1
++            
+          Else
+              Combo10.Visible = False
+              Combo11.Visible = False
+@@ -2575,7 +2616,14 @@
           
           
           Call Combo_12_Faco
@@ -25,7 +94,18 @@
           'Xintec 11-05-2020 MAPE,MPAM y SPOR
           If (Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "MAPE" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "SPOR") Then
              Call Combo_13
-@@ -3188,6 +3195,20 @@
+@@ -2935,6 +2983,10 @@
+         Combo13.Visible = False '20
+         Combo14.Visible = False '21
+         Text_numcta.Visible = False '22
++        'xintec-nruz 16-12-2026 FCDVT-66: oculta y limpia Control Bancos
++        Combo16.Visible = False '23
++        Label_ctrl_bancos.Visible = False '24
++        Combo16.ListIndex = -1
+                 
+          
+ End Sub
+@@ -3188,6 +3240,26 @@
                         Exit Sub
           End If
          End If
@@ -42,11 +122,44 @@
 +                       Combo12.SetFocus
 +                       Exit Sub
 +         End If
++         'xintec-nruz 16-12-2026 FCDVT-66: el Control Bancos (01 Corriente / 08 Ahorros) es obligatorio en el Giro ACH de Colombia
++         If Combo16.ListIndex = -1 Then
++                       MsgBox " seleccione (Control Bancos)", vbCritical + vbDefaultButton1, Me.Caption
++                       Combo16.SetFocus
++                       Exit Sub
++         End If
 +        End If
                  
          Dim f As Integer
          Dim contador As Integer
-@@ -4351,6 +4372,56 @@
+@@ -3530,6 +3602,8 @@
+     sq = sq & " ,  mov_llave_sap "
+     sq = sq & " ,  mov_tipo_nif "
+     sq = sq & " ,  mov_region "
++    'xintec-nruz 16-12-2026 FCDVT-66: Control Bancos del Giro ACH
++    sq = sq & " ,  mov_control_bancos "
+         
+   End If
+   
+@@ -3591,6 +3665,8 @@
+     'sq = sq & ", " & Combo8.Text
+     sq = sq & " , '" & prt_region_co & "' "
+     'sq = sq & ", " & Combo11.Text
++    'xintec-nruz 16-12-2026 FCDVT-66: Control Bancos del Giro ACH (código de vta_facoparam tipo 50219)
++    sq = sq & " , '" & CodCtrlBancos() & "' "
+                         
+   End If
+    
+@@ -4080,6 +4156,8 @@
+    sq = sq & " ,m.mov_clave_banco     = RTRIM('" & prt_ClaveBancoCo & "')"
+    sq = sq & " ,m.mov_tipo_nif     = '" & prt_ClaveNifCo & "' "
+    sq = sq & " ,m.mov_region     = '" & prt_ClaveRegionCo & "' "
++   'xintec-nruz 16-12-2026 FCDVT-66: Control Bancos del Giro ACH
++   sq = sq & " ,m.mov_control_bancos     = '" & CodCtrlBancos() & "' "
+    sq = sq & " ,m.mov_id_banco     = RTRIM('" & prt_ClaveBancoCo & "')"
+    sq = sq & " ,m.mov_cta_bco     = '" & prt_ctacte_co & "' "
+    sq = sq & " ,m.mov_rut     = '" & prt_rut_co & "' "
+@@ -4351,6 +4429,56 @@
     
  End Sub
  
@@ -103,7 +216,103 @@
  Private Sub Combo13_Click()
   If Carga = "SI" Then Exit Sub
     
-@@ -5648,7 +5719,9 @@
+@@ -5091,6 +5219,84 @@
+     Exit Function
+ End Function
+ 
++'xintec-nruz 16-12-2026 FCDVT-66: llena Control Bancos (Combo16) con vta_facoparam tipo 50219, como "01 Corriente"; el código queda en mCodCtrlBancos
++Private Function Combo_16_Faco() As Boolean
++Dim cod As String
++Dim nombre As String
++Dim n As Integer
++
++On Error GoTo salir
++Set ConsultaTipoPago = CreateObject("ADODB.Recordset")
++With ConsultaTipoPago
++    .ActiveConnection = Ado_Conn
++    .CursorLocation = adUseClient
++    .CursorType = adOpenForwardOnly
++    .LockType = adLockReadOnly
++End With
++
++   sq = " select t.vta_ccodigo, " & _
++        " Trim (t.vta_xglosa) " & _
++        " from vta_facoparam t " & _
++        " Where t.vta_ccodtipo = 50219 " & _
++        " Order by t.vta_ccodigo asc "
++
++Combo_16_Faco = False
++Combo16.Clear
++ReDim mCodCtrlBancos(0)
++n = 0
++    Call ConsultaTipoPago.Open(sq)
++
++Carga = "SI"
++Do While Not ConsultaTipoPago.EOF
++      cod = Trim(CStr(ConsultaTipoPago.Fields(0).Value))
++      nombre = Trim("" & ConsultaTipoPago.Fields(1).Value)
++      
++      Combo16.AddItem Trim(cod & " " & nombre)
++      ReDim Preserve mCodCtrlBancos(n)
++      mCodCtrlBancos(n) = cod
++      n = n + 1
++      
++      Combo_16_Faco = True
++      ConsultaTipoPago.MoveNext
++Loop
++
++Set ConsultaTipoPago.ActiveConnection = Nothing
++ConsultaTipoPago.Close
++Carga = ""
++Exit Function
++
++salir:
++    Set ConsultaTipoPago.ActiveConnection = Nothing
++    Carga = ""
++    Combo_16_Faco = False
++    SystemMsg = "Problemas de comunicación con servidor, Control Bancos "
++    frmLogOraError.Show 1
++    Exit Function
++End Function
++
++'xintec-nruz 16-12-2026 FCDVT-66: código de Control Bancos elegido en Combo16 ("" si no hay selección)
++Private Function CodCtrlBancos() As String
++    CodCtrlBancos = ""
++    If Combo16.ListIndex >= 0 Then
++        If Combo16.ListIndex <= UBound(mCodCtrlBancos) Then
++            CodCtrlBancos = mCodCtrlBancos(Combo16.ListIndex)
++        End If
++    End If
++End Function
++
++'xintec-nruz 16-12-2026 FCDVT-66: deja elegido en Combo16 el código grabado; vacío o fuera de la lista, queda sin selección (sin error 383)
++Private Sub SelCtrlBancos(ByVal prt_cod As String)
++Dim i As Integer
++    Combo16.ListIndex = -1
++    If Trim(prt_cod) = "" Then Exit Sub
++    For i = 0 To Combo16.ListCount - 1
++        If mCodCtrlBancos(i) = Trim(prt_cod) Then
++            Combo16.ListIndex = i
++            Exit Sub
++        End If
++    Next i
++End Sub
++
+ 'CCG
+ 'XINTEC 02-03-2020
+ Private Function Combo_15() As Boolean
+@@ -5508,6 +5714,10 @@
+         sq = sq & ", trim(m.mov_clave_banco) " '25
+         sq = sq & ", trim(m.MOV_TIPO_NIF) " '26
+         sq = sq & ", trim(m.MOV_REGION) " '27
++        'xintec-nruz 16-12-2026 FCDVT-66: Control Bancos del Giro ACH de Colombia (campo 28; Perú usa 28 a 30 en su propia rama)
++        If Flg_Pais$ = "FACO" Then
++            sq = sq & ", trim(m.mov_control_bancos) " '28
++        End If
+         
+         'Xintec 11-05-2020 MAPE,MPAM y SPOR
+         If Flg_Pais$ = "PER" Or Flg_Pais$ = "FAOR" Or Flg_Pais$ = "HTPE" Or Flg_Pais$ = "MAPE" Or Flg_Pais$ = "MPAM" Or Flg_Pais$ = "SPOR" Then
+@@ -5648,7 +5858,9 @@
                  Text_email_co.Text = ConsultaCartaAviso.Fields(21).Value
                  'Combo6.Text = ConsultaCartaAviso.Fields(22).Value
                  'Combo12.Text = ConsultaCartaAviso.Fields(23).Value
@@ -114,3 +323,12 @@
                  Text_rut_co.Text = ConsultaCartaAviso.Fields(24).Value
                  prueba = ConsultaCartaAviso.Fields(25).Value
                  
+@@ -5668,6 +5880,8 @@
+                 Combo8.ListIndex = Combo9.ListIndex
+                 
+                 If (Flg_Pais$ = "FACO") Then
++                    'xintec-nruz 16-12-2026 FCDVT-66: deja elegido el Control Bancos grabado (vacío si el registro es anterior y Grabar lo pide)
++                    Call SelCtrlBancos("" & ConsultaCartaAviso.Fields(28).Value)
+                     Combo11.Text = ConsultaCartaAviso.Fields(27).Value
+                     Combo10.ListIndex = Combo11.ListIndex
+                 End If

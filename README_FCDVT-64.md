@@ -72,6 +72,8 @@ FCDVT-66 llegó en el mismo commit que este ticket (`efe3ed9`, 14-12-2026). Pide
   
   Hoy se respeta la decisión del usuario de mantener la lista.
 
+**Resuelto el 16-12-2026 (FCDVT-66):** Control Bancos es una casilla aparte (`Combo16`) con un tipo nuevo de `vta_facoparam`, **50219** (`'01'` Corriente, `'08'` Ahorros), y se graba en `MOV_CONTROL_BANCOS`. La lista de Cta Bancaria (50217–50218) **no cambia**. `docs/sql/FCDVT-66/00_prechecks.sql` Q2b muestra el contenido de 50217–50218, que cubre el pendiente 1. `Form61.frm` lleva los dos tickets; ver `README_FCDVT-66.md`.
+
 ## Decisiones
 
 | Fecha | Decisión | Quién |
@@ -136,3 +138,4 @@ Diff: `docs/Cambios/diffs/Form61.frm.diff` (+76 / −3). El `.frx` no cambia: `C
 | 15-12-2026 | Análisis, decisiones del usuario, implementación en `Form61.frm` y sincronización de `docs/Cambios/` |
 | 15-12-2026 | Se detecta la relación con FCDVT-66 (Control Bancos 01/08) |
 | 15-12-2026 | Estado congelado: `MANIFIESTO_FCDVT-64.md5` y `respaldos/FCDVT-64_2026-12-15_cta-bancaria-escritura.zip` |
+| 16-12-2026 | FCDVT-66 se implementa sobre este cambio en `Form61.frm` (respaldo `Form61.frm.bak_FCDVT-66` = estado de FCDVT-64). El manifiesto de FCDVT-64 ya no coincide con `FTEPROD/Form61.frm` |

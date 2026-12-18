@@ -1,4 +1,4 @@
-# Cambios para producción: FSCC-12901, FCDVT-14, FCDVT-56, FCDVT-10, FCDVT-259, FCDVT-287, FCDVT-285, FCDVT-27, FCDVT-32 y FCDVT-64
+# Cambios para producción: FSCC-12901, FCDVT-14, FCDVT-56, FCDVT-10, FCDVT-259, FCDVT-287, FCDVT-285, FCDVT-27, FCDVT-32, FCDVT-64 y FCDVT-66
 
 Generado el 22-10-2026, comparando la copia de producción `C:\Users\NRUZ\Downloads\FTEPROD` (**PROD**) con `D:\Fala\F8\FTEPROD` (**LOCAL**). Actualizado el 02-11-2026: `Form43.frm`, `Form133.frm` y `Form174.frm` se sincronizaron con LOCAL (cambios del 30-10 y 02-11). Actualizado el 03-11-2026: `Form174.frm` (fecha de prueba de Salir 02-11-2026 y clic en la grilla que abre Form175), `Form175.frm` + `.frx` nuevos y la línea `Form=Form175.frm` del `.vbp`. Más tarde el mismo día, `Form174.frm` con Exportar Excel como plantilla `.xlsx` (§2.4), y `Form174.frm` / `Form175.frm` con el estado CARGADO y el package multipaís. Actualizado el 04-11-2026: `Form174.frm` con el botón **Cargar** (`Command4_Click` → `PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba`, package propio, estado GRABADO) y `Form175.frm` con el log de la etapa GRABADO. Actualizado el 11-11-2026 (FCDVT-10): `MDIForm1.frm` y `Form174.frm` habilitan la carga masiva también para Tottus Chile (`SFCL`), con sus propios packages `PKG_F8_CARGA_MASIVA_YZ_SFCL` / `PKG_F8_GRABA_MASIVA_YZ_SFCL` (§2.3 y §2.4). Actualizado el 16-11-2026 (FCDVT-14): `Form174.frm` con **local, fecha y Descargar Excel** en la franja superior (antes Exportar Excel abajo), que descarga la Z y las Y grabadas con `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (§2.4). Actualizado el 16-11-2026 (FCDVT-259): ese Descargar Excel **se revirtió** y `Form174.frm` volvió a la versión del 11-11 (`FTEPROD/Form174.frm.bak_FCDVT-14_Descargar`); la exportación pasa a **`Form176.frm` + `.frx`, nuevo** (Exportar Cierres Y y Z a CSV, solo FACO, §2.7), con el submenú `EXPYZ` del botón Y y el permiso 461 en `MDIForm1.frm` (§2.3) y la línea `Form=Form176.frm` del `.vbp` (§2.5). Actualizado el 17-11-2026 (FCDVT-259): `Form176.frm` con la **regla de fechas nueva** — calendarios con ayer por defecto y tope ayer (sin límite hacia atrás, se quitó `MinDate`) y en Exportar un **rango máximo de 3 días incluidos** entre Fecha Inicio y Fecha Fin (se quitó el límite "Fecha Inicio ≥ hoy − 2") —, que restaura el bloque de fechas del servidor que estaba comentado en la copia de `FTEPROD/` (era el motivo del aviso "hoy (30-12-1899)"), §2.7. Actualizado el 18-11-2026 (FCDVT-259): bloque "Resultado de la exportación" de `Form176.frm` reordenado (ruta, formato y conteo en renglones separados, con más alto) para que no se superponga el texto cuando la ruta es larga; sin cambios en `.frx`. Actualizado el 19-11-2026 (FCDVT-10): `Form174.frm` con las **reglas de Colombia también para Tottus** (solo INGRESAR, sin Y1 automática ni MODIFICAR en la plantilla y en el aviso de Cargar), §2.4.
 
@@ -28,6 +28,8 @@ Actualizado el 09-12-2026 (mantenimiento): se regeneraron `diffs/Form174.frm.dif
 Actualizado el 10-12-2026 (FCDVT-285, plantilla de Chile): `Form174.frm` corrige **Exportar Excel** en Falabella Chile (`CHI`). El encabezado no cambia (101 columnas de `PKG_F8_CARGA_MASIVA_Z.fn_encabezado`, iguales a `docs/Requerimiento-FCDVT-285/Homologacion_Pantalla_Z_vs_Excel_Carga_CHI.xlsx`: no falta ninguna columna), pero la plantilla usaba la lógica de FACO, corrida 2 columnas porque Chile no tiene `NRO_Y` ni `TIPO`. Ahora: comentarios de cada encabezado propios de Chile (`GlosaColumnaZ` para la identificación y la glosa de `VTA_PAINT_Z` para los montos; antes glosas de FACO y vacíos desde la columna 57), `HORA` como texto en la columna D (antes quedaba con validación de entero y Excel rechazaba "18:05"), enteros en B:C, E:H y J en adelante, hoja Instrucciones y ejemplo de solo Z, y archivo sugerido `plantilla_carga_Z_CHI.xlsx`. FACO y SFCL no cambian. Respaldo previo: `FTEPROD/Form174.frm.bak_FCDVT-285`. El `.frx` no cambia (§2.4).
 
 Actualizado el 15-12-2026 (FCDVT-64): `Form61.frm` — en **Falabella Colombia (`FACO`)**, Giros ACH, la **Cta Bancaria** (`Combo12`) pasa de solo selección a lista + escritura (`Style 0`): solo dígitos, hasta 20, con autocompletado contra la lista; aparece vacía y es obligatoria al grabar. El valor sigue en `Combo12.Text`, así que el grabado no cambia. Perú y sus empresas siguen eligiendo de la lista. Sin scripts de base. Detalle en §2.9.
+
+Actualizado el 16-12-2026 (FCDVT-66): `Form61.frm` — en **Falabella Colombia (`FACO`)**, Giros ACH, nueva casilla **Control Bancos** (`Combo16`, solo selección) con **01 Corriente / 08 Ahorros**, que se leen de `vta_facoparam` tipo **50219** (registros nuevos). Aparece vacía y es obligatoria al grabar; se graba en la columna nueva `VTA_FACOMOVDET.MOV_CONTROL_BANCOS`. El archivo lleva FCDVT-64 + FCDVT-66. **Requiere** `docs/sql/FCDVT-66/INSTALAR.sql` antes del exe; el envío a SAP (`PKG_FACO_F8_INT_SAP`, `<ClaveControlBancos>`) va aparte, en `INSTALAR_SAP.sql`. Detalle en §2.10.
 
 Actualizado el 15-12-2026 (mantenimiento, `Módulo1.bas`):
 - El `Módulo1.bas` que llegó el 14-12 con el commit `efe3ed9` es el **de producción**, según confirmó el usuario. Por error había quedado en `archivos/` (lo que se lleva) y por eso `cambios check` fallaba: no tenía diff. Se movió a `PROD/Módulo1.bas` (md5 `74ae3437…`).
@@ -63,7 +65,7 @@ Contenido de esta carpeta:
 | 5 | `recaudacion.vbp` | FCDVT-14 + FCDVT-259 + FCDVT-27 | Agregar cuatro líneas (`Form174`, `Form175`, `Form176`, `Form177`) | +4 útiles | `d986352f…` | (no se copia, §2.5) |
 | 6 | `Form159.frm` + `Form159.frx` | FCDVT-27 + FCDVT-32 | Modificado | +840 / -60 | `2085ea41.` | `525750b8.` / `48b3fc2e.` |
 | 6b | `Form177.frm` | FCDVT-27 + FCDVT-32 | **Nuevo** (modal de la fecha contable; en Colombia POR ENVIAR, operación 22, dos calendarios: fecha contable y fecha envío; sin `.frx`) | +255 | - | `c66c7b21.` |
-| 7 | `Form61.frm` | FCDVT-64 | Modificado (`Form61.frx` sin cambios) | +76 / −3 | `1ccfcedb…` | `7313ab6b…` |
+| 7 | `Form61.frm` | FCDVT-64 + FCDVT-66 | Modificado (`Form61.frx` sin cambios) | +217 / −3 | `1ccfcedb…` | `1d337acc…` |
 | — | `Módulo1.bas` | Versión | **Falta hacerlo** | — | `74ae3437…` | Subir `Gversion` (§3). El original de producción ya está en `PROD/` |
 
 **No se llevan:**
@@ -376,6 +378,39 @@ En Giros ACH (`Combo2.Text = "71"`), "Cta Bancaria" (`Combo12`) era solo selecci
 
 `PROD/Form61.frm` es `FTEPROD/Form61.frm.bak_FCDVT-64`: el fuente de agosto de 2025, sin cambios de otros tickets. La copia de producción `C:\Users\NRUZ\Downloads\FTEPROD` ya no existe para compararla byte a byte. **Sin compilar.**
 
+Desde el 16-12-2026 el archivo lleva también FCDVT-66 (§2.10). `FTEPROD/Form61.frm.bak_FCDVT-66` es el estado con solo FCDVT-64 (md5 `7313ab6b…`).
+
+### 2.10 `Form61.frm`: Ingreso/Modificación de Certificados, Control Bancos del Giro ACH (FCDVT-66, Falabella Colombia)
+
+En Giros ACH (`Combo2.Text = "71"`) de Colombia se agrega la casilla **"Control Bancos"** (HU-18.1), junto a NIT y Región, con las opciones **01 Corriente** y **08 Ahorros**. Las opciones son registros nuevos de `vta_facoparam`: un tipo nuevo, **50219**, con dos códigos (`'01'` Corriente, `'08'` Ahorros). El código elegido se graba en la columna nueva `VTA_FACOMOVDET.MOV_CONTROL_BANCOS` y `PKG_FACO_F8_INT_SAP` lo envía a SAP como `<ClaveControlBancos>` (HU-18.2). Índice: `docs/README_FCDVT-66.md`.
+
+| Bloque (marca `xintec-nruz 16-12-2026 FCDVT-66`) | Dónde | Qué hace |
+|---|---|---|
+| Diseño | Dentro de `Frame2`, antes de `Combo15` | `Combo16` (`Style 2`, Left 7440, Top 1080, TabIndex 72) y `Label_ctrl_bancos` ("Control Bancos", Left 6000, Top 1200, TabIndex 73), invisibles. Sin marca, porque el diseñador no admite comentarios. Sin `List`: el `.frx` no cambia |
+| Declaraciones | Encabezado del módulo | `Private mCodCtrlBancos() As String`: los códigos, en el orden de la lista |
+| Carga | `Combo_16_Faco` (nueva) | `select vta_ccodigo, trim(vta_xglosa) from vta_facoparam where vta_ccodtipo = 50219 order by vta_ccodigo`; muestra "01 Corriente" y guarda "01" en `mCodCtrlBancos` |
+| Ayudas | `CodCtrlBancos()` y `SelCtrlBancos(cod)` (nuevas) | Devuelve el código elegido ("" sin selección) / deja elegido un código recorriendo la lista (si no está, queda sin selección: sin error 383) |
+| Visibilidad | `HabilitaSegunPago` | Al inicio oculta los dos controles para todos los tipos; en el caso "71" de FACO los muestra, carga la lista y deja `ListIndex = -1` (vacío) |
+| Limpieza | `limpiarObjetos71` | Oculta los dos controles y deja `ListIndex = -1` |
+| Validación | `Cmd_grabar_Click`, bloque FACO + "71" de FCDVT-64 | Sin selección: " seleccione (Control Bancos)" y no graba. Cubre el alta y la modificación |
+| Alta | `AgregaMovCartaAviso71` | Agrega `mov_control_bancos` = `CodCtrlBancos()` en el INSERT de FACO + 71 (la firma no cambia) |
+| Modificación | `ModificarMovCartaAvisoCo3` | `m.mov_control_bancos = CodCtrlBancos()` |
+| Carga al modificar | `DetalleMovCartaAviso` | En FACO lee `trim(m.mov_control_bancos)` (campo 28) y lo deja elegido con `SelCtrlBancos`, antes de la región |
+
+- **Base (`docs/sql/FCDVT-66/`):** `INSTALAR.sql` (`01` columna `MOV_CONTROL_BANCOS VARCHAR2(15)` + recompilación de dependientes; `02` filas 50219) **antes** de publicar el exe: sin la columna, el Giro ACH de Colombia da ORA-00904; sin las filas, la lista sale vacía y no se puede grabar. `INSTALAR_SAP.sql` (`03`, `PKG_FACO_F8_INT_SAP`) cuando SAP confirme el tag; si el body del ambiente no es el del clon (`00_prechecks` Q3), se aplica `03_parche_PRC_LOGDET_F8.diff` a mano.
+- **Perú y sus empresas:** sin cambios. Los controles nuevos quedan ocultos y el SQL nuevo está dentro de ramas `FACO`.
+- **Giros ACH anteriores:** quedan con `MOV_CONTROL_BANCOS` nulo; al modificarlos, el campo aparece vacío y se exige.
+- **`Form159` (Envío Contable) y `VTA_ENVIOCONTAB_FACO`:** sin cambios. El package lee el Giro ACH directo de `VTA_FACOMOVDET`.
+- **Qué probar (FACO, F8 Y → Certificados → Giros ACH):**
+  1. La casilla aparece vacía, con "01 Corriente" y "08 Ahorros".
+  2. Grabar sin elegirla: " seleccione (Control Bancos)" y no graba.
+  3. Elegir 08 Ahorros y grabar: `mov_control_bancos = '08'` (`10_pruebas.sql` P2).
+  4. Modificar ese certificado: carga 08; cambiar a 01 y grabar: queda 01.
+  5. Modificar un Giro ACH anterior al cambio: la casilla aparece vacía y se exige.
+  6. Otro tipo de certificado: la casilla no aparece.
+  7. Perú, tipo 71: la casilla no aparece y el alta funciona igual que antes.
+  8. Con `INSTALAR_SAP.sql`: el XML del `CRACH` lleva `<ClaveControlBancos>08</ClaveControlBancos>` (`10_pruebas.sql` P4).
+
 ## 3. Pasos sugeridos para el paso a producción
 
 1. **Base de producción, antes del exe:**
@@ -388,8 +423,9 @@ En Giros ACH (`Combo2.Text = "71"`), "Cta Bancaria" (`Combo12`) era solo selecci
    - FCDVT-32 (Falabella Colombia): `docs/sql/FCDVT-32/INSTALAR.sql` (`01` tabla + `02` spec + `03` body) y `04` (grant y **sinónimo** del usuario del exe). En una base con la versión del 09-12-2026 (test), `ACTUALIZAR_20261211.sql` en su lugar (agrega `D_FECHA_IDPAREO`, borra las correcciones de solo fecha de venta y quita `D_FECHA_VENTA`). Lo usa `Form159` en FACO. Es independiente de FCDVT-27.
    - FCDVT-285 (Falabella Chile): `docs/sql/FCDVT-285/INSTALAR.sql` (02 y 03, `PKG_F8_EXPORTA_MASIVA_Z`), después de FCDVT-1, y `04` si el exe usa otro usuario. Lo usa `Form176` para CHI. Aparte, **junto con** el exe nuevo, `01_menu_exporta_z.sql` (permiso 463 de Chile).
    - FCDVT-64 (Falabella Colombia): **sin scripts**. `Form61` no requiere cambios de base.
+   - FCDVT-66 (Falabella Colombia): `docs/sql/FCDVT-66/00_prechecks.sql` y `INSTALAR.sql` (`01` columna `VTA_FACOMOVDET.MOV_CONTROL_BANCOS` + `02` `vta_facoparam` 50219) **antes** del exe: `Form61` los usa en los Giros ACH de Colombia. Aparte, cuando SAP confirme el tag `<ClaveControlBancos>`, `INSTALAR_SAP.sql` (`PKG_FACO_F8_INT_SAP`) o el parche a mano si `00_prechecks` Q3 da DISTINTO; respaldar antes el body de producción.
    - El cron de cierre diario (`docs/sql/FSCC-12901_CIERRE_DIARIO/`, que con FCDVT-56 incluye la etapa sin venta). Desde el 18-11 `Form174` ya no lo llama desde Salir (§2.4), así que el exe **no** depende de él; el cron se programa aparte (nhal1).
-2. **Fuentes:** copiar desde `archivos/` a la carpeta del proyecto de producción `Form133.frm`, `Form43.frm`, `MDIForm1.frm`, `Form174.frm`, `Form174.frx`, `Form175.frm`, `Form175.frx`, `Form176.frm`, `Form176.frx`, `Form159.frm`, `Form159.frx`, `Form177.frm` y `Form61.frm` (FCDVT-64; su `.frx` no cambia), y agregar `Form=Form174.frm`, `Form=Form175.frm`, `Form=Form176.frm` y `Form=Form177.frm` al `.vbp`. No convertir la codificación: los archivos van en Windows-1252 con CRLF.
+2. **Fuentes:** copiar desde `archivos/` a la carpeta del proyecto de producción `Form133.frm`, `Form43.frm`, `MDIForm1.frm`, `Form174.frm`, `Form174.frx`, `Form175.frm`, `Form175.frx`, `Form176.frm`, `Form176.frx`, `Form159.frm`, `Form159.frx`, `Form177.frm` y `Form61.frm` (FCDVT-64 + FCDVT-66; su `.frx` no cambia), y agregar `Form=Form174.frm`, `Form=Form175.frm`, `Form=Form176.frm` y `Form=Form177.frm` al `.vbp`. No convertir la codificación: los archivos van en Windows-1252 con CRLF.
 3. **Versión:** subir `Global Const Gversion` en `Módulo1.bas` (hoy `"3.4.9"`) y `vta_parametros.vta_ultversion` de cada país (CLAUDE.md §2). Después, `cambios sync Módulo1.bas`: el original ya está en `PROD/Módulo1.bas`. Si no se hace, el exe no arranca o se autoactualiza a otra versión.
 4. **Compilar** `f8a.exe`. El IDE no debe generar ningún `Form*.log`.
 5. **Probar en producción:** los puntos "Qué probar" de §2.1 a §2.4, §2.7, §2.8 y §2.9.
