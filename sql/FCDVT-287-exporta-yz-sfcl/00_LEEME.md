@@ -131,6 +131,7 @@ Ver `pruebas/LEEME.md`. Resumen:
 
 ## Pendientes / notas
 
+- **21-12-2026, error en prod:** `ORA-20006 ... el encabezado tiene la columna "REC_MFPAY" que no existe en VTA_SFCLLIBVTA ni en VTA_SFCLZZZ`. En prod `VTA_SFCLZZZ` no tiene `REC_MFPAY` (test sí). `fn_expr` la emite siempre en `0` (cualquier otra columna faltante sigue dando ORA-20006) y `00_prechecks.sql` §5 la da por buena. Recompilar `03_pkg_f8_exporta_masiva_yz_sfcl_body.sql` como dueño en prod y test.
 - No se compiló (no hay VB6 en esta máquina) ni se ejecutó DDL/DML.
 - El permiso 461 de SFCL va **con** el exe nuevo.
 - `Form19Y` de SFCL graba `vta_secuencia_srx = HHMM` (la hora), no la

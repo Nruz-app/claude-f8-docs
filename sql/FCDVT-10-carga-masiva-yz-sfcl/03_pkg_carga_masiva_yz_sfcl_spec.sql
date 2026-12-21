@@ -43,6 +43,9 @@ create or replace package PKG_F8_CARGA_MASIVA_YZ_SFCL as
   -- mide 1031 caracteres (74 columnas) y el package compilaba VALID, pero
   -- reventaba ORA-06502 "character string buffer too small" al instanciarse
   -- (Buscar: "PKG_F8_CARGA_MASIVA_YZ_SFCL, carga 0"); FACO mide 760 y no lo ve.
+  -- xintec-nruz 21-12-2026 FCDVT-10: REC_MFPAY se mantiene en la plantilla (74
+  -- columnas) y en VTA_SFCLCARGA_YZ_DET, pero no existe en VTA_SFCLZZZ de
+  -- prod: 04c no la graba y el Exportar (FCDVT-287) la emite en 0.
   c_encabezado constant varchar2(4000) :=
        'FECHA;LOCAL;TERMINAL;NRO_Y;HORA;SECUENCIA;NUM_BOLETA;VENDEDOR;CONT_REPOSICION;TIPO;TIPO_CARGA'
     || ';VTA_MONTOBOL;VTA_MONTONCR;VTA_MONTOFAC;VTA_MMONTONDB;VTA_MONTOGUIA'

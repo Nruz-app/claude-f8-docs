@@ -19,6 +19,9 @@
 --   - una columna del encabezado que no exista en libvta ni en zzz ya no
 --     sale como 0 en silencio: ORA-20006 con el nombre (en FACO un nombre
 --     mal escrito corrompe el CSV sin avisar).
+--   - xintec-nruz 21-12-2026 FCDVT-287: excepcion REC_MFPAY, que no existe en
+--     VTA_SFCLZZZ de prod (si en test): sale siempre 0 (antes ORA-20006 en
+--     prod). Cualquier otra columna faltante sigue dando ORA-20006.
 -- El select se arma con SQL dinamico porque las columnas salen del
 -- encabezado de la plantilla: cada columna de montos se valida contra
 -- user_tab_columns de VTA_SFCLLIBVTA y VTA_SFCLZZZ antes de
@@ -107,6 +110,12 @@ create or replace package body PKG_F8_EXPORTA_MASIVA_YZ_SFCL as
       return q'[case when l.vta_tiporeg = 'F8' then 'Z' else 'Y' end]';
     elsif v_col = 'TIPO_CARGA' then
       return q'['INGRESAR']';
+    end if;
+
+    -- xintec-nruz 21-12-2026 FCDVT-287: REC_MFPAY no existe en VTA_SFCLZZZ de prod; el
+    -- CSV la lleva en 0 (la carga, 04c de FCDVT-10, tampoco la graba)
+    if v_col = 'REC_MFPAY' then
+      return q'['0']';
     end if;
 
     -- Montos: VTA_* primero en libvta; el resto primero en zzz

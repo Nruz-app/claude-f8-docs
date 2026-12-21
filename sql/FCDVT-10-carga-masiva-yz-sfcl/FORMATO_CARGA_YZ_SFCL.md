@@ -35,7 +35,7 @@ Cada campo va a su columna, igual que en FACO y que Form19 para la Z (Grid0: SEC
 - Enteros, sin separador de miles ni decimales, con signo menos si corresponde; hasta 12 dígitos.
 - **Vacío = 0**, como en Colombia.
 - Venta → `VTA_SFCLLIBVTA`: `vta_montobol`, `vta_montoncr`, `vta_montofac`, `vta_mmontondb`, `vta_montoguia`; `vta_totalvta` = su suma (como `Form19.GrabarTerceraZZZ` rama SFCL).
-- El resto → la columna del mismo nombre de `VTA_SFCLZZZ`. El trigger `TRG_VTA_SFCLZZZ_I` actualiza `VTA_SFCLTARJ` y el movimiento 'AL' (Cargar inserta la libvta antes de la zzz).
+- El resto → la columna del mismo nombre de `VTA_SFCLZZZ`, **salvo `REC_MFPAY`** (21-12-2026): no existe en `VTA_SFCLZZZ` de producción, así que se acepta en el CSV y queda en `VTA_SFCLCARGA_YZ_DET` (cuenta para la validación Z = suma de las Y), pero `04c` no la graba. Conviene informarla vacía o en 0. El trigger `TRG_VTA_SFCLZZZ_I` actualiza `VTA_SFCLTARJ` y el movimiento 'AL' (Cargar inserta la libvta antes de la zzz).
 
 ## 4. Reglas por terminal-día (las de Colombia)
 

@@ -124,19 +124,23 @@ create or replace package body PKG_F8_GRABA_MASIVA_YZ_SFCL as
     end if;
   end pr_ins_libvta;
 
-  -- Inserta la fila de VTA_SFCLZZZ (columnas 17 a 74 del CSV) como
+  -- Inserta la fila de VTA_SFCLZZZ (columnas 17 a 74 del CSV, menos
+  -- REC_MFPAY: 57 conceptos) como
   -- Form19Y.arma_query_rec. El trigger TRG_VTA_SFCLZZZ_I actualiza
   -- VTA_SFCLTARJ y el movimiento 'AL'.
   procedure pr_ins_zzz (p_carga in number,
                         p_linea in number,
                         p_tk    in number) is
   begin
+    -- xintec-nruz 21-12-2026 FCDVT-10: REC_MFPAY no existe en VTA_SFCLZZZ de prod; se lee
+    -- del CSV (queda en VTA_SFCLCARGA_YZ_DET) pero no se graba
+    -- (antes rec_mfpay / d.rec_mfpay en las dos listas).
     insert into VTA_SFCLZZZ
       (rec_techkey, rec_fechaproceso,
        rec_mefectivo, rec_mchkdia, rec_mchkfecha, rec_mtransbank, rec_msodimac,
        rec_mcmr, rec_mtregalo, rec_mtotconvenio, rec_mchkfala, rec_mtotfacxcob,
        rec_mncredito, rec_mtde, rec_tarjedenred, rec_tarjamipass, rec_tarjsodexo,
-       rec_mcanjepuntos, mtotgiftcorp, rec_mfpay, rec_mdotaciones, rec_mretiros,
+       rec_mcanjepuntos, mtotgiftcorp, rec_mdotaciones, rec_mretiros,
        rec_matesoramiento, rec_mabonocmr, rec_mtotsif, rec_mavancecmr, rec_mintereses,
        rec_mtransferencia, rec_mretirotrans, rec_mtransferenciaint, rec_mreversatransint,
        rec_mretirotransint, rec_mtotatrf, rec_mtotalrevtrf, rec_mabonotde, rec_mrevabonotde,
@@ -149,7 +153,7 @@ create or replace package body PKG_F8_GRABA_MASIVA_YZ_SFCL as
            d.rec_mefectivo, d.rec_mchkdia, d.rec_mchkfecha, d.rec_mtransbank, d.rec_msodimac,
            d.rec_mcmr, d.rec_mtregalo, d.rec_mtotconvenio, d.rec_mchkfala, d.rec_mtotfacxcob,
            d.rec_mncredito, d.rec_mtde, d.rec_tarjedenred, d.rec_tarjamipass, d.rec_tarjsodexo,
-           d.rec_mcanjepuntos, d.mtotgiftcorp, d.rec_mfpay, d.rec_mdotaciones, d.rec_mretiros,
+           d.rec_mcanjepuntos, d.mtotgiftcorp, d.rec_mdotaciones, d.rec_mretiros,
            d.rec_matesoramiento, d.rec_mabonocmr, d.rec_mtotsif, d.rec_mavancecmr, d.rec_mintereses,
            d.rec_mtransferencia, d.rec_mretirotrans, d.rec_mtransferenciaint, d.rec_mreversatransint,
            d.rec_mretirotransint, d.rec_mtotatrf, d.rec_mtotalrevtrf, d.rec_mabonotde, d.rec_mrevabonotde,

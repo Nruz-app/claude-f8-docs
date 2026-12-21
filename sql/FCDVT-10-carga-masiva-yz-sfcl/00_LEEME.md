@@ -56,6 +56,7 @@ Según `docs/README_FCDVT-10.md`, en test quedó instalada la versión del 11-11
 
 ## Riesgos y pendientes
 
+- **`REC_MFPAY` (21-12-2026):** no existe en `VTA_SFCLZZZ` de producción (sí en test). La plantilla sigue con 74 columnas y `DET` la conserva, pero `04c` (`pr_ins_zzz`) ya no la inserta en `VTA_SFCLZZZ` y `00_prechecks.sql` §1 la excluye. En prod y test hay que recompilar `04c` como dueño (y `03` si se quiere el comentario; el literal no cambia).
 - **Conceptos nuevos:** si Tottus agrega un concepto a `VTA_PAINT_Z`, la carga no lo trae hasta sumarlo a la lista fija (`02`, `03`, `04`, `04c`), como en Colombia. `00_prechecks.sql` §2 lo detecta.
 - `TRG_VTA_SFCLZZZ_I` (before insert en zzz) busca la Y en libvta por techkey para `VTA_SFCLTARJ`: Cargar inserta libvta antes que zzz, como Form19Y.
 - `98_limpia_prueba.sql` no revierte `VTA_SFCLTARJ` ni los movimientos 'AL' (trae la consulta para verlos) y no borra la `termstat` de la Z cuando el terminal-día ya venía cargado por otra carga.

@@ -17,6 +17,8 @@ column object_name format a32
 -- (antes: forma de VTA_PAINT_Z y formula de la Z, anterior_2026-11-19/).
 
 prompt ===== 1) Lista fija de conceptos (63) que NO existe en VTA_SFCLLIBVTA (5 de venta) / VTA_SFCLZZZ (58) (ESPERADO: 0 filas) =====
+-- xintec-nruz 21-12-2026 FCDVT-10: REC_MFPAY se excluye (no existe en VTA_SFCLZZZ de prod;
+-- 04c no la graba).
 with l as (
   select 'VTA_MONTOBOL;VTA_MONTONCR;VTA_MONTOFAC;VTA_MMONTONDB;VTA_MONTOGUIA;REC_MEFECTIVO'
       || ';REC_MCHKDIA;REC_MCHKFECHA;REC_MTRANSBANK;REC_MSODIMAC;REC_MCMR;REC_MTREGALO'
@@ -36,7 +38,8 @@ with l as (
 )
 select c.pos, c.col
   from c
- where not exists (select 1 from user_tab_columns t
+ where c.col <> 'REC_MFPAY'
+   and not exists (select 1 from user_tab_columns t
                     where t.table_name = case when c.pos <= 5 then 'VTA_SFCLLIBVTA' else 'VTA_SFCLZZZ' end
                       and t.column_name = c.col)
  order by c.pos;

@@ -53,6 +53,11 @@ begin
     select count(*) into v_n from user_tab_columns
      where column_name = upper(trim(v_col))
        and table_name in ('VTA_SFCLLIBVTA', 'VTA_SFCLZZZ');
+    -- xintec-nruz 21-12-2026 FCDVT-287: REC_MFPAY no existe en VTA_SFCLZZZ de prod; el
+    -- package la emite en 0 sin buscarla
+    if upper(trim(v_col)) = 'REC_MFPAY' then
+      v_n := 1;
+    end if;
     if v_n = 0 then
       v_falta := v_falta + 1;
       dbms_output.put_line('FALTA: ' || v_col);

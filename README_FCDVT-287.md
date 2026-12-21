@@ -100,3 +100,7 @@ filtro `vta_tiporeg in ('F8','Y') and vta_estado='A'`. Una columna inexistente
   medios de ACT. GIFT CARD, TARJETA EXT., PREPAGO MOVISTAR, CANJE DE PUNTOS) son
   títulos no editables en la pantalla y no llevan columna. Mismo formato que el de
   Chile (`Req-FCDVT-285-exporta-z-chi/`).
+- **21-12-2026**: error en prod al Exportar SFCL (`ORA-20006`, `REC_MFPAY` no existe en
+  `VTA_SFCLZZZ` de prod). `03_pkg_f8_exporta_masiva_yz_sfcl_body.sql`: `REC_MFPAY` sale siempre 0;
+  `00_prechecks.sql` §5 la exceptúa. En FCDVT-10, `04c` deja de grabarla. Sin cambio de exe.
+  Falta recompilar el body `03` (y `04c` de FCDVT-10) como dueño en prod y test.
