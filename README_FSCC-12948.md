@@ -20,8 +20,8 @@ Punto de entrada para retomar **FSCC-12948**: hacer match automático de las tra
 | Frente | Estado |
 |---|---|
 | Lectura de objetos en desarrollo (`INTRANETDE`) | ✔ Completo (14-10) |
-| Línea base del DDL actual | ✔ `docs/sql/FSCC-12948/ddl_actual_desarrollo/` |
-| Prechecks de solo lectura | ✔ `docs/sql/FSCC-12948/00_prechecks.sql` (probado en desarrollo) |
+| Línea base del DDL actual | ✔ `docs/sql/FSCC-12948-rematch-prosegur/ddl_actual_desarrollo/` |
+| Prechecks de solo lectura | ✔ `docs/sql/FSCC-12948-rematch-prosegur/00_prechecks.sql` (probado en desarrollo) |
 | Job del cron | ✘ No existe en desarrollo (`USER_JOBS` y `USER_SCHEDULER_JOBS` vacíos) |
 | Corrección del hallazgo 1 (duplicados / `VALIDA = 1`) | ✔ Scripts `01` (SP) y `02` (trigger) + `99_rollback.sql`; **sin ejecutar** (14-10) |
 | Corrección del hallazgo 5 (fecha `TRANSACTION_DATE`) | ✔ En `01` y `02`; validada como consulta en test (14-10); **sin ejecutar** |
@@ -35,17 +35,17 @@ Punto de entrada para retomar **FSCC-12948**: hacer match automático de las tra
 | Ruta | Qué es |
 |---|---|
 | `docs/README_FSCC-12948.md` | Este índice |
-| `docs/sql/FSCC-12948/README.md` | Qué contiene la carpeta de scripts |
-| `docs/sql/FSCC-12948/00_prechecks.sql` | Solo lectura: objetos, cola por estado, duplicados, cola sobre transacciones ya cuadradas, pendientes con/sin venta POST, job, log |
-| `docs/sql/FSCC-12948/01_pkg_transacc_depo_queue.sql` | Package `PKG_TRANSACC_DEPO_QUEUE`. `FN_VALIDA_MATCH(idtrx, local, terminal, fecha [, id_prosegur, id_queue])`: la validación del match (`VALIDA = 0`, barcode informado, local/terminal, `TRANSACTION_DATE` del día de `VTA_FECHA`, `VTA_TEMPESC` corr 8, sin otra fila viva en la cola); devuelve el ID o 0, no lee `VTA_TEMP_CAB` (evita tabla mutante) ni hace DML. `PROC_TRANSACC_DEPO_QUEUE`: el SP del cron de antes, que lee la venta encolada, valida con la función (0 → `OMITIDO -> …`, sin llamar al package) y le pasa `TRANSACTION_DATE` a `EXISTE_VTA_TEMPESC` |
-| `docs/sql/FSCC-12948/02_trg_transacc_depo_queue.sql` | Trigger: si es tipo 53 llama a `FN_VALIDA_MATCH` y encola PENDIENTE si devuelve un ID |
-| `docs/sql/FSCC-12948/03_drop_proc_transacc_depo_queue.sql` | Borra el SP suelto `PROC_TRANSACC_DEPO_QUEUE` |
-| `docs/sql/FSCC-12948/INSTALAR.sql` | Ejecuta `01`, `02` y `03` y muestra el estado (package y body `VALID`, trigger `ENABLED`, SP suelto inexistente) |
-| `docs/sql/FSCC-12948/99_rollback.sql` | Vuelve el SP suelto y el trigger a la línea base y borra el package |
-| `docs/sql/FSCC-12948/anterior_2026-10-15/` | Versión del 15-10 (SP y trigger con la validación repetida). Referencia |
+| `docs/sql/FSCC-12948-rematch-prosegur/README.md` | Qué contiene la carpeta de scripts |
+| `docs/sql/FSCC-12948-rematch-prosegur/00_prechecks.sql` | Solo lectura: objetos, cola por estado, duplicados, cola sobre transacciones ya cuadradas, pendientes con/sin venta POST, job, log |
+| `docs/sql/FSCC-12948-rematch-prosegur/01_pkg_transacc_depo_queue.sql` | Package `PKG_TRANSACC_DEPO_QUEUE`. `FN_VALIDA_MATCH(idtrx, local, terminal, fecha [, id_prosegur, id_queue])`: la validación del match (`VALIDA = 0`, barcode informado, local/terminal, `TRANSACTION_DATE` del día de `VTA_FECHA`, `VTA_TEMPESC` corr 8, sin otra fila viva en la cola); devuelve el ID o 0, no lee `VTA_TEMP_CAB` (evita tabla mutante) ni hace DML. `PROC_TRANSACC_DEPO_QUEUE`: el SP del cron de antes, que lee la venta encolada, valida con la función (0 → `OMITIDO -> …`, sin llamar al package) y le pasa `TRANSACTION_DATE` a `EXISTE_VTA_TEMPESC` |
+| `docs/sql/FSCC-12948-rematch-prosegur/02_trg_transacc_depo_queue.sql` | Trigger: si es tipo 53 llama a `FN_VALIDA_MATCH` y encola PENDIENTE si devuelve un ID |
+| `docs/sql/FSCC-12948-rematch-prosegur/03_drop_proc_transacc_depo_queue.sql` | Borra el SP suelto `PROC_TRANSACC_DEPO_QUEUE` |
+| `docs/sql/FSCC-12948-rematch-prosegur/INSTALAR.sql` | Ejecuta `01`, `02` y `03` y muestra el estado (package y body `VALID`, trigger `ENABLED`, SP suelto inexistente) |
+| `docs/sql/FSCC-12948-rematch-prosegur/99_rollback.sql` | Vuelve el SP suelto y el trigger a la línea base y borra el package |
+| `docs/sql/FSCC-12948-rematch-prosegur/anterior_2026-10-15/` | Versión del 15-10 (SP y trigger con la validación repetida). Referencia |
 | `docs/MANIFIESTO_FSCC-12948.md5` | Huellas MD5 del estado congelado (19-10) |
 | `docs/respaldos/FSCC-12948_2026-10-19_pkg-cola.zip` | Respaldo de `docs/` (sin `respaldos/`) y `CLAUDE.md` (19-10). El anterior, `FSCC-12948_2026-10-15_scripts-listos.zip`, tiene la versión SP + trigger |
-| `docs/sql/FSCC-12948/ddl_actual_desarrollo/01…05` | Fuente tal como está en `INTRANETDE` (tabla cola, trigger, SP, package spec/body). Referencia, **no para ejecutar** |
+| `docs/sql/FSCC-12948-rematch-prosegur/ddl_actual_desarrollo/01…05` | Fuente tal como está en `INTRANETDE` (tabla cola, trigger, SP, package spec/body). Referencia, **no para ejecutar** |
 | `FTEPROD/Form172.frm`, `FTEPROD/Form173.frm` | Pantallas de cuadratura API vs cartola y rematch manual |
 
 ## 4. Objetos
@@ -162,12 +162,12 @@ EXISTE_VTA_TEMPESC (FLG_PAIS NULL = tablas de Chile sin prefijo)
 - **Regla:** en desarrollo y test solo consultas de lectura; los scripts que crean o modifican objetos los ejecuta el usuario.
 - **Conexión a test:** misma EZConnect, usuario `UINTRANETTS` y, después de conectar, `alter session set current_schema = INTRANETTS`. Las claves están en los INI de `FTEPROD/` (`Setup_NK_DESA.ini` y `Setup_NK_TEST.ini`, sección `[CONNECT]`, codificadas con `Passwords()`); no se copian a ningún documento.
 - En sqlplus, una línea en blanco dentro de una sentencia la corta: los scripts no las tienen.
-- Empezar por `docs/sql/FSCC-12948/00_prechecks.sql` y comparar con §7 / §7b.
+- Empezar por `docs/sql/FSCC-12948-rematch-prosegur/00_prechecks.sql` y comparar con §7 / §7b.
 - Abrir `docs/MANIFIESTO_FSCC-12948.md5` y comprobar que los scripts no cambiaron desde el 15-10: `grep -v '^#' docs/MANIFIESTO_FSCC-12948.md5 | md5sum -c` (desde `C:\Repositorio-f8\F8`).
 
 ### 9b. Checklist de instalación y prueba en test (la ejecuta el usuario)
 
-Conectado como el dueño de las tablas y parado en `docs/sql/FSCC-12948/`:
+Conectado como el dueño de las tablas y parado en `docs/sql/FSCC-12948-rematch-prosegur/`:
 
 1. `@00_prechecks.sql` (solo lectura) y guardar la salida.
 2. `@INSTALAR.sql` → el package (spec y body) y el trigger deben quedar `VALID` / `ENABLED`, `show errors` sin errores y el SP suelto `PROC_TRANSACC_DEPO_QUEUE` ya no debe existir.
@@ -192,7 +192,7 @@ Conectado como el dueño de las tablas y parado en `docs/sql/FSCC-12948/`:
 | # | Fecha | Qué se hizo | Resultado |
 |---|---|---|---|
 | 1 | 14-10 | Lectura en `INTRANETDE` de la cola, el trigger, el SP y el package; revisión de los datos de la cola y de las transacciones sin match; comparación con `INTRANETTS` | §4–§7 |
-| 2 | 14-10 | Carpeta `docs/sql/FSCC-12948/` con la línea base del DDL (ASCII, sin esquema) y `00_prechecks.sql` probado en desarrollo | §3 |
+| 2 | 14-10 | Carpeta `docs/sql/FSCC-12948-rematch-prosegur/` con la línea base del DDL (ASCII, sin esquema) y `00_prechecks.sql` probado en desarrollo | §3 |
 | 3 | 14-10 | Propuesta del usuario: el SP debe tomar solo `VALIDA = 0`, como el trigger. Scripts `01` (SP con `VALIDA = 0` y `NO_DATA_FOUND` → OMITIDO), `02` (trigger con `NOT EXISTS` en la cola) y `99_rollback.sql`. `diff` contra la línea base: solo esos cambios. **Sin ejecutar** | §6 hallazgo 1 |
 | 4 | 14-10 | A pedido del usuario, el `SELECT` del SP (`01`) revalida **todas** las condiciones del trigger (no solo `VALIDA = 0`) contra el `VTA_IDTRX` de la cola, más `BARCODE IS NOT NULL` y `ROWNUM = 1`. Probado como consulta en desarrollo: ID 121 → 1 fila; ID 2447 → 0 filas | §6 hallazgo 1 |
 | 5 | 14-10 | El usuario reportó que su prueba en test no se encoló. Diagnóstico de solo lectura, condición por condición: solo fallaba la fecha (contable 15-10 contra venta 14-10). `01` y `02` pasan a cruzar por `TRANSACTION_DATE`. Validado como consulta en test (actual 0, nuevo 103249) | §6 hallazgo 5, §7b |

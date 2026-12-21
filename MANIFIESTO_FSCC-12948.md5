@@ -6,18 +6,18 @@
 # 2026-10-26 (2): CLAUDE.md con el clon offline del esquema (docs/ddl/, manifiesto propio MANIFIESTO_DDL.md5); actualizado solo el MD5 de CLAUDE.md (y de README_FSCC-12901.md donde aplica)
 # 2026-11-03: se registra el MD5 de CLAUDE.md (cambios del 02-11)
 63422b24cc0c80107745a7ceb3fd69d3 *CLAUDE.md
-ee3fe0bd15b2b54f78310c42b4fe69f5 *docs/README_FSCC-12948.md
-785de206015926187f95bbc990803c4c *docs/sql/FSCC-12948/00_prechecks.sql
-640fbc7912fe8cb2d832ecb5fd657bc4 *docs/sql/FSCC-12948/01_pkg_transacc_depo_queue.sql
-73943425ba7748258f53049c87a9c284 *docs/sql/FSCC-12948/02_trg_transacc_depo_queue.sql
-cf8df20a5b0e12b3b1255cdd0e077837 *docs/sql/FSCC-12948/03_drop_proc_transacc_depo_queue.sql
-be7bde051cbe4e0db804e9a3d197c538 *docs/sql/FSCC-12948/99_rollback.sql
-37a8c740f6d203a13787cb69220afb95 *docs/sql/FSCC-12948/INSTALAR.sql
-48d9fe775c6f744246016a322ed1ad6a *docs/sql/FSCC-12948/README.md
-3d54a43d93ef7d1158ebf3d7080f149d *docs/sql/FSCC-12948/anterior_2026-10-15/01_proc_transacc_depo_queue.sql
-fdd80e561a1c339170c7a183fab1c798 *docs/sql/FSCC-12948/anterior_2026-10-15/02_trg_transacc_depo_queue.sql
-cba8fec522af3065f7e5b962fe12b172 *docs/sql/FSCC-12948/ddl_actual_desarrollo/01_tabla_prosegur_transactions_queue.sql
-e957223c8aa0b02f2d55070c04b2b0b0 *docs/sql/FSCC-12948/ddl_actual_desarrollo/02_trg_transacc_depo_queue.sql
-ff8be11546adb24cd3bc60547a5152b7 *docs/sql/FSCC-12948/ddl_actual_desarrollo/03_proc_transacc_depo_queue.sql
-729d35a6b2d230bbedce89522e880e8f *docs/sql/FSCC-12948/ddl_actual_desarrollo/04_f8_transacc_depo_pkg_spec.sql
-bce391791cb8cea27a25c87c1f519b3e *docs/sql/FSCC-12948/ddl_actual_desarrollo/05_f8_transacc_depo_pkg_body.sql
+2337e8319274110f6bdc5158eb304ffe *docs/README_FSCC-12948.md
+e59d24b790100331ec13931d05a28f72 *docs/sql/FSCC-12948-rematch-prosegur/00_prechecks.sql
+e5b1539a9b8b82c5255ab82ef567cfca *docs/sql/FSCC-12948-rematch-prosegur/01_pkg_transacc_depo_queue.sql
+4140f0cfd3463d59884c7c56a380613c *docs/sql/FSCC-12948-rematch-prosegur/02_trg_transacc_depo_queue.sql
+2c49baee7621e0173bd935a3b3388be4 *docs/sql/FSCC-12948-rematch-prosegur/03_drop_proc_transacc_depo_queue.sql
+bd7d15c12abdb9cbf419b8dded978a83 *docs/sql/FSCC-12948-rematch-prosegur/99_rollback.sql
+94caab25b0581aedbc2ede2a1bf51d79 *docs/sql/FSCC-12948-rematch-prosegur/INSTALAR.sql
+ed4d483016f73219e5aad242aa93610c *docs/sql/FSCC-12948-rematch-prosegur/README.md
+4d5d649d6433a8a8d203539e7bd6486e *docs/sql/FSCC-12948-rematch-prosegur/anterior_2026-10-15/01_proc_transacc_depo_queue.sql
+283190554d71524516072901cd82e714 *docs/sql/FSCC-12948-rematch-prosegur/anterior_2026-10-15/02_trg_transacc_depo_queue.sql
+a8d8e9e4a67816e1aca2b9db3aeca364 *docs/sql/FSCC-12948-rematch-prosegur/ddl_actual_desarrollo/01_tabla_prosegur_transactions_queue.sql
+0450da1162a58890ebfae6870089c264 *docs/sql/FSCC-12948-rematch-prosegur/ddl_actual_desarrollo/02_trg_transacc_depo_queue.sql
+c0531767e0bd767495095e5f6b3105d3 *docs/sql/FSCC-12948-rematch-prosegur/ddl_actual_desarrollo/03_proc_transacc_depo_queue.sql
+f27fdd3f7bd551fc7953d7d669253d11 *docs/sql/FSCC-12948-rematch-prosegur/ddl_actual_desarrollo/04_f8_transacc_depo_pkg_spec.sql
+134affb6e9c6184726483f4baf22913e *docs/sql/FSCC-12948-rematch-prosegur/ddl_actual_desarrollo/05_f8_transacc_depo_pkg_body.sql

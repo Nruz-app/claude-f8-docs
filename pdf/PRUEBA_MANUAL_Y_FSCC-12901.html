@@ -28,38 +28,38 @@
 <tr><td>3482295624</td><td>2.737.000</td><td>0</td><td>123</td><td>20260828</td><td>1</td></tr>
 <tr><td><b>Total</b></td><td><b>7.583.000</b></td><td></td><td></td><td></td><td></td></tr>
 </table>
-<p>Archivo: <code>docs/sql/FSCC-12901_PROC_Y/prueba_manual_Y/PRD-LIST-TEST-V2.xlsx</code>.</p>
+<p>Archivo: <code>docs/sql/FSCC-12901-proc-y-reemplazado/prueba_manual_Y/PRD-LIST-TEST-V2.xlsx</code>.</p>
 
 <h2>2. Pasos y evidencia</h2>
 
 <div class="paso"><h3><span class="num">1</span>Ingreso de la Y (bot&oacute;n Y del toolbar, <code>Form19Y</code>)</h3>
 <p>Antes: F8 abierta con fecha 28-08-2026, local 6, terminal 27 (<code>Form19Y.Oklt</code> valida la terminal con la fecha de la F8 abierta).</p>
 <p>Identificaci&oacute;n: fecha 28-08-2026, local 6, terminal 27, <b>N&deg; de Y 0</b>, hora 12:00, secuencia 1, boleta 1, vendedor 1, cont. reposici&oacute;n 1. <i>Validar Identificaci&oacute;n</i> &rarr; el N&deg; de Y pasa a <b>1</b> (m&aacute;ximo del d&iacute;a + 1).</p>
-<img class="shot" src="../sql/FSCC-12901_PROC_Y/prueba_manual_Y/capturas/01_Form19Y_identificacion.png">
+<img class="shot" src="../sql/FSCC-12901-proc-y-reemplazado/prueba_manual_Y/capturas/01_Form19Y_identificacion.png">
 <div class="cap">Captura 01 &ndash; identificaci&oacute;n antes de validar (N&deg; de Y 0).</div>
 </div>
 
 <div class="paso"><h3><span class="num">2</span>Montos de la Y y grabaci&oacute;n</h3>
 <p><b>EFECTIVO 7.583.000</b> y <b>BOLETAS 7.583.000</b> (TOTALES de ventas = formas de pago); el resto en 0. <i>Aceptar</i> &rarr; S&iacute;. La columna &laquo;Diferencia (Z &minus; S(Y))&raquo; es informativa: en FACO no hay Z ingresada.</p>
-<img class="shot" src="../sql/FSCC-12901_PROC_Y/prueba_manual_Y/capturas/02_Form19Y_montos.png">
+<img class="shot" src="../sql/FSCC-12901-proc-y-reemplazado/prueba_manual_Y/capturas/02_Form19Y_montos.png">
 <div class="cap">Captura 02 &ndash; N&deg; de Y 1 tras validar y efectivo 7.583.000 (despu&eacute;s se complet&oacute; BOLETAS con el mismo monto).</div>
 </div>
 
 <div class="paso"><h3><span class="num">3</span>Carga de sobres (Estado en l&iacute;nea &rarr; Carga Manual de Sobres, <code>Form133</code>)</h3>
 <p>Recaudador, Excel, desplegar y <i>Cargar Archivo</i>: 3 filas <code>F8</code>/<code>EFE</code> en <code>vta_FACOprd</code> con <code>prv_cierrey = 1</code>; reabre la Z. En la F8 de la Z aparece &laquo;Y 1&raquo; y la recaudaci&oacute;n del banco 7.583.000; la diferencia de la Z (7.583.000) es esperada en FACO.</p>
-<img class="shot" src="../sql/FSCC-12901_PROC_Y/prueba_manual_Y/capturas/03_F8_Z_pendiente.png">
+<img class="shot" src="../sql/FSCC-12901-proc-y-reemplazado/prueba_manual_Y/capturas/03_F8_Z_pendiente.png">
 <div class="cap">Captura 03 &ndash; F8 de la Z con la Y 1 y los sobres cargados.</div>
 </div>
 
 <div class="paso"><h3><span class="num">4</span>F8 por cierre Y (doble clic en la Y 1, <code>Form3Y</code>)</h3>
 <p>Recaudaci&oacute;n banco 7.583.000 = efectivo Y 7.583.000; Diferencias (B&minus;Y) 0; <b>Diferencia de Caja 0, Compensaci&oacute;n 0, Diferencia Real 0</b>; estado Pendiente.</p>
-<img class="shot" src="../sql/FSCC-12901_PROC_Y/prueba_manual_Y/capturas/04_F8_Y1_DR0_pendiente.png">
+<img class="shot" src="../sql/FSCC-12901-proc-y-reemplazado/prueba_manual_Y/capturas/04_F8_Y1_DR0_pendiente.png">
 <div class="cap">Captura 04 &ndash; Y 1 cuadrada, pendiente de cierre.</div>
 </div>
 
 <div class="paso"><h3><span class="num">5</span>Cerrar Terminal</h3>
 <p>Con la F8 de la Y activa, <b>primer candado</b> del toolbar (junto a la impresora; Key <code>Cerrar</code>, tooltip &laquo;Cerrar Terminal&raquo; &rarr; <code>Form3Y.CierraTerminal</code>) &rarr; S&iacute;. El otro candado (cerca de &laquo;FH&raquo;) es otra opci&oacute;n.</p>
-<img class="shot" src="../sql/FSCC-12901_PROC_Y/prueba_manual_Y/capturas/05_F8_Y1_cerrada.png">
+<img class="shot" src="../sql/FSCC-12901-proc-y-reemplazado/prueba_manual_Y/capturas/05_F8_Y1_cerrada.png">
 <div class="cap">Captura 05 &ndash; Y 1 Cerrada con Diferencia Real 0.</div>
 </div>
 
@@ -84,6 +84,6 @@
 </ul>
 
 <h2>5. Datos que quedan en test</h2>
-<p>La Y 1 cerrada, los 3 sobres y la fila de la Z (estado 0, &laquo;CARGA MANUAL DE SOBRES&raquo;) quedan en la base de test. Para repetir en la misma caja: <code>P9_limpiar.sql</code> (lo ejecuta el usuario). Gu&iacute;a y scripts en <code>docs/sql/FSCC-12901_PROC_Y/prueba_manual_Y/</code>.</p>
+<p>La Y 1 cerrada, los 3 sobres y la fila de la Z (estado 0, &laquo;CARGA MANUAL DE SOBRES&raquo;) quedan en la base de test. Para repetir en la misma caja: <code>P9_limpiar.sql</code> (lo ejecuta el usuario). Gu&iacute;a y scripts en <code>docs/sql/FSCC-12901-proc-y-reemplazado/prueba_manual_Y/</code>.</p>
 </body>
 </html>

@@ -2,9 +2,9 @@
 
 Compara lo implementado con la HU **FSCC-12901** y sus subtareas **FSCC-12957** (T1) y **FSCC-12958** (T2).
 
-- **Fuente de los requisitos:** las exportaciones del 07-10 en `docs/Requeriemintos-FSCC-12901/Doc-Actualizado/`. Jira no se consultó en línea; si los tickets cambiaron después de esa fecha, esos cambios no están cubiertos.
+- **Fuente de los requisitos:** las exportaciones del 07-10 en `docs/Req-FSCC-12901-compensa-di-cierre-diario-co/Doc-Actualizado/`. Jira no se consultó en línea; si los tickets cambiaron después de esa fecha, esos cambios no están cubiertos.
 - **Implementación revisada:**
-  - `docs/sql/FSCC-12901_PROC_Y/` (`PKG_F8_COMPENSA_DI_AUTO`, `PKG_F8_CIERRE_AUTO`);
+  - `docs/sql/FSCC-12901-proc-y-reemplazado/` (`PKG_F8_COMPENSA_DI_AUTO`, `PKG_F8_CIERRE_AUTO`);
   - `FTEPROD/Form133.frm` (llamada al terminar la carga);
   - `FTEPROD/Form7.frm` y `FTEPROD/Form43.frm` (este último modificado el 16-10, ver §3).
 - **Pruebas en test:** la prueba 3 del 16-10 dio OK en las 4 cajas (`README_FSCC-12901.md` §9, filas 39 y 40).
@@ -35,7 +35,7 @@ Compara lo implementado con la HU **FSCC-12901** y sus subtareas **FSCC-12957** 
 | Segunda carga: sin segunda DI, queda para el analista (DUD-050) | ✔ | `DI_AUTO_PREVIA`; además `DI_MANUAL_PREVIA` |
 | Se ejecuta al cargar el archivo de recaudación | ✔ | `Form133.CargarArchivo` → `EjecutaCierreAutomaticoFACO` (16-10) |
 | T2: cierra con DR 0 y las validaciones de Cerrar Terminal, incluidas las cajas ya cuadradas; no compensa | ✔ | RY-01, RY-02, RY-03, RY-05 y RY-06 (RY-06 por flag, porque un proceso no tiene perfil) |
-| "Colombia opera con cierre Y: la evaluación se hace por cierre Y **y por Z**" | ◐ | Solo Y. El cierre de la Z está listo y apagado en `FSCC-12901_PROC_YZ` (`CA_CIERRA_Z = N`), a la espera de negocio |
+| "Colombia opera con cierre Y: la evaluación se hace por cierre Y **y por Z**" | ◐ | Solo Y. El cierre de la Z está listo y apagado en `FSCC-12901-proc-yz-reemplazado` (`CA_CIERRA_Z = N`), a la espera de negocio |
 | Emite un resumen con los compensados, los cerrados y **los excluidos con su motivo** | ◐ | Totales en pantalla y detalle por SQL en el log (decisión del 07-10, ratificada el 16-10) |
 
 ## 3. Fuera del texto de la HU

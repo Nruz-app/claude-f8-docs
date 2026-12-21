@@ -1,21 +1,25 @@
 # MANIFIESTO FCDVT-37 - estado congelado: Vendedor/Cajero de Tottus Chile (SFCL) a SAP agrupado por fecha de venta y local
-# Fecha: 2026-12-16. Solo base: PKG_F8_INT_SAP.PRC_INS_SEL_DOC_CONTAB7 (op. 1, POR ENVIAR) en docs/sql/FCDVT-37. El exe no cambia. Scripts sin ejecutar.
+# Fecha: 2026-12-16. Solo base: PKG_F8_INT_SAP.PRC_INS_SEL_DOC_CONTAB7 (op. 1, POR ENVIAR) en docs/sql/FCDVT-37-envio-contable-sfcl. El exe no cambia. Scripts sin ejecutar.
 # Verificar desde D:\Fala\F8 (Git Bash): grep -v '^#' docs/MANIFIESTO_FCDVT-37.md5 | md5sum -c
 # Convencion: MD5 crudo del disco para todo; texto con CRLF, binarios (.png/.doc) crudos.
-a92e33385da8775770edfdef0ed21073 *docs/sql/FCDVT-37/00_LEEME.md
-190f996f8c597b0ac24898fd0e91428c *docs/sql/FCDVT-37/00_prechecks.sql
-8c20762b131665f31d164708b22072a5 *docs/sql/FCDVT-37/00b_respaldo_body.sql
-e1e53aa72ddc469bc62fa140d1fd3574 *docs/sql/FCDVT-37/01_parche_contab7_vc.diff
-6ef15e1d2313ecf495cd0097d552ebc0 *docs/sql/FCDVT-37/01_pkg_f8_int_sap_body.sql
-87ba105e73c7441b1d07cfa93f9a9680 *docs/sql/FCDVT-37/10_pruebas.sql
-6cc97a201f8cb2175728eaa01f13c5f3 *docs/sql/FCDVT-37/99_rollback.sql
-8f097a44a1336167095f0274c1afae1b *docs/sql/FCDVT-37/INSTALAR.sql
-a1678e8b920bfdf407d7e5b315bdaca6 *docs/sql/FCDVT-37/anterior/PKG_F8_INT_SAP_body_desa_2026-10-26.sql
-3933031ad42a3d495dc48cf30ad1cc65 *docs/Requerimiento-FCDVT-37/FCDVT-37.doc
-dc020bc5db39fc18867cdd5a0d9f8064 *docs/Requerimiento-FCDVT-37/image-20261013-201004.png
-0bee3d2cc58bda237b32edfa65cfcef1 *docs/Requerimiento-FCDVT-37/image-20261013-201025.png
-2898215ca4c747aa43c8ac18d1e74f63 *docs/Requerimiento-FCDVT-37/image-20261013-201048.png
-97103cb4cedab3b08539d1245473b9d5 *docs/Requerimiento-FCDVT-37/image-20261013-201104.png
-88a7cb0d53e793e1c3f1a2223c968952 *docs/Requerimiento-FCDVT-37/image-20261013-201158.png
-f1fea0e4f9d5e56f4f30ec15950b638e *docs/Requerimiento-FCDVT-37/image-20261013-201259.png
-1f36c97344edd5b21622ef4a29af5c64 *docs/README_FCDVT-37.md
+# 2026-12-18: se agregan los 3 archivos de docs/sql/FCDVT-37-envio-contable-sfcl/prueba_datos/ (Excel de datos de prueba) y se recalculan 00_LEEME.md y README_FCDVT-37.md; los scripts SQL no cambian.
+c84a7d102df28acecfa53a1bc35ede9e *docs/sql/FCDVT-37-envio-contable-sfcl/00_LEEME.md
+190f996f8c597b0ac24898fd0e91428c *docs/sql/FCDVT-37-envio-contable-sfcl/00_prechecks.sql
+8c20762b131665f31d164708b22072a5 *docs/sql/FCDVT-37-envio-contable-sfcl/00b_respaldo_body.sql
+e1e53aa72ddc469bc62fa140d1fd3574 *docs/sql/FCDVT-37-envio-contable-sfcl/01_parche_contab7_vc.diff
+6ef15e1d2313ecf495cd0097d552ebc0 *docs/sql/FCDVT-37-envio-contable-sfcl/01_pkg_f8_int_sap_body.sql
+87ba105e73c7441b1d07cfa93f9a9680 *docs/sql/FCDVT-37-envio-contable-sfcl/10_pruebas.sql
+6cc97a201f8cb2175728eaa01f13c5f3 *docs/sql/FCDVT-37-envio-contable-sfcl/99_rollback.sql
+8f097a44a1336167095f0274c1afae1b *docs/sql/FCDVT-37-envio-contable-sfcl/INSTALAR.sql
+a1678e8b920bfdf407d7e5b315bdaca6 *docs/sql/FCDVT-37-envio-contable-sfcl/anterior/PKG_F8_INT_SAP_body_desa_2026-10-26.sql
+3933031ad42a3d495dc48cf30ad1cc65 *docs/Req-FCDVT-37-envio-contable-sfcl/FCDVT-37.doc
+dc020bc5db39fc18867cdd5a0d9f8064 *docs/Req-FCDVT-37-envio-contable-sfcl/image-20261013-201004.png
+0bee3d2cc58bda237b32edfa65cfcef1 *docs/Req-FCDVT-37-envio-contable-sfcl/image-20261013-201025.png
+2898215ca4c747aa43c8ac18d1e74f63 *docs/Req-FCDVT-37-envio-contable-sfcl/image-20261013-201048.png
+97103cb4cedab3b08539d1245473b9d5 *docs/Req-FCDVT-37-envio-contable-sfcl/image-20261013-201104.png
+88a7cb0d53e793e1c3f1a2223c968952 *docs/Req-FCDVT-37-envio-contable-sfcl/image-20261013-201158.png
+f1fea0e4f9d5e56f4f30ec15950b638e *docs/Req-FCDVT-37-envio-contable-sfcl/image-20261013-201259.png
+5f626c3ac8c102bf7af65be2b105d0fa *docs/README_FCDVT-37.md
+e8155b4bd9f92585536706551b5b4d35 *docs/sql/FCDVT-37-envio-contable-sfcl/prueba_datos/FCDVT-37_Datos_Prueba.xlsx
+8f43b5497ae14ead6c9325de62d65969 *docs/sql/FCDVT-37-envio-contable-sfcl/prueba_datos/generar_excel_fcdvt37.py
+06d7961f913b1732762a98414e5fd408 *docs/sql/FCDVT-37-envio-contable-sfcl/prueba_datos/LEEME.md

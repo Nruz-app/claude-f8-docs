@@ -5,14 +5,14 @@
 - **Subtareas:**
   - FCDVT-67 (HU-18.1, "Seleccionar el tipo de cuenta en el certificado");
   - FCDVT-68 (HU-18.2, "Enviar la «Clave control bancos» a SAP").
-- **Fuentes:** `Requerimiento-FCDVT-66/`:
+- **Fuentes:** `Req-FCDVT-66-ach-control-bancos/`:
   - `FCDVT-66.doc` (export de Jira);
   - `image-20261126-175139.png` y `…175200.png` (pedido del negocio: casilla "Control bancos" con **01 Corriente** y **08 Ahorros**, junto a NIT y Región; debe llegar a SAP como "Clave control bancos");
   - `image-20261014-*.png` (división en historias hijas, flujo propuesto y BPMN del proceso actual).
 - **Relacionada:** FCDVT-64 (HU-17, Cta Bancaria con escritura) toca la misma pantalla y el mismo tipo de certificado. `Form61.frm` lleva los dos tickets.
 - **País:** solo FACO.
 - **Pantalla:** Ingreso/Modificación de Certificados (`Form61`, archivo `FTEPROD/Form61.frm`), tipo **Giros ACH** (`Combo2.Text = "71"`).
-- **Base:** columna nueva `VTA_FACOMOVDET.MOV_CONTROL_BANCOS`; registros nuevos en `VTA_FACOPARAM` (tipo 50219); `PKG_FACO_F8_INT_SAP` (`PRC_LOGDET_F8`). Scripts en `docs/sql/FCDVT-66/`.
+- **Base:** columna nueva `VTA_FACOMOVDET.MOV_CONTROL_BANCOS`; registros nuevos en `VTA_FACOPARAM` (tipo 50219); `PKG_FACO_F8_INT_SAP` (`PRC_LOGDET_F8`). Scripts en `docs/sql/FCDVT-66-ach-control-bancos/`.
 - **Sin** permiso nuevo.
 
 Tesorería de Falabella Colombia necesita indicar en el Giro ACH si la cuenta del cliente es corriente (01) o de ahorros (08), para que SAP reciba la "Clave control bancos" y se agilice la contabilización de las devoluciones.
@@ -27,7 +27,7 @@ Tesorería de Falabella Colombia necesita indicar en el Giro ACH si la cuenta de
   - `MANIFIESTO.md5`.
   
   `cambios check` da OK. El `.frx` no cambia.
-- **Base:** scripts escritos en `docs/sql/FCDVT-66/`. **Sin ejecutar** en ningún ambiente.
+- **Base:** scripts escritos en `docs/sql/FCDVT-66-ach-control-bancos/`. **Sin ejecutar** en ningún ambiente.
 - **Revisión:** revisé el cambio yo mismo; queda pendiente pasar el agente `f8-revisor` (`/f8-revisar FCDVT-66`).
 
 ## Criterios de aceptación (Jira)
@@ -102,7 +102,7 @@ Tesorería de Falabella Colombia necesita indicar en el Giro ACH si la cuenta de
 
 Diff: `docs/Cambios/diffs/Form61.frm.diff` (contra producción, FCDVT-64 + FCDVT-66). Solo FCDVT-66: comparar `FTEPROD/Form61.frm.bak_FCDVT-66` con `FTEPROD/Form61.frm` (+141 líneas).
 
-## Scripts (`docs/sql/FCDVT-66/`, detalle en su `00_LEEME.md`)
+## Scripts (`docs/sql/FCDVT-66-ach-control-bancos/`, detalle en su `00_LEEME.md`)
 
 | Archivo | Qué hace |
 |---|---|
@@ -140,5 +140,5 @@ Diff: `docs/Cambios/diffs/Form61.frm.diff` (contra producción, FCDVT-64 + FCDVT
 
 | Fecha | Hito |
 |---|---|
-| 16-12-2026 | Análisis, decisiones del usuario, implementación en `Form61.frm`, scripts `docs/sql/FCDVT-66/` y sincronización de `docs/Cambios/` |
+| 16-12-2026 | Análisis, decisiones del usuario, implementación en `Form61.frm`, scripts `docs/sql/FCDVT-66-ach-control-bancos/` y sincronización de `docs/Cambios/` |
 | 16-12-2026 | Pedido del usuario: en el `03` cada cambio de `PRC_LOGDET_F8` queda entre `-- INI` / `-- FIN xintec-nruz 16-12-2026 FCDVT-66`, con la línea anterior comentada (`-- antes:`). Bloques del archivo: 5759–5761 (variable), 5789–5800 (SELECT … INTO), 5819–5821 (ELSE) y 5859–5863 (XML) |

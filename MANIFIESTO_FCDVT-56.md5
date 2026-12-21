@@ -1,5 +1,5 @@
 # MANIFIESTO FCDVT-56 - estado congelado: CC (Form43) muestra y cierra en FACO los terminales sin movimiento + filtro de Terminal (sin compilar); PKG_F8_CIERRE_DIARIO con la etapa SIN VENTA que cierra la Z como CC (sin compilar ni ejecutar); boton Salir de Form174 con fecha de prueba 15-10-2026 (sin compilar)
-# Fecha: 2026-10-22. Base: nada ejecutado (solo lecturas). Form174.frm incluye ademas la grilla de FCDVT-14 (22-10). Version anterior del cierre diario en docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/. Retomar por docs/README_FCDVT-56.md S7 y S10.
+# Fecha: 2026-10-22. Base: nada ejecutado (solo lecturas). Form174.frm incluye ademas la grilla de FCDVT-14 (22-10). Version anterior del cierre diario en docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/. Retomar por docs/README_FCDVT-56.md S7 y S10.
 # Verificar desde la raiz del repositorio (C:\Repositorio-f8\F8; en esta copia D:\Fala\F8), Git Bash:  grep -v '^#' docs/MANIFIESTO_FCDVT-56.md5 | md5sum -c
 # 2026-10-26: CLAUDE.md revisado con /init (sin cambios en FTEPROD ni en la base); actualizados solo los MD5 de CLAUDE.md y del indice del requerimiento. Respaldo docs/respaldos/FSCC-12901_2026-10-26_claude-md.zip
 # 2026-10-26 (3): estado congelado; respaldo docs/respaldos/FSCC-12901_2026-10-26_cierre-diario-test.zip
@@ -20,41 +20,41 @@ cc816b30965b9897e284bdf47ef0e79c *FTEPROD/Form174.frx
 ef03a18643b1b5b185af1bd173184a60 *FTEPROD/Form43.frm.bak_FCDVT-56
 2f634df1f52a301a54f44764979d3087 *FTEPROD/Form43.frm.bak_FCDVT-56_todos
 add8ab0140aa8606387519d64024515e *FTEPROD/Form43.frx
-5961eb683268401f27f66546352a4643 *docs/Cambios/MANIFIESTO.md5
-6b6880e4586c1abbec347def0b3ef924 *docs/Cambios/README.md
+60923484e612346067df9ab9aab2387d *docs/Cambios/MANIFIESTO.md5
+7bc5689cf38872a1732a0ff20bc92d07 *docs/Cambios/README.md
 07270edec5550b04491ae977bc70f1b4 *docs/Cambios/archivos/Form43.frm
-395ae16bf61748254ccd288e42465832 *docs/Cambios/diffs/Form43.frm.diff
-2d3a2c129472432938acd0b8c193f2f6 *docs/README_FCDVT-56.md
-a1904c730faf400f8dc657e9b5e8fecc *docs/sql/CLAUDE.md
-219f35b5e03aedca14fd1ad42e61b6a7 *docs/sql/FCDVT-56/FCDVT-56.doc
-efe92bc301c310f4ddf811896192d6c1 *docs/sql/FSCC-12901_CIERRE_DIARIO/00_LEEME.md
-b9d7c4388223a2000219566828af80a2 *docs/sql/FSCC-12901_CIERRE_DIARIO/00_prechecks.sql
-c7646e4a6a47a52678acd90d2135ae54 *docs/sql/FSCC-12901_CIERRE_DIARIO/01_log_cierre_diario.sql
-cb78cd924c8b301dfa7b7e89be6f1ea2 *docs/sql/FSCC-12901_CIERRE_DIARIO/02_parametros.sql
-f3aa2d97a4c7ce2d8cd5432beb376d3f *docs/sql/FSCC-12901_CIERRE_DIARIO/03_pkg_cierre_diario_spec.sql
-a31373c54f622085666155b8e5eca683 *docs/sql/FSCC-12901_CIERRE_DIARIO/04_pkg_cierre_diario_body.sql
-aa984d00d7a521bce2d874a556d0f6bd *docs/sql/FSCC-12901_CIERRE_DIARIO/05_grants_sinonimos.sql
-a702013512c7391d3a8e722f19d853b4 *docs/sql/FSCC-12901_CIERRE_DIARIO/06_pruebas.sql
-32ebcdcfc14dccabe6e9d509090062d8 *docs/sql/FSCC-12901_CIERRE_DIARIO/99_rollback.sql
-a6950013451a1a18871f83fd1ada1f02 *docs/sql/FSCC-12901_CIERRE_DIARIO/INSTALAR.sql
-d5e4fc6ea4927fa8516b14a4c5e2336c *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/00_LEEME.md
-f8ec8cfa79cc00339f3872b320a02eae *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/00_prechecks.sql
-2c774888acdc4fd99090de5e9d0e3e70 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/01_log_cierre_diario.sql
-b9b54563f542af70a3b471eff5ae4ecb *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/02_parametros.sql
-cd68e03589732ad64ed91198e36cc55c *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/03_pkg_cierre_diario_spec.sql
-44fe82b5e0466f0c7f6c7c6aaccd5a96 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/04_pkg_cierre_diario_body.sql
-aa984d00d7a521bce2d874a556d0f6bd *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/05_grants_sinonimos.sql
-95397ee592f766131f23cb184026f7e1 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/06_pruebas.sql
-c73ad990e2272f54d18df0a4a57bd0dc *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/99_rollback.sql
-a6950013451a1a18871f83fd1ada1f02 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/INSTALAR.sql
-59a67b5ea2d27fe5e9b199d5212ebe29 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/prueba_test/LEEME.md
-742687e1c05a699804ce2981abd020d4 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/prueba_test/P0_simulacion.sql
-5b39959a617b68a4c92d0efc114f727a *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/prueba_test/P1_ejecutar.sql
-c3b429ba6a4f4f8eb0ecd0f58a6e9863 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/prueba_test/P2_resultados.sql
-902ceb17b39a896ad2e3d09879df5a51 *docs/sql/FSCC-12901_CIERRE_DIARIO/anterior_2026-10-22/prueba_test/P9_reabrir.sql
-392348dfa717634d2503984bcd2613b3 *docs/sql/FSCC-12901_CIERRE_DIARIO/prueba_test/LEEME.md
-742687e1c05a699804ce2981abd020d4 *docs/sql/FSCC-12901_CIERRE_DIARIO/prueba_test/P0_simulacion.sql
-265286265ee34036a6724125ae82ee79 *docs/sql/FSCC-12901_CIERRE_DIARIO/prueba_test/P1_ejecutar.sql
-c3b429ba6a4f4f8eb0ecd0f58a6e9863 *docs/sql/FSCC-12901_CIERRE_DIARIO/prueba_test/P2_resultados.sql
-2b24c2462b8632a26866531d693061b7 *docs/sql/FSCC-12901_CIERRE_DIARIO/prueba_test/P3_sin_venta.sql
-902ceb17b39a896ad2e3d09879df5a51 *docs/sql/FSCC-12901_CIERRE_DIARIO/prueba_test/P9_reabrir.sql
+9ff28730bcf597f0023f917e07656680 *docs/Cambios/diffs/Form43.frm.diff
+4022b5a08bb0d6849923c6f9f3573ac1 *docs/README_FCDVT-56.md
+9f368fb51360657853f49f3745291ac2 *docs/sql/CLAUDE.md
+f586d0ca90f5a4f30584a3812bd6dfd9 *docs/sql/FCDVT-56-cierre-terminales-sin-venta/FCDVT-56.doc
+108dd6eb1e3a8796b5f7debaeb99c5c2 *docs/sql/FSCC-12901-cierre-diario-co/00_LEEME.md
+7cfc5787b4b33e6546a574ba6c90c2f4 *docs/sql/FSCC-12901-cierre-diario-co/00_prechecks.sql
+a17df2c7005a1819bacf900132af5f14 *docs/sql/FSCC-12901-cierre-diario-co/01_log_cierre_diario.sql
+7b3d9e060c12c2b202873907c4e1ed82 *docs/sql/FSCC-12901-cierre-diario-co/02_parametros.sql
+fcb35a454f275d0d91089808463d790b *docs/sql/FSCC-12901-cierre-diario-co/03_pkg_cierre_diario_spec.sql
+17ad37faf875cd6d1a066f8f0d16f1b7 *docs/sql/FSCC-12901-cierre-diario-co/04_pkg_cierre_diario_body.sql
+e8c9d7d908a357a4bdc188a1c0c7a55e *docs/sql/FSCC-12901-cierre-diario-co/05_grants_sinonimos.sql
+3e646be2a273e824f4f8c25225883d82 *docs/sql/FSCC-12901-cierre-diario-co/06_pruebas.sql
+bca07eae84438ad3310b2e0dcc33ee6d *docs/sql/FSCC-12901-cierre-diario-co/99_rollback.sql
+be96aa6d974b3e6796b60d389007b9a4 *docs/sql/FSCC-12901-cierre-diario-co/INSTALAR.sql
+27995bb64b6e1c3425049085ecd8e188 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/00_LEEME.md
+84c69929c603f2ad6581c0fa823b21fa *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/00_prechecks.sql
+c62bb13aff6ee28e59b22a8214825425 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/01_log_cierre_diario.sql
+0275aca9c564286cb7da42d547bb526e *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/02_parametros.sql
+ee40d009f23511622ec0d4d71d7f4f27 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/03_pkg_cierre_diario_spec.sql
+32183232e5fc1fdeddc695b0fc702691 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/04_pkg_cierre_diario_body.sql
+e8c9d7d908a357a4bdc188a1c0c7a55e *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/05_grants_sinonimos.sql
+88431db2dab6eb1aa3eb4348fbac6c12 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/06_pruebas.sql
+57635482b582718f33d74330483c4c40 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/99_rollback.sql
+be96aa6d974b3e6796b60d389007b9a4 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/INSTALAR.sql
+8a63970490ce026611dc231a98d3070e *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/prueba_test/LEEME.md
+06c999b3546c85a539fff6e16990c210 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/prueba_test/P0_simulacion.sql
+7e3b7364e9044113fce6ad401d4cf118 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/prueba_test/P1_ejecutar.sql
+4d5fce6851801be2d6c71bd9008831ba *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/prueba_test/P2_resultados.sql
+b881e55c15e5ccc88516e0518ec31929 *docs/sql/FSCC-12901-cierre-diario-co/anterior_2026-10-22/prueba_test/P9_reabrir.sql
+40b0c3ad7ef55ea3f8c58dabbb4afeef *docs/sql/FSCC-12901-cierre-diario-co/prueba_test/LEEME.md
+06c999b3546c85a539fff6e16990c210 *docs/sql/FSCC-12901-cierre-diario-co/prueba_test/P0_simulacion.sql
+7d256b67ab864acc2deed5e4f73f1d81 *docs/sql/FSCC-12901-cierre-diario-co/prueba_test/P1_ejecutar.sql
+4d5fce6851801be2d6c71bd9008831ba *docs/sql/FSCC-12901-cierre-diario-co/prueba_test/P2_resultados.sql
+e439cdfb60cc482f2ced281fd5890680 *docs/sql/FSCC-12901-cierre-diario-co/prueba_test/P3_sin_venta.sql
+b881e55c15e5ccc88516e0518ec31929 *docs/sql/FSCC-12901-cierre-diario-co/prueba_test/P9_reabrir.sql

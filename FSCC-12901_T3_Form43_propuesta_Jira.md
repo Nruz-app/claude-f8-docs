@@ -2,7 +2,7 @@
 
 Texto listo para crear la subtarea bajo **FSCC-12901**.
 
-Origen: Excel DF-SCC (`docs/Requeriemintos-FSCC-12901/DF-SCC-vf_Falabella CO (MEJORAS F8 y COMPENSACIONES MENORES).xlsx`, fila 12). El pedido no figura en el texto de FSCC-12901, FSCC-12957 ni FSCC-12958.
+Origen: Excel DF-SCC (`docs/Req-FSCC-12901-compensa-di-cierre-diario-co/DF-SCC-vf_Falabella CO (MEJORAS F8 y COMPENSACIONES MENORES).xlsx`, fila 12). El pedido no figura en el texto de FSCC-12901, FSCC-12957 ni FSCC-12958.
 
 **Alcance definido por el usuario (16-10-2026):** solo visualización. La grilla de Consultas de Cuadratura de Colombia debe mostrar también las cajas con Diferencia Real 0, como en Chile. **No** llama al paquete ni agrega un cierre nuevo. Reemplaza una versión anterior de esta propuesta que sí cerraba con `PKG_F8_CIERRE_AUTO` (descartada).
 

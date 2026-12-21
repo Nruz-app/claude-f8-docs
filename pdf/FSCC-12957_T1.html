@@ -36,7 +36,7 @@
     <li>Diagramas del requerimiento (BPMN) y correspondencia con el sistema</li>
     <li><b>Enfoque implementado: base de datos, integrado con el cierre automático (T2)</b></li>
   </ol>
-  <div class="nota"><b>Actualización 06-10-2026:</b> T1 se implementó en Oracle reutilizando la cola, el trigger, el log y el cálculo de diferencia real de T2, que lo invoca primero. Ver la sección 12 y los scripts en <code>docs/sql/FSCC-12957/</code>. Las secciones 5 a 7 describen el diseño anterior (llamada desde <code>Form133</code>) y quedan como referencia.</div>
+  <div class="nota"><b>Actualización 06-10-2026:</b> T1 se implementó en Oracle reutilizando la cola, el trigger, el log y el cálculo de diferencia real de T2, que lo invoca primero. Ver la sección 12 y los scripts en <code>docs/sql/FSCC-12957-compensa-di-auto/</code>. Las secciones 5 a 7 describen el diseño anterior (llamada desde <code>Form133</code>) y quedan como referencia.</div>
   <div class="alerta"><b>Actualización 07-10-2026:</b> FACO opera solo con cierre Y. T1 ya trabajaba por cierre Y y su lógica no cambia; T2 deja de cerrar la Z. Se suma el criterio CA9 de la HU actualizada. Ver la sección 12.6.</div>
 </section>
 
@@ -49,7 +49,7 @@
   <tr><td>Disparador</td><td>Final exitoso de la carga de sobres de Colombia: <code>Form133.CargarArchivo</code> ("Interfaz de Carga Manual de Sobres", toolbar <code>CargaManual</code>).</td></tr>
   <tr><td>Resultado esperado</td><td>Cajas con DR en rango quedan con DR = 0, listas para T2. Las demás quedan Pendientes y aparecen en el resumen con su motivo.</td></tr>
   <tr><td>Criterios de aceptación cubiertos</td><td>CA 1 (parte compensación), 2, 3, 5, 6, 7, 8 de FSCC-12901.</td></tr>
-  <tr><td>Diagramas</td><td>"Flujo general de la historia" y "Proceso 1 · Compensación automática de DI" (carpeta <code>docs/Requeriemintos-FSCC-12901</code>). Reproducidos y contrastados en la sección 11.</td></tr>
+  <tr><td>Diagramas</td><td>"Flujo general de la historia" y "Proceso 1 · Compensación automática de DI" (carpeta <code>docs/Req-FSCC-12901-compensa-di-cierre-diario-co</code>). Reproducidos y contrastados en la sección 11.</td></tr>
   <tr><td>Precondiciones (del diagrama general)</td><td>(1) La carga fue <b>correcta</b>: si se rechaza, no se ejecuta T1. (2) El parámetro <b>T1 activa</b> = S.</td></tr>
 </table>
 
@@ -436,7 +436,7 @@ delete from vta_FACOmovdet m
 VTA_FACOCOMPDES (Form45.GrabarObs): cpd_tipmov 'DI', cpd_obs 'COMPENSACION AUTOMATICA DI', cpd_cierrey = Y
   (UPDATE si existe; cpd_secuencia por TRG_VTA_FACOCOMPDES_I_SEQ)</pre>
 
-<h3>12.4 Scripts (<code>docs/sql/FSCC-12957/</code>)</h3>
+<h3>12.4 Scripts (<code>docs/sql/FSCC-12957-compensa-di-auto/</code>)</h3>
 <table>
   <tr><th>Script</th><th>Contenido</th></tr>
   <tr><td><code>00_prechecks.sql</code></td><td>9 verificaciones de solo lectura (en test coinciden las 3–8)</td></tr>
@@ -459,8 +459,8 @@ VTA_FACOCOMPDES (Form45.GrabarObs): cpd_tipmov 'DI', cpd_obs 'COMPENSACION AUTOM
   <li><b>FACO solo cierre Y:</b> T1 siempre compensó por cierre Y (la Z no lleva DI). Las funciones de T2 que usa (<code>fn_dif_real</code>) ahora exigen el número de Y.</li>
   <li>La HU pide ejecutar el proceso "al momento de la carga" (<code>Form133</code>); se mantiene el job externo y el resumen se consulta por SQL (decisión 07-10, punto abierto con negocio).</li>
 </ul>
-<p><b>Instalación de T1 + T2:</b> carpeta consolidada <code>docs/sql/FSCC-12901_T1_T2/</code> (<code>INSTALAR.sql</code>, pasos 00 a 10 y 99, con un README que documenta todo el flujo). La carpeta <code>docs/sql/FSCC-12957/</code> documenta solo esta subtarea. Pendiente fuera de la base de datos: separar la DI automática en el Envío Contable (<code>Form62</code>), si Contabilidad lo pide.</p>
+<p><b>Instalación de T1 + T2:</b> carpeta consolidada <code>docs/sql/FSCC-12901-t1-t2-historico/</code> (<code>INSTALAR.sql</code>, pasos 00 a 10 y 99, con un README que documenta todo el flujo). La carpeta <code>docs/sql/FSCC-12957-compensa-di-auto/</code> documenta solo esta subtarea. Pendiente fuera de la base de datos: separar la DI automática en el Envío Contable (<code>Form62</code>), si Contabilidad lo pide.</p>
 
-<div class="pie">Generado a partir del análisis del código VB6 de F8, de consultas de solo lectura a la base de test sgfnprds y de los diagramas BPMN del requerimiento (06-10-2026). Referencias detalladas en docs/FSCC-12901_Analisis.md, docs/CierreCaja_FACO_Reglas.md y docs/sql/FSCC-12957/README.md.</div>
+<div class="pie">Generado a partir del análisis del código VB6 de F8, de consultas de solo lectura a la base de test sgfnprds y de los diagramas BPMN del requerimiento (06-10-2026). Referencias detalladas en docs/FSCC-12901_Analisis.md, docs/CierreCaja_FACO_Reglas.md y docs/sql/FSCC-12957-compensa-di-auto/README.md.</div>
 </body>
 </html>

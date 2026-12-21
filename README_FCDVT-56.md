@@ -3,7 +3,7 @@
 > **Estado (22-10-2026):**
 > - **CC manual hecho** (§4b): `Form43` muestra en FACO los terminales vigentes sin movimiento y "Cerrar Terminal" cierra su Z, como en Chile. Está aplicado **sin compilar**.
 > - **Cierre automático (cron) instalado en test (§7):** es la etapa "sin venta" de `PKG_F8_CIERRE_DIARIO`, que cierra la Z como CC. Se programó el 22-10 con las respuestas a P1, P3 y P4, y **el usuario la instaló en test el 22-10**: `CIERRE_DIARIO/03` y `04`, y los parámetros `CD_SIN_VENTA` y `CD_VAL_DOL` de `02`. La spec de test tiene `last_ddl_time` 22-10 17:52 según el clon `docs/ddl/`. Falta programar el cron en nhal1. Siguen abiertas P2 y P7.
-> Fuente: `docs/sql/FCDVT-56/FCDVT-56.doc` (export de Jira). Historia padre: **FCDVT-54**, "HU-14 · Cierre automático de terminales con DR 0", que es el trabajo de FSCC-12901 (`docs/README_FSCC-12901.md`).
+> Fuente: `docs/sql/FCDVT-56-cierre-terminales-sin-venta/FCDVT-56.doc` (export de Jira). Historia padre: **FCDVT-54**, "HU-14 · Cierre automático de terminales con DR 0", que es el trabajo de FSCC-12901 (`docs/README_FSCC-12901.md`).
 
 ## 1. Qué pide
 
@@ -40,13 +40,13 @@
 
 ## 3. ¿Lo cubre `PKG_F8_CIERRE_DIARIO`? **No**
 
-- **Universo:** `LIBVTA (Y, 'A') ⋈ ZZZ ⋈ TERMSTATY`, con `ter_cierrey <> 0` y `ter_estado <= 0` (`sql/FSCC-12901_CIERRE_DIARIO/04_pkg_cierre_diario_body.sql:781-795`). Un terminal sin venta no tiene libro de ventas ni Y, así que nunca entra.
-- **Dif. Real:** `fn_dif_real` y `fn_dif_real_cc` devuelven **NULL**, no 0, cuando no hay libro de ventas (`sql/FSCC-12901_COMPENSA_DI/05_pkg_compensa_di_carga_body.sql:344-346`, `04:293-295`).
+- **Universo:** `LIBVTA (Y, 'A') ⋈ ZZZ ⋈ TERMSTATY`, con `ter_cierrey <> 0` y `ter_estado <= 0` (`sql/FSCC-12901-cierre-diario-co/04_pkg_cierre_diario_body.sql:781-795`). Un terminal sin venta no tiene libro de ventas ni Y, así que nunca entra.
+- **Dif. Real:** `fn_dif_real` y `fn_dif_real_cc` devuelven **NULL**, no 0, cuando no hay libro de ventas (`sql/FSCC-12901-compensa-di-co/05_pkg_compensa_di_carga_body.sql:344-346`, `04:293-295`).
 - **Bajas:** no cruza con `VTA_FACOTERMINALES`, así que tampoco filtra los terminales dados de baja.
 - **Sobres:** no tiene el concepto "esperando sobres".
 - **Z:** no toca `VTA_FACOTERMSTAT`, por la decisión del 07-10 de cerrar solo la Y.
 - **Ya estaba identificado:** brecha **B6** (terminal activo sin movimiento) y **B1** (HU-14 pide cerrar "Y y terminal-día", es decir, también la Z) en `docs/FSCC-12901_Comparacion_Onboarding.md:37,42`.
-- **Versiones anteriores:** la lógica de "sin sobre" de la v2 (`FSCC-12901_PROC_Y`, `CA_SIN_SOBRE`, `fn_universo :300-317`) y de la v1 (`VTA_FACOV_CAJAS_CIERRE`, `prc_cierre_rango`, cuyo comentario dice "evitar el dataload") **también exigía libro de ventas Y**.
+- **Versiones anteriores:** la lógica de "sin sobre" de la v2 (`FSCC-12901-proc-y-reemplazado`, `CA_SIN_SOBRE`, `fn_universo :300-317`) y de la v1 (`VTA_FACOV_CAJAS_CIERRE`, `prc_cierre_rango`, cuyo comentario dice "evitar el dataload") **también exigía libro de ventas Y**.
 
 ## 4. ¿Los muestran las pantallas?
 
@@ -114,7 +114,7 @@
 
 ## 7. Etapa sin venta en `PKG_F8_CIERRE_DIARIO` (22-10-2026; instalada en test por el usuario el 22-10)
 
-Detalle en `docs/sql/FSCC-12901_CIERRE_DIARIO/00_LEEME.md`, sección "Etapa sin venta". Respaldo de la versión anterior en `anterior_2026-10-22/`.
+Detalle en `docs/sql/FSCC-12901-cierre-diario-co/00_LEEME.md`, sección "Etapa sin venta". Respaldo de la versión anterior en `anterior_2026-10-22/`.
 - **Qué hace:** después de las Y, simula el segundo recorrido de "Cerrar Terminal" de CC (`Command4_Click` → `CierraTerminal`) para todos los locales de la fecha.
 - **Universo:**
   - Z Pendiente (`ter_estado <= 0`) de un terminal vigente;
@@ -190,7 +190,7 @@ La consulta 3 ayuda a responder P2 (qué deja el dataload).
 |---|---|---|
 | 1 | Responder P1–P7 | Negocio / usuario |
 | 2 | Ejecutar las consultas de §8 en test | Usuario (o Claude con la clave, solo lectura) |
-| 3 | Con P1–P7 respondidas: diseño y scripts en `docs/sql/FCDVT-56/` (etapa SIN_VENTA del paquete) | Claude |
+| 3 | Con P1–P7 respondidas: diseño y scripts en `docs/sql/FCDVT-56-cierre-terminales-sin-venta/` (etapa SIN_VENTA del paquete) | Claude |
 | 4 | Compilar `Form43` y probar en test (§4b): local 11 o 183, fecha ≤ 16-10, fila Y 0 en rojo; con `0-TODOS` y Terminal 0 aparecen las filas Y 0 de todos los locales (igual a la suma local por local) y medir el tiempo con un rango de varios días; "Cerrar Terminal" deja la Z en 1; un terminal con sobres no se cierra; Terminal ≠ 0 filtra (con Y y sin venta) y "Cerrar Terminal" cierra solo ese terminal | Usuario |
 
 ## 10. Historial

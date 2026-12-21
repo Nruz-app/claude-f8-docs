@@ -18,7 +18,7 @@
 </head>
 <body>
 <h1>Guía de prueba del cierre diario de cajas &ndash; FACO</h1>
-<div class="meta">FSCC-12901 &middot; 20-10-2026 &middot; base de test <code>sgfinperds</code> (esquema <code>INTRANETTS</code>) &middot; paquete <code>PKG_F8_CIERRE_DIARIO</code> &middot; carpeta <code>docs/sql/FSCC-12901_CIERRE_DIARIO/</code></div>
+<div class="meta">FSCC-12901 &middot; 20-10-2026 &middot; base de test <code>sgfinperds</code> (esquema <code>INTRANETTS</code>) &middot; paquete <code>PKG_F8_CIERRE_DIARIO</code> &middot; carpeta <code>docs/sql/FSCC-12901-cierre-diario-co/</code></div>
 <p><span class="pend">POR EJECUTAR</span>&nbsp; Completar la columna &laquo;Obtenido&raquo; de cada tabla durante la prueba.</p>
 
 <h2>1. Qué se prueba</h2>
@@ -38,7 +38,7 @@
 <h2>2. Requisitos e instalación</h2>
 <div class="paso"><h3><span class="num">0</span>Instalar (conectado como <code>INTRANETTS</code>)</h3>
 <ol>
-<li><b>Versión multipaís de <code>PKG_F8_COMPENSA_DI_CARGA</code></b>: <code>FSCC-12901_COMPENSA_DI/04</code> &rarr; <code>05</code>, paquete VALID. Opcional: el bloque 8 de <code>07_pruebas.sql</code>, que con y sin país debe dar el mismo valor.</li>
+<li><b>Versión multipaís de <code>PKG_F8_COMPENSA_DI_CARGA</code></b>: <code>FSCC-12901-compensa-di-co/04</code> &rarr; <code>05</code>, paquete VALID. Opcional: el bloque 8 de <code>07_pruebas.sql</code>, que con y sin país debe dar el mismo valor.</li>
 <li><code>CIERRE_DIARIO/00_prechecks.sql</code>: la <b>consulta 2</b> debe devolver filas (<code>FN_DIF_REAL</code> con <code>P_FLG_PAIS</code>) y la <b>consulta 3</b>, ninguna.</li>
 <li><code>INSTALAR.sql</code>, o en DBeaver 01 &rarr; 02 &rarr; 03 &rarr; 04. Se espera <b>4 objetos VALID</b> y nada en <code>user_errors</code>.</li>
 <li><code>05_grants_sinonimos.sql</code>, solo si la prueba o nhal1 usan otro usuario.</li>
@@ -63,7 +63,7 @@
 <tr><td>28-08-2026</td><td>44</td><td>1</td><td>Pendiente</td><td>+25.000</td><td>CON_DIFERENCIA</td></tr>
 <tr><td>28-08-2026</td><td>24, 27, 29, 40 (Y1 y Y2), 41</td><td>&mdash;</td><td>Cerrado</td><td>0</td><td>No entran</td></tr>
 </table>
-<p>Scripts en <code>docs/sql/FSCC-12901_CIERRE_DIARIO/prueba_test/</code>.</p>
+<p>Scripts en <code>docs/sql/FSCC-12901-cierre-diario-co/prueba_test/</code>.</p>
 
 <h2>4. Pasos</h2>
 

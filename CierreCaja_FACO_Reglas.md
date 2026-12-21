@@ -6,7 +6,7 @@ Todo sale de leer el código. Las referencias `archivo:línea` apuntan a `FTEPRO
 
 > **Actualización 07-10-2026 (FSCC-12901):** Colombia opera **solo con cierre Y**. `Form3Y.CierraTerminal` solo actualiza `vta_FACOtermstaty`. El proceso automático (`PKG_F8_FACO_CIERRE_AUTO`) implementa las reglas RY y **no** las de la Z: §2.2, §4, RZ-03 de §5 y §6.2 quedan como referencia del exe. Ver `FSCC-12901_Analisis.md` §3.14.
 >
-> **Corrección 15-10-2026:** el exe **sí** puede cerrar la Z de FACO. `Form3.CierraTerminal` no excluye a FACO y tiene condiciones que lo nombran (`:3449`, `:3455`, `:3628`). `Form43` cierra primero las Y y después las Z, y `Form62` (FOSO) exige la Z cerrada. Lo que no se sabe es si negocio la gestiona. La versión `docs/sql/FSCC-12901_PROC_YZ/` implementa §4 (apagada con `CA_CIERRA_Z = N`); ver `README_FSCC-12901.md` §5f. Ojo: en FACO, `Form19` (ingreso manual de la Z) borra las Y del terminal y día.
+> **Corrección 15-10-2026:** el exe **sí** puede cerrar la Z de FACO. `Form3.CierraTerminal` no excluye a FACO y tiene condiciones que lo nombran (`:3449`, `:3455`, `:3628`). `Form43` cierra primero las Y y después las Z, y `Form62` (FOSO) exige la Z cerrada. Lo que no se sabe es si negocio la gestiona. La versión `docs/sql/FSCC-12901-proc-yz-reemplazado/` implementa §4 (apagada con `CA_CIERRA_Z = N`); ver `README_FSCC-12901.md` §5f. Ojo: en FACO, `Form19` (ingreso manual de la Z) borra las Y del terminal y día.
 
 ---
 

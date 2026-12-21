@@ -1,8 +1,8 @@
-# MANIFIESTO FCDVT-259 - estado congelado: Exportar Cierres Y y Z (Form176, solo FACO, permiso 461, PKG_F8_EXPORTA_MASIVA_YZ en docs/sql/FCDVT-259)
+# MANIFIESTO FCDVT-259 - estado congelado: Exportar Cierres Y y Z (Form176, solo FACO, permiso 461, PKG_F8_EXPORTA_MASIVA_YZ en docs/sql/FCDVT-259-exporta-yz-faco)
 # Fecha: 2026-11-16. Form174 revertido sin Descargar; Form176 + MDIForm1 (EXPYZ/461) + recaudacion.vbp; correcciones de f8-revisor (461 fuera de INSTALAR, Fecha Fin hasta ayer). Sin compilar ni ejecutar en la base.
 # Verificar desde la raiz (Git Bash):  grep -v '^#' docs/MANIFIESTO_FCDVT-259.md5 | md5sum -c
 # Respaldo: docs/respaldos/FCDVT-259_2026-11-16_form176-exportar-yz.zip
-# 2026-11-16: fix de compilacion de docs/sql/FCDVT-259/03 (instalado en desarrollo, body INVALID PLS-00103 en el c_id): c_id, c_n_id y t_buf movidos al tope del body (10.2 no acepta declaraciones entre subprogramas). Recalculados 03, 00_LEEME de FCDVT-259 y README_FCDVT-259.
+# 2026-11-16: fix de compilacion de docs/sql/FCDVT-259-exporta-yz-faco/03 (instalado en desarrollo, body INVALID PLS-00103 en el c_id): c_id, c_n_id y t_buf movidos al tope del body (10.2 no acepta declaraciones entre subprogramas). Recalculados 03, 00_LEEME de FCDVT-259 y README_FCDVT-259.
 # 2026-11-16: convencion del manifiesto: docs/ = MD5 del contenido con LF (autocrlf=true del repo git), FTEPROD/ = MD5 del archivo crudo.
 # 2026-11-16: drift detectado (no causado por el fix): FTEPROD/Form174.frm vivo (47312 bytes, mtime 13-11-2026 13:56) difiere del freeze y de docs/Cambios/archivos/Form174.frm (56360 bytes, 8027c571...); en el manifiesto quedo el valor del disco, REVISAR con el usuario antes de seguir.
 # 2026-11-16: sin archivo en disco (se conserva el hash del freeze): CLAUDE.md y FTEPROD/Form176.frm.bak_FCDVT-259, FTEPROD/MDIForm1.frm.bak_FCDVT-259, FTEPROD/recaudacion.vbp.bak_FCDVT-259, FTEPROD/Form174.frm.bak_FCDVT-14_Descargar, FTEPROD/Form174.frm.bak_FCDVT-259_Descargar. El respaldo docs/respaldos/FCDVT-259_2026-11-16_form176-exportar-yz.zip tampoco esta.
@@ -10,9 +10,9 @@
 # 2026-11-17: drift del freeze documentado: FTEPROD/Form176.frm en disco (822c2761..., ahora respaldado como Form176.frm.bak_FCDVT-259_fechas) tenia el bloque de fechas del servidor COMENTADO (prueba local posterior al freeze del 16-11: con mHoy en 0, Exportar mostraba "hoy (30-12-1899)" y rechazaba todo). El cambio lo restauro junto con la regla nueva: el valor vigente del disco es 64ad88d2.... Ver docs/Cambios/README.md 2.7.
 # 2026-11-17: docs/Cambios sincronizado (archivos, diff y README 2.7); README_FCDVT-259 actualizado (decisiones 2.3, diseno 4.1/4.2, pruebas 5.3 e Historial). Nota: se mantuvo la convencion docs/ = MD5 del contenido con LF (nota del 16-11).
 # 2026-11-18: Form176, bloque "Resultado de la exportacion" reordenado (ruta/formato/conteo separados, form mas alto); .bak_FCDVT-259_resumen; docs/Cambios y README_FCDVT-259 sincronizados. Sin compilar.
-# 2026-11-18: FCDVT-10: FTEPROD/Form174.frm resincronizado con el exe vivo (186e56e7..., el rediseno del 17-11 habia perdido el bloque Tottus/SFCL); docs/Cambios/archivos, diff y README quedan identicos al fuente vivo. Se actualiza docs/sql/FCDVT-10/00_LEEME.md (decisiones de negocio a confirmar). Form175 no cambia. Sin compilar.
-# 2026-11-19: sesion de prueba con fecha 07-11-2026 (docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/: d00, d01_carga_07-11.csv, d02, d03, d09 y README). Nota en pruebas/README.md, fila en 00_LEEME y historial en README_FCDVT-259. Sin cambios en FTEPROD ni en la base.
-# 2026-11-19 (2): traspaso documentado (docs/SESION_2026-11-19.md, README_FCDVT-10/259 seccion 6, CLAUDE.md seccion 9) y respaldo docs/respaldos/FCDVT-10_2026-11-19_reglas-colombia.zip. Recalculados los archivos de esta sesion. SIN RECALCULAR (no coincidian antes de esta sesion; ver docs/SESION_2026-11-19.md seccion 5): docs/Cambios/archivos/Form176.frm, docs/Cambios/archivos/MDIForm1.frm, docs/Cambios/PROD/MDIForm1.frm, docs/Cambios/PROD/recaudacion.vbp, docs/Cambios/diffs/Form176.frm.diff, docs/sql/FCDVT-259/03_pkg_f8_exporta_masiva_yz_body.sql, docs/sql/FCDVT-259/pruebas/d01_carga_27-10.csv.
+# 2026-11-18: FCDVT-10: FTEPROD/Form174.frm resincronizado con el exe vivo (186e56e7..., el rediseno del 17-11 habia perdido el bloque Tottus/SFCL); docs/Cambios/archivos, diff y README quedan identicos al fuente vivo. Se actualiza docs/sql/FCDVT-10-carga-masiva-yz-sfcl/00_LEEME.md (decisiones de negocio a confirmar). Form175 no cambia. Sin compilar.
+# 2026-11-19: sesion de prueba con fecha 07-11-2026 (docs/sql/FCDVT-259-exporta-yz-faco/pruebas/sesion_2026-11-07/: d00, d01_carga_07-11.csv, d02, d03, d09 y README). Nota en pruebas/README.md, fila en 00_LEEME y historial en README_FCDVT-259. Sin cambios en FTEPROD ni en la base.
+# 2026-11-19 (2): traspaso documentado (docs/SESION_2026-11-19.md, README_FCDVT-10/259 seccion 6, CLAUDE.md seccion 9) y respaldo docs/respaldos/FCDVT-10_2026-11-19_reglas-colombia.zip. Recalculados los archivos de esta sesion. SIN RECALCULAR (no coincidian antes de esta sesion; ver docs/SESION_2026-11-19.md seccion 5): docs/Cambios/archivos/Form176.frm, docs/Cambios/archivos/MDIForm1.frm, docs/Cambios/PROD/MDIForm1.frm, docs/Cambios/PROD/recaudacion.vbp, docs/Cambios/diffs/Form176.frm.diff, docs/sql/FCDVT-259-exporta-yz-faco/03_pkg_f8_exporta_masiva_yz_body.sql, docs/sql/FCDVT-259-exporta-yz-faco/pruebas/d01_carga_27-10.csv.
 # 2026-11-30: corregida la corrupcion del renombrado a _FACO (en 02/03 todas las 'A' -> 'n'). Se restauraron 02 y 03 desde la version limpia + renombre PKG_F8_EXPORTA_MASIVA_YZ -> _FACO. El body quedaba INVALID por PLS-00201 (referencia PKG_F8_CNRGN_MNSIVN_YZ_FNCO). Recalculados 02 y 03.
 # 2026-12-01: FCDVT-285 (boton Z de Chile) agrega el primer ButtonMenu INGZ "Ingreso de Cierres Z" a MDIForm1. Solo se recalculan FTEPROD/MDIForm1.frm, docs/Cambios/archivos/MDIForm1.frm, docs/Cambios/diffs/MDIForm1.frm.diff, docs/Cambios/README.md y docs/Cambios/MANIFIESTO.md5.
 71ec3156f232f15d8087bd9d5b15f3f9 *FTEPROD/Form176.frm
@@ -23,50 +23,50 @@ a7921aa0b983512357bcb5ab56af71a0 *FTEPROD/MDIForm1.frm
 9ba557d2de084dba2ebf1bd634a64bc1 *FTEPROD/recaudacion.vbp
 383aacb1fbdfbd430f6b4271b7c31a24 *FTEPROD/Form174.frm
 cc816b30965b9897e284bdf47ef0e79c *FTEPROD/Form174.frx
-2d8e0d610cc80d8dce106503b68e23b0 *docs/README_FCDVT-259.md
-1bfb33c6aa52dc176e53e45bdc324a67 *docs/README_FCDVT-14.md
-4b64df808371ea2071a85158a347c4f7 *docs/CATALOGO_FORMULARIOS.md
-a1e1794ba955a6951d233b25e1fe3e7e *docs/sql/CLAUDE.md
-3653a589e283803e3844081198aaf2aa *docs/sql/FCDVT-10/00_LEEME.md
-5a7d904e694509a0c7b66a2379a1a4d3 *docs/sql/FCDVT-14/00_LEEME.md
-de8e89ab865512d4d0152c6b939b521e *docs/sql/FCDVT-14/INSTALAR.sql
-64ecb42178e26051c42c46adce7ea642 *docs/sql/FCDVT-14/05_grants_sinonimos.sql
-6788885f91c666c6614fcf9ffc094587 *docs/sql/FCDVT-14/06_pruebas.sql
-38d2e1a8137371179ce9cc7fef7c3559 *docs/sql/FCDVT-14/99_rollback.sql
-6b6880e4586c1abbec347def0b3ef924 *docs/Cambios/README.md
-5961eb683268401f27f66546352a4643 *docs/Cambios/MANIFIESTO.md5
+5428b4f62e7675b769f76902cda5a03f *docs/README_FCDVT-259.md
+e8b8f9d8245c6ee8b4f3e7219f68ec49 *docs/README_FCDVT-14.md
+2d9997621e564bee7623c159488827d9 *docs/CATALOGO_FORMULARIOS.md
+9f368fb51360657853f49f3745291ac2 *docs/sql/CLAUDE.md
+a6c3f7f1454d94bb218117a5571c6c3d *docs/sql/FCDVT-10-carga-masiva-yz-sfcl/00_LEEME.md
+b6d269e444d8b728a6b5c29a9d936ea4 *docs/sql/FCDVT-14-carga-masiva-yz-faco/00_LEEME.md
+e065ac0224525002557e2e3bed014af9 *docs/sql/FCDVT-14-carga-masiva-yz-faco/INSTALAR.sql
+7be94d6b49543a591d7b6d363af32572 *docs/sql/FCDVT-14-carga-masiva-yz-faco/05_grants_sinonimos.sql
+fd559e527b78410ec64c11e696f54898 *docs/sql/FCDVT-14-carga-masiva-yz-faco/06_pruebas.sql
+c737122818788c135bdea31456ffbe1e *docs/sql/FCDVT-14-carga-masiva-yz-faco/99_rollback.sql
+7bc5689cf38872a1732a0ff20bc92d07 *docs/Cambios/README.md
+60923484e612346067df9ab9aab2387d *docs/Cambios/MANIFIESTO.md5
 71ec3156f232f15d8087bd9d5b15f3f9 *docs/Cambios/archivos/Form176.frm
 cc816b30965b9897e284bdf47ef0e79c *docs/Cambios/archivos/Form176.frx
 a7921aa0b983512357bcb5ab56af71a0 *docs/Cambios/archivos/MDIForm1.frm
-383aacb1fbdfbd430f6b4271b7c31a24 *docs/Cambios/archivos/Form174.frm
+f727a34f2b44636a7c306844d37a3041 *docs/Cambios/archivos/Form174.frm
 cc816b30965b9897e284bdf47ef0e79c *docs/Cambios/archivos/Form174.frx
 ee06d78d2d8afd28fa67a146643563e3 *docs/Cambios/PROD/MDIForm1.frm
 d986352ffb4d9d10a509a8b6c0d83ed8 *docs/Cambios/PROD/recaudacion.vbp
 3f494235b4891166b81dd30ab7edabab *docs/Cambios/diffs/Form176.frm.diff
-af6973c308d777a92abf8380172dd250 *docs/Cambios/diffs/MDIForm1.frm.diff
-d21afcefabe56b5b61e4aff62705b6c5 *docs/Cambios/diffs/Form174.frm.diff
-8a2817c91354407ee902dd6a2eca279e *docs/Cambios/diffs/recaudacion.vbp.diff
-4e8e918cb2b3e3c233ac57a4527d9a74 *docs/Requerimiento-FCDVT-259/FCDVT-259.doc
-9aa4f12681f1df5098f1542c5d97da1c *docs/Requerimiento-FCDVT-259/image-20261116-123023.png
-3168ee85570a82a06b4f6e613c3d03cd *docs/sql/FCDVT-259/00_LEEME.md
-3bed4c7efeb9a6d60f2aa140bd5785c0 *docs/sql/FCDVT-259/00_prechecks.sql
-548cda681b820749397c98d20d0da979 *docs/sql/FCDVT-259/01_menu_exporta_yz.sql
-36dda7b9936bbc46cc485980b27ced72 *docs/sql/FCDVT-259/04_grants_sinonimos.sql
-cc3ea23cce95826b3b823d4bed4b5530 *docs/sql/FCDVT-259/05_pruebas.sql
-a65a193b29e6fe73067775e7743eef13 *docs/sql/FCDVT-259/99_rollback.sql
-41a02cc2b675f73c04bc33f8620cef6d *docs/sql/FCDVT-259/INSTALAR.sql
-015637e3c5f55a4db4597bc6f5b8a426 *docs/sql/FCDVT-259/pruebas/README.md
-aaa87a170ab750d81abe32f2e25441a2 *docs/sql/FCDVT-259/pruebas/d00_prechecks.sql
-f03b543d3cd27a769dd1358ccfd4eeef *docs/sql/FCDVT-259/pruebas/d01_carga_27-10.csv
-ceca3d5522cc79be8961debc80f8af8e *docs/sql/FCDVT-259/pruebas/d02_simula_solo_y.sql
-1ee0e2861cafcd4958dffaa8bf82b431 *docs/sql/FCDVT-259/pruebas/d03_valida.sql
-e0aabaa4fcdae41ae2e1356c741109a4 *docs/sql/FCDVT-259/pruebas/d09_limpia.sql
-7e0dc9b5517e1fc9845f8b26dee8e2e3 *docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/README.md
-21aa4006158c3bb8fae38d0a49fb15fa *docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/d00_prechecks.sql
-008b6552a1296a9d6d0e76ef5fa56fae *docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/d01_carga_07-11.csv
-ccaa1036cefdfb79a8a296a2422b087e *docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/d02_simula_solo_y.sql
-20154297b2396ecfad13b7ab4a950ca7 *docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/d03_valida.sql
-10549dd4a0cedf586d2b8acc2cfcdabb *docs/sql/FCDVT-259/pruebas/sesion_2026-11-07/d09_limpia.sql
-3a1b62af6a7b7351e494dd9f81b12a17 *docs/SESION_2026-11-19.md
-47f91634f50b16dced577c253f08e1d7 *docs/sql/FCDVT-259/02_pkg_f8_exporta_masiva_yz_faco_spec.sql
-4f6b22aeee77ba10d641ad9021f58273 *docs/sql/FCDVT-259/03_pkg_f8_exporta_masiva_yz_faco_body.sql
+aa7d8bd3132bf5fc7718e6177385ae67 *docs/Cambios/diffs/MDIForm1.frm.diff
+8548dd114f17c4933fa95fcc685d4f18 *docs/Cambios/diffs/Form174.frm.diff
+1a6154dcfc79e7de12963b03f206a5eb *docs/Cambios/diffs/recaudacion.vbp.diff
+4e8e918cb2b3e3c233ac57a4527d9a74 *docs/Req-FCDVT-259-exporta-yz-faco/FCDVT-259.doc
+9aa4f12681f1df5098f1542c5d97da1c *docs/Req-FCDVT-259-exporta-yz-faco/image-20261116-123023.png
+06c31924bcdaa74604a5314d8df5138b *docs/sql/FCDVT-259-exporta-yz-faco/00_LEEME.md
+3bed4c7efeb9a6d60f2aa140bd5785c0 *docs/sql/FCDVT-259-exporta-yz-faco/00_prechecks.sql
+9b3001e8676df4b2f3b979dff73e1398 *docs/sql/FCDVT-259-exporta-yz-faco/01_menu_exporta_yz.sql
+bb80a584c97ff378af08b6d1332026ad *docs/sql/FCDVT-259-exporta-yz-faco/04_grants_sinonimos.sql
+cc3ea23cce95826b3b823d4bed4b5530 *docs/sql/FCDVT-259-exporta-yz-faco/05_pruebas.sql
+a65a193b29e6fe73067775e7743eef13 *docs/sql/FCDVT-259-exporta-yz-faco/99_rollback.sql
+0df182e60f068d7865b9c62f37c136c6 *docs/sql/FCDVT-259-exporta-yz-faco/INSTALAR.sql
+ce558f37f71b2e215bcf38f7fb425dc0 *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/README.md
+41d6bcdb918d6403ecfde8a6e94ede44 *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/d00_prechecks.sql
+f03b543d3cd27a769dd1358ccfd4eeef *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/d01_carga_27-10.csv
+ceca3d5522cc79be8961debc80f8af8e *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/d02_simula_solo_y.sql
+0ecf1f77e9cd77738d61a49799ee9b01 *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/d03_valida.sql
+e0aabaa4fcdae41ae2e1356c741109a4 *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/d09_limpia.sql
+cfcfa215af12c4a11061af4b64bd3a3e *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/sesion_2026-11-07/README.md
+9ef27205b8ca28de8d6ed4cdbfd8d1f8 *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/sesion_2026-11-07/d00_prechecks.sql
+008b6552a1296a9d6d0e76ef5fa56fae *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/sesion_2026-11-07/d01_carga_07-11.csv
+ccaa1036cefdfb79a8a296a2422b087e *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/sesion_2026-11-07/d02_simula_solo_y.sql
+8c9536584fe1210984d69b61bd72dfa9 *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/sesion_2026-11-07/d03_valida.sql
+10549dd4a0cedf586d2b8acc2cfcdabb *docs/sql/FCDVT-259-exporta-yz-faco/pruebas/sesion_2026-11-07/d09_limpia.sql
+9aab3025743b5b204b211c142872dedb *docs/SESION_2026-11-19.md
+7374e5fb7f076d851c191600255175ad *docs/sql/FCDVT-259-exporta-yz-faco/02_pkg_f8_exporta_masiva_yz_faco_spec.sql
+90637be4520385d2fba0c0d81758af95 *docs/sql/FCDVT-259-exporta-yz-faco/03_pkg_f8_exporta_masiva_yz_faco_body.sql

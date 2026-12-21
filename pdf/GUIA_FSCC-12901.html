@@ -284,7 +284,7 @@ Sin libro de ventas de la Y → las tres en NULL ("No hay Z disponible")</pre>
 <ol>
   <li>VPN activa; conectarse como <b>dueño</b> de las tablas <code>VTA_FACO*</code> (o DBA con <code>alter session set current_schema = &lt;dueño&gt;</code>).</li>
   <li>Verificar que nada cambió: <code>grep -v '^#' docs/MANIFIESTO_FSCC-12901.md5 | md5sum -c</code>.</li>
-  <li>Desde <code>docs/sql/FSCC-12901_T1_T2/</code>: <code>@INSTALAR.sql</code>. Ejecuta, en orden y deteniéndose ante el primer error:
+  <li>Desde <code>docs/sql/FSCC-12901-t1-t2-historico/</code>: <code>@INSTALAR.sql</code>. Ejecuta, en orden y deteniéndose ante el primer error:
     <ul>
       <li>00 verificaciones previas (14 resultados esperados);</li>
       <li>01 cola, 02 log, 03 parámetros, 03b vista, 03c opción 1515;</li>
@@ -333,9 +333,9 @@ update VTA_FACOPARAM set vta_xglosa = 'N' where vta_ccodtipo = 1502 and vta_ccod
   <tr><td>1. Análisis</td><td>05-10</td><td>Lectura de <code>Form43</code>, <code>Form3Y</code>/<code>Form3</code>, <code>Módulo1</code> y de la HU contra el código</td><td><code>CC_ConsultaCuadratura_FACO.md</code> (el botón no cerraba nada en FACO), <code>CierreCaja_FACO_Reglas.md</code> (reglas RY/RZ con SQL), <code>FSCC-12901_Analisis.md</code></td></tr>
   <tr><td>2. Base de test</td><td>06-10</td><td>Consultas de solo lectura: estructura, parámetros, <code>paint_z</code>, decimales, conceptos</td><td>Supuestos confirmados; DR con el compensado redondeado antes de restar, como el exe</td></tr>
   <tr><td>3. Documentos</td><td>06-10</td><td>Un PDF por subtarea y contraste con los diagramas BPMN</td><td>PDF de T1 y T2; puntos N1–N5</td></tr>
-  <tr><td>4. T2 en Oracle</td><td>06-10</td><td>Cola + trigger + paquete de cierre, replicando <code>CierraTerminal</code>; validaciones de perfil como parámetros; sin prefijo de esquema</td><td><code>docs/sql/FSCC-12958/</code></td></tr>
-  <tr><td>5. T1 en Oracle</td><td>06-10</td><td>Paquete de DI que reutiliza la cola, el log y el cálculo de T2; T2 lo invoca primero</td><td><code>docs/sql/FSCC-12957/</code></td></tr>
-  <tr><td>6. Consolidada</td><td>06-10</td><td>Carpeta instalable con <code>INSTALAR.sql</code> y copias idénticas de las fuentes</td><td><code>docs/sql/FSCC-12901_T1_T2/</code></td></tr>
+  <tr><td>4. T2 en Oracle</td><td>06-10</td><td>Cola + trigger + paquete de cierre, replicando <code>CierraTerminal</code>; validaciones de perfil como parámetros; sin prefijo de esquema</td><td><code>docs/sql/FSCC-12958-cierre-caja-auto/</code></td></tr>
+  <tr><td>5. T1 en Oracle</td><td>06-10</td><td>Paquete de DI que reutiliza la cola, el log y el cálculo de T2; T2 lo invoca primero</td><td><code>docs/sql/FSCC-12957-compensa-di-auto/</code></td></tr>
+  <tr><td>6. Consolidada</td><td>06-10</td><td>Carpeta instalable con <code>INSTALAR.sql</code> y copias idénticas de las fuentes</td><td><code>docs/sql/FSCC-12901-t1-t2-historico/</code></td></tr>
   <tr><td>7. Registro</td><td>06-10</td><td>Historial, manifiesto MD5, respaldo ZIP, <code>CLAUDE.md</code> y memoria</td><td>Respaldo <code>pre-pruebas</code></td></tr>
   <tr><td>8. DF-SCC y PRD 3</td><td>06-10</td><td>Cajas sin sobres (vista + <code>CA_SIN_SOBRE</code>); <code>fn_dif_caja</code>/<code>fn_compensado</code>; <code>prc_cierre_rango</code>; opción 1515 (no existía en FACO)</td><td>Scripts ajustados (03b, 03c)</td></tr>
   <tr><td>9. Front</td><td>06-10</td><td><code>Form43</code> en FACO delega en la base (B1–B6), con respaldo <code>.bak</code></td><td>Respaldo <code>post-DF</code></td></tr>
@@ -371,10 +371,10 @@ update VTA_FACOPARAM set vta_xglosa = 'N' where vta_ccodtipo = 1502 and vta_ccod
   <tr><td>Análisis de la HU</td><td><code>docs/FSCC-12901_Analisis.md</code> (§3.13 DF-SCC, §3.14 solo Y)</td></tr>
   <tr><td>Reglas del cierre manual con SQL</td><td><code>docs/CierreCaja_FACO_Reglas.md</code></td></tr>
   <tr><td>PDF por subtarea</td><td><code>docs/FSCC-12957_T1_…pdf</code>, <code>docs/FSCC-12958_T2_…pdf</code></td></tr>
-  <tr><td>Scripts para instalar</td><td><code>docs/sql/FSCC-12901_T1_T2/</code> (las carpetas <code>FSCC-12957/</code> y <code>FSCC-12958/</code> son las fuentes por subtarea)</td></tr>
+  <tr><td>Scripts para instalar</td><td><code>docs/sql/FSCC-12901-t1-t2-historico/</code> (las carpetas <code>FSCC-12957-compensa-di-auto/</code> y <code>FSCC-12958-cierre-caja-auto/</code> son las fuentes por subtarea)</td></tr>
   <tr><td>Consultas de solo lectura usadas</td><td><code>docs/FSCC-12901_consultas.sql</code></td></tr>
   <tr><td>Front</td><td><code>FTEPROD/Form43.frm</code> (+ <code>.bak_FSCC-12901</code>)</td></tr>
-  <tr><td>Documentos del negocio</td><td><code>docs/Requeriemintos-FSCC-12901/</code> y <code>Doc-Actualizado/</code></td></tr>
+  <tr><td>Documentos del negocio</td><td><code>docs/Req-FSCC-12901-compensa-di-cierre-diario-co/</code> y <code>Doc-Actualizado/</code></td></tr>
   <tr><td>Huellas y respaldos</td><td><code>docs/MANIFIESTO_FSCC-12901.md5</code>; <code>docs/respaldos/*.zip</code></td></tr>
 </table>
 <pre># desde C:\Repositorio-f8\F8 (Git Bash): cualquier archivo modificado aparece como FAILED

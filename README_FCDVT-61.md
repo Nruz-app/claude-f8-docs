@@ -4,8 +4,8 @@
 - **Estado Jira:** Refining · FCDVT Sprint 5 · 3 SP · prioridad High.
 - **Subtareas:** FCDVT-62 (HU-16.1, investigación: trazar ECOMPAY y confirmar su origen) y FCDVT-63 (HU-16.2, registrar ECOMPAY en el cierre Y).
 - **Fuentes:**
-  - `Requerimiento-FCDVT-61/FCDVT-61.doc` (export de Jira) y 6 imágenes: división de la historia, capturas de la Z y de la Y, y 3 BPMN;
-  - DF-SCC, fila 34 (`Requeriemintos-FSCC-12901/DF-SCC-vf_Falabella CO (MEJORAS F8 y COMPENSACIONES MENORES).xlsx`, hoja F8-LV-CMP-TES).
+  - `Req-FCDVT-61-ecompay-y-faco/FCDVT-61.doc` (export de Jira) y 6 imágenes: división de la historia, capturas de la Z y de la Y, y 3 BPMN;
+  - DF-SCC, fila 34 (`Req-FSCC-12901-compensa-di-cierre-diario-co/DF-SCC-vf_Falabella CO (MEJORAS F8 y COMPENSACIONES MENORES).xlsx`, hoja F8-LV-CMP-TES).
 - **Relacionada:** FSCC-12523 (otro tablero).
 - **País:** solo FACO. **Pantallas:** `Form3Y` (cuadratura de la Y) y `Form19Y` (ingreso de la Y). En HU-16.1 no hay permiso nuevo ni package.
 
@@ -47,7 +47,7 @@ Detalle en la spec 01, §1.1.
 - Primero se investiga (HU-16.1). HU-16.2 se decide con los hallazgos.
 - El usuario ejecuta las consultas y entrega los resultados; Claude no se conecta a la base.
 - El caso de prueba se busca con una consulta. Si test no tiene casos, el mismo script se corre en producción.
-- Los scripts van en `docs/sql/FCDVT-61/`, una carpeta para toda la historia.
+- Los scripts van en `docs/sql/FCDVT-61-ecompay-y-faco/`, una carpeta para toda la historia.
 - Las specs van en `docs/specs/FCDVT-61/` (pedido del usuario).
 
 ## Artefactos
@@ -56,7 +56,7 @@ Detalle en la spec 01, §1.1.
 
 Ver la tabla de arriba.
 
-### Base — `docs/sql/FCDVT-61/`
+### Base — `docs/sql/FCDVT-61-ecompay-y-faco/`
 
 Escrito el 14-12-2026 (paso 2); sin ejecutar.
 
@@ -69,9 +69,9 @@ Escrito el 14-12-2026 (paso 2); sin ejecutar.
 
 `01` y `02` son de lectura, así que no hay `00_prechecks`, `INSTALAR` ni `99_rollback`. La sesión graba en test con `Form174`, y `pe9` lo borra. `sql-lint` da 0 errores y 2 avisos esperados.
 
-**Cómo se decide** (detalle en `docs/sql/FCDVT-61/00_LEEME.md`): la sesión cambia solo los datos con el mismo exe. Si `Form3Y` muestra ECOMPAY en T1 y T3, y 0 en T2, la pantalla dibuja lo grabado y el problema es de **carga de datos**. `02` en el periodo real (o en producción) dice de dónde vienen las Y sin ECOMPAY, y con eso se elige el camino de HU-16.2.
+**Cómo se decide** (detalle en `docs/sql/FCDVT-61-ecompay-y-faco/00_LEEME.md`): la sesión cambia solo los datos con el mismo exe. Si `Form3Y` muestra ECOMPAY en T1 y T3, y 0 en T2, la pantalla dibuja lo grabado y el problema es de **carga de datos**. `02` en el periodo real (o en producción) dice de dónde vienen las Y sin ECOMPAY, y con eso se elige el camino de HU-16.2.
 
-### Documentos — `docs/FCDVT-61/`
+### Documentos — `docs/Req-FCDVT-61-ecompay-y-faco/`
 
 Pendiente, paso 4: `HALLAZGOS_ECOMPAY_Y.md`.
 
@@ -82,9 +82,9 @@ Sin cambios en HU-16.1.
 ## Pendientes
 
 - **Paso 3:** el usuario hace tres cosas, en este orden:
-  1. la sesión `docs/sql/FCDVT-61/prueba_ecompay_s1/` en test, siguiendo su `LEEME.md`, y completa el Excel de evidencia;
+  1. la sesión `docs/sql/FCDVT-61-ecompay-y-faco/prueba_ecompay_s1/` en test, siguiendo su `LEEME.md`, y completa el Excel de evidencia;
   2. `02_veredicto_app_o_data.sql` y `01_traza_ecompay_y.sql` en test, o en producción si no hay casos;
-  3. deja los resultados en `docs/sql/FCDVT-61/resultados/`.
+  3. deja los resultados en `docs/sql/FCDVT-61-ecompay-y-faco/resultados/`.
 - **Paso 4:** escribir los hallazgos, confirmar la causa (H1 a H4) e identificar el proceso que carga las Y de FACO.
 - **HU-16.2:** elegir el camino en la spec 02.
 - **Aparte, no es de este ticket (resuelto el 15-12-2026):** `docs/Cambios/` no cuadraba por `Módulo1.bas`. El usuario confirmó que ese archivo es el de producción; se movió de `archivos/` a `PROD/` y `cambios check` da OK. Ver el párrafo del 15-12 en `docs/Cambios/README.md`.
@@ -96,7 +96,7 @@ Sin cambios en HU-16.1.
   - Specs 01 y 02 en `docs/specs/FCDVT-61/`.
   - La spec 01 se aprobó y pasó a "En implementación".
   - Paso 1: este README y la línea en `REQUERIMIENTOS.md`.
-  - Paso 2: script `docs/sql/FCDVT-61/01_traza_ecompay_y.sql` (R1 a R8) y `00_LEEME.md`; `sql-lint` sin errores.
+  - Paso 2: script `docs/sql/FCDVT-61-ecompay-y-faco/01_traza_ecompay_y.sql` (R1 a R8) y `00_LEEME.md`; `sql-lint` sin errores.
   - Por la tarde, a pedido del usuario:
     - `02_veredicto_app_o_data.sql`, que da el veredicto: aplicación o carga de datos;
     - la sesión de prueba `prueba_ecompay_s1/` (11-12-2026, local 5): CSV validado (3 grupos, 0 problemas), `pe0`/`pe2`/`pe9`, Excel y `LEEME.md`.

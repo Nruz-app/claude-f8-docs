@@ -49,6 +49,6 @@ Fuente: `Onboarding_F8.html` (HU-01, HU-11, HU-13, HU-14, HU-15; control de camb
 
 ## Próximo paso propuesto
 1. Llevar **B1, B2 y B3** a negocio o PO: son decisiones, no errores de código. Si se confirma "Z e Y", se revierte en parte la reestructuración del 07-10.
-2. Con la aprobación del usuario, aplicar **B4 y B5** de inmediato (son bajos y no dependen de nadie), en `FSCC-12957`, `FSCC-12958` y la carpeta consolidada `FSCC-12901_T1_T2`, la POC y la documentación, y regenerar el manifiesto y el respaldo.
+2. Con la aprobación del usuario, aplicar **B4 y B5** de inmediato (son bajos y no dependen de nadie), en `FSCC-12957-compensa-di-auto`, `FSCC-12958-cierre-caja-auto` y la carpeta consolidada `FSCC-12901-t1-t2-historico`, la POC y la documentación, y regenerar el manifiesto y el respaldo.
 3. Dejar la comparación como documento en `docs/` (`FSCC-12901_Comparacion_Onboarding.md`) y agregar una fila al historial del README.
 

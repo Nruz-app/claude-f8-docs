@@ -9,7 +9,7 @@ Historia: contabilidad de tesorería de Falabella Chile quiere **corregir la fec
 ## Estado (01-12-2026)
 
 - Implementado en el exe (sin compilar): `Form159.frm`.
-- BD: tabla `VTA_CAMBIO_FECHA_CONTABLE` y package `PKG_F8_CAMBIA_FECHA_CONTABLE` (`sql/FCDVT-27/`).
+- BD: tabla `VTA_CAMBIO_FECHA_CONTABLE` y package `PKG_F8_CAMBIA_FECHA_CONTABLE` (`sql/FCDVT-27-cambia-fecha-contable-chi/`).
 - **HU-08.3 (período contable cerrado) y HU-08.4 (auditoría/log) NO se implementan** por decisión (el período cerrado aún no está definido con el negocio; para la auditoría se acordó no crear log).
 
 ## Revisión del 02-12-2026
@@ -20,8 +20,8 @@ Se revisó el diseño contra el clon (`PKG_FR_F8_INT_SAP` desa) y contra `Cambio
 - **Regresión corregida:** en producción, en `CON ERROR EN SAP`, el botón también procesaba las operaciones que **no** son `COMPENSA` (`cambiarFechaContable` → `PKG_FR_F8_INT_SAP.PRC_UPDATE_F8_FECHA_CONTABLE`, que en ese caso graba la fecha `yyyymmdd` en `N_IDPAREO`). El cambio del 01-12 lo había quitado. Se restauró igual que en producción (marca `xintec-nruz 02-12-2026 FCDVT-27`). En Chile la operación 22 en `CON ERROR EN SAP` sigue sin poder marcarse (`Grid1_Click`/`DblClick`, como en producción).
 - **Límites conocidos (no se corrigen, por decisión):** si `obtenerFechaContable` falla al enviar, el error se oculta y se envía la fecha de la grilla; el contador de "Se actualizaron N" suma aunque `cambiarFechaContableNueva` falle; y en POR ENVIAR, con una operación que no es `COMPENSA`, el botón se ve pero no hace nada ni avisa.
 - **Scripts:** `04_grants_sinonimos.sql` no creaba el sinónimo del usuario del exe (que llama al package sin esquema). Se agregó, con su `DROP SYNONYM` en `99_rollback.sql`.
-- **Recaudación (`REC.`):** en Chile `PRC_LOGCAB_F8` manda a SAP `D_FECHA_CONTABLE` también para la recaudación (la rama que usaría `N_IDPAREO` es inalcanzable). El camino restaurado graba `N_IDPAREO`, así que no cambia la fecha que recibe SAP; es lo mismo que hacía producción y queda como pendiente de negocio (`Requerimiento-FCDVT-27/09_RIESGOS_Y_PENDIENTES.md` §2).
-- Análisis completo, con evidencia y líneas: `Requerimiento-FCDVT-27/` (README + 01…11).
+- **Recaudación (`REC.`):** en Chile `PRC_LOGCAB_F8` manda a SAP `D_FECHA_CONTABLE` también para la recaudación (la rama que usaría `N_IDPAREO` es inalcanzable). El camino restaurado graba `N_IDPAREO`, así que no cambia la fecha que recibe SAP; es lo mismo que hacía producción y queda como pendiente de negocio (`Req-FCDVT-27-cambia-fecha-contable-chi/09_RIESGOS_Y_PENDIENTES.md` §2).
+- Análisis completo, con evidencia y líneas: `Req-FCDVT-27-cambia-fecha-contable-chi/` (README + 01…11).
 - La misma historia para Colombia es **FCDVT-32** (`README_FCDVT-32.md`); comparte `Form159.frm`.
 
 ## Decisiones acordadas
@@ -72,7 +72,7 @@ Desde el 09-12-2026 el modal de la fecha es `Form177.frm` (nuevo, agregado al `.
 
 ## Base de datos
 
-`sql/FCDVT-27/`:
+`sql/FCDVT-27-cambia-fecha-contable-chi/`:
 
 - `01_tabla_cambio_fecha_contable.sql` → `VTA_CAMBIO_FECHA_CONTABLE (a_numero_paquete PK, d_fecha_contable, d_fecha_modificacion)`.
 - Package nuevo `PKG_F8_CAMBIA_FECHA_CONTABLE`:
@@ -84,7 +84,7 @@ Desde el 09-12-2026 el modal de la fecha es `Form177.frm` (nuevo, agregado al `.
 
 ## Despliegue
 
-1. Base: `sql/FCDVT-27/INSTALAR.sql` (01 + 02 + 03) y `04_grants_sinonimos.sql` aparte (grant como dueño y sinónimo como DBA para el usuario del exe, en test `UINTRANETTS`; el sinónimo se agregó en la revisión del 02-12-2026: sin él, el exe falla con PLS-00201).
+1. Base: `sql/FCDVT-27-cambia-fecha-contable-chi/INSTALAR.sql` (01 + 02 + 03) y `04_grants_sinonimos.sql` aparte (grant como dueño y sinónimo como DBA para el usuario del exe, en test `UINTRANETTS`; el sinónimo se agregó en la revisión del 02-12-2026: sin él, el exe falla con PLS-00201).
 2. Replicado en `Cambios/`: `archivos/Form159.frm`, `PROD/Form159.frm`, `diffs/Form159.frm.diff`, `README.md` y `MANIFIESTO.md5`.
 3. Copiar `Form159.frm` a producción (Windows-1252 con CRLF, sin convertir).
 4. Subir `Gversion` a `3.4.10` y `vta_parametros.vta_ultversion` de todos los países (pendiente general del proyecto).
@@ -116,5 +116,5 @@ Desde el 09-12-2026 el modal de la fecha es `Form177.frm` (nuevo, agregado al `.
 - 09-12-2026: criterio nuevo de Jira (04-12): la fecha debe estar **dentro del mes actual** (día 1 a fin de mes, fecha del servidor) y ser **distinta de la fecha de venta** de cada fila a actualizar; si una coincide no se actualiza ninguna. Se trajo a `FTEPROD/` la versión de `Cambios/archivos/` del commit del 09-12 (perfil DIEZ y modal **`Form177`**, que no estaba en `FTEPROD/` ni en el `.vbp`), respaldando la anterior en `FTEPROD/Form159.frm.bak_FCDVT-27_mes`. Cambios: `Form177` (rango del calendario), `Form159.validaFechaContableNueva` y `Form=Form177.frm` en el `.vbp`. Sin cambios en la base. Detalle en `Cambios/README.md` §2.8.
 - 09-12-2026 (2): por aclaración del usuario, la regla de fecha (mes actual y distinta de la venta) se aplica **solo en POR ENVIAR**. En CON ERROR EN SAP el botón vuelve a funcionar como siempre: `Form177` deja `Date - 1` sin límites (`mSoloMes`) y `btnActFecha_Click` no llama a `validaFechaContableNueva`. Sin cambios en la base.
 - 10-12-2026: disposición del modal `Form177`: se volvió al cliente **4140 × 1275** (en Colombia **1815** con el segundo calendario), con márgenes simétricos de 240, etiqueta y calendario centrados entre sí y botones iguales de 1455; el `.frm` de `FTEPROD/` había quedado agrandado a 4890 × 2040 conservando las coordenadas viejas. Solo diseño. Respaldo `FTEPROD/Form177.frm.bak_FCDVT-27_disposicion`. Los respaldos de `Form177` que citaban las entradas del 09-12 no estaban en el disco. Sin cambios en la base ni en `Form159`; sin compilar. Detalle en `Cambios/README.md` §2.8.
-- 11-12-2026: solo **Colombia** (FCDVT-32). La fecha de venta deja de editarse y en la operación 22, en POR ENVIAR, el modal `Form177` ofrece dos calendarios: **Fecha Contable** (col 4 `N_IDPAREO`) y **Fecha Envío** (col 10 `D_FECHA_CONTABLE`). Renombres compartidos: `chkVenta`/`DTPfechaventa` → `chkEnvio`/`DTPfechaenvio` y `FechaVentaNueva` → `FechaEnvioNueva`; `mDosFechas` exige además operación 22. Chile no cambia: `Form159` sigue llamando a `validaFechaContableNueva` y el modal queda de un solo calendario. Base: no cambia nada de FCDVT-27 (`sql/FCDVT-27/` intacto). Detalle en `Cambios/README.md` §2.8 y `README_FCDVT-32.md`.
+- 11-12-2026: solo **Colombia** (FCDVT-32). La fecha de venta deja de editarse y en la operación 22, en POR ENVIAR, el modal `Form177` ofrece dos calendarios: **Fecha Contable** (col 4 `N_IDPAREO`) y **Fecha Envío** (col 10 `D_FECHA_CONTABLE`). Renombres compartidos: `chkVenta`/`DTPfechaventa` → `chkEnvio`/`DTPfechaenvio` y `FechaVentaNueva` → `FechaEnvioNueva`; `mDosFechas` exige además operación 22. Chile no cambia: `Form159` sigue llamando a `validaFechaContableNueva` y el modal queda de un solo calendario. Base: no cambia nada de FCDVT-27 (`sql/FCDVT-27-cambia-fecha-contable-chi/` intacto). Detalle en `Cambios/README.md` §2.8 y `README_FCDVT-32.md`.
 - 14-12-2026: por aclaración del usuario, el cambio de fecha contable de Chile aplica **solo en POR ENVIAR**. En **CON ERROR EN SAP** el botón vuelve a funcionar exactamente como en producción: visible para todos los perfiles, modal `FrmFechaContable` y `cambiarFechaContable` → `PKG_FR_F8_INT_SAP` (todas las operaciones), mediante `actFechaConErrorProd`, copia literal del código de producción. Las ramas CON ERROR de FCDVT-27 (COMPENSA con `PKG_F8_CAMBIA_FECHA_CONTABLE` y la restauración no-COMPENSA del 02-12) quedan comentadas. Base sin cambios: la rama CON ERROR de `prc_cambia_fecha_contable` queda sin uso. Respaldo `FTEPROD/Form159.frm.bak_FCDVT-32_conerror`. Sin compilar. Detalle en `Cambios/README.md` §2.8.

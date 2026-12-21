@@ -8,7 +8,7 @@
 | **Estado del ticket** | Refining (05-10-2026) |
 | **Base del análisis** | Código fuente VB6 (`FTEPROD/`) y los documentos [CierreCaja_FACO_Reglas.md](CierreCaja_FACO_Reglas.md) y [CC_ConsultaCuadratura_FACO.md](CC_ConsultaCuadratura_FACO.md). **No** se revisó el Excel adjunto `DF-SCC-vf_Falabella CO (MEJORAS F8 y COMPENSACIONES MENORES).xlsx` (no está disponible localmente) ni el fuente de `PKG_F8_COMPENSACION_DI` (está solo en la base) |
 | **Índice y bitácora** | [README_FSCC-12901.md](README_FSCC-12901.md): estado, artefactos, decisiones, datos verificados, pendientes y cómo retomar |
-| **T2 en base de datos (aprobado 06-10-2026)** | Tabla homóloga `VTA_FACOPRD_CIERRE` + trigger sobre `VTA_FACOPRD` + paquete `PKG_F8_FACO_CIERRE_AUTO`. Scripts y README en [`docs/sql/FSCC-12958/`](sql/FSCC-12958/README.md) |
+| **T2 en base de datos (aprobado 06-10-2026)** | Tabla homóloga `VTA_FACOPRD_CIERRE` + trigger sobre `VTA_FACOPRD` + paquete `PKG_F8_FACO_CIERRE_AUTO`. Scripts y README en [`docs/sql/FSCC-12958-cierre-caja-auto/`](sql/FSCC-12958-cierre-caja-auto/README.md) |
 | **Documentos por subtarea** | [FSCC-12957_T1_Compensacion_DI_automatica.pdf](FSCC-12957_T1_Compensacion_DI_automatica.pdf) y [FSCC-12958_T2_Cierre_caja_automatico.pdf](FSCC-12958_T2_Cierre_caja_automatico.pdf) (fuentes HTML en `docs/pdf/`) |
 | **Actualizado** | 06-10-2026: se agregan la carga de Colombia (§3.8), la identificación y contabilización (§3.9), las subtareas FSCC-12957/12958 (§3.10), la verificación en la base de test (§3.11), los diagramas BPMN contra el código (§3.12, N1–N5), P12–P14 y los casos T16–T18 |
 
@@ -246,7 +246,7 @@ Base `sgfnprds` (Oracle 10.2.0.5), esquema `INTRANETTS`, consultado con el usuar
 
 ### 3.12 Diagramas BPMN del requerimiento contra el código
 
-Fuente: `docs/Requeriemintos-FSCC-12901/` (Flujo general, Proceso 1 y Proceso 2).
+Fuente: `docs/Req-FSCC-12901-compensa-di-cierre-diario-co/` (Flujo general, Proceso 1 y Proceso 2).
 
 **Flujo general.** Tiene cinco carriles: el analista de tesorería, la carga del archivo, T1, T2 y los datos.
 
@@ -295,7 +295,7 @@ Fuente: `docs/Requeriemintos-FSCC-12901/` (Flujo general, Proceso 1 y Proceso 2)
 
 ### 3.13 Documento funcional DF-SCC y archivo PRD 3 (06-10-2026)
 
-Fuentes: `docs/Requeriemintos-FSCC-12901/DF-SCC-vf_Falabella CO (MEJORAS F8 y COMPENSACIONES MENORES).xlsx` y `PRD 3.xlsx`, leídos en modo solo lectura.
+Fuentes: `docs/Req-FSCC-12901-compensa-di-cierre-diario-co/DF-SCC-vf_Falabella CO (MEJORAS F8 y COMPENSACIONES MENORES).xlsx` y `PRD 3.xlsx`, leídos en modo solo lectura.
 
 **DF-SCC, hoja "F8-LV-CMP-TES"** (las hojas SCC, Estructuras, Backbone y Enriquecimiento son plantillas vacías):
 
@@ -326,7 +326,7 @@ Riesgo nuevo: mostrar las columnas con funciones PL/SQL hace que `Form43` calcul
 
 ### 3.14 Documentación actualizada (07-10-2026) y modelo "solo cierre Y"
 
-Fuente: `docs/Requeriemintos-FSCC-12901/Doc-Actualizado/`.
+Fuente: `docs/Req-FSCC-12901-compensa-di-cierre-diario-co/Doc-Actualizado/`.
 
 **Qué cambió en los documentos:**
 

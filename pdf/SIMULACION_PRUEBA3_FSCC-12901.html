@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>Simulacion prueba 3 FSCC-12901</title><link rel="stylesheet" href="estilo.css"></head><body>
 <h1>Prueba 3: simulación en papel del paquete PROC_Y después de la carga</h1>
 <p>Fecha: 15-10-2026. <b>Es solo una traza en papel</b>: no se ejecutó nada ni se creó ningún objeto.</p>
-<p>Objetivo: comprobar, antes de pasar los objetos de <code>docs/sql/FSCC-12901_PROC_Y</code> a test, qué haría el paquete si se lo llama al terminar la carga de <code>Form133</code>. La llamada sería <code>PKG_F8_CIERRE_AUTO.prc_cierre_automatico('FACO')</code>, que ejecuta primero T1 (<code>PKG_F8_COMPENSA_DI_AUTO</code>) y después T2.</p>
+<p>Objetivo: comprobar, antes de pasar los objetos de <code>docs/sql/FSCC-12901-proc-y-reemplazado</code> a test, qué haría el paquete si se lo llama al terminar la carga de <code>Form133</code>. La llamada sería <code>PKG_F8_CIERRE_AUTO.prc_cierre_automatico('FACO')</code>, que ejecuta primero T1 (<code>PKG_F8_COMPENSA_DI_AUTO</code>) y después T2.</p>
 <p>Referencias:</p>
 <ul>
 <li><code>07</code> = <code>07_pkg_cierre_auto_body.sql</code></li>

@@ -2,7 +2,7 @@
 
 - **Ticket:** FCDVT-287 — `[SCCFIN][F8] HU04-EXT · Exportar los cierres Y y Z en el formato de la plantilla de carga · Tottus Chile`
 - **Estado:** Refining · FCDVT Sprint 4 · 2 SP · informador `ext_lcalderonn` · asignada a `ext_nruz`
-- **Fuente:** `Requerimiento-FCDVT-287/FCDVT-287.doc` (export de Jira) + `image-20261116-123023.png` (maqueta)
+- **Fuente:** `Req-FCDVT-287-exporta-yz-sfcl/FCDVT-287.doc` (export de Jira) + `image-20261116-123023.png` (maqueta)
 
 Es el **gemelo de FCDVT-259** (que hizo lo mismo para Falabella Colombia): mismo
 formulario (`Form176`), mismos filtros y mismo CSV; cambian las tablas
@@ -40,7 +40,7 @@ de miles. Nombre de archivo: `carga_Y_compensa_<ddmmyyyy>_<ddmmyyyy>.csv`.
 
 ## Artefactos
 
-### Base — `sql/FCDVT-287/`
+### Base — `sql/FCDVT-287-exporta-yz-sfcl/`
 
 | Paso | Archivo | Qué es |
 |---|---|---|
@@ -56,7 +56,7 @@ de miles. Nombre de archivo: `carga_Y_compensa_<ddmmyyyy>_<ddmmyyyy>.csv`.
 | — | `pruebas/` | Sesión de prueba punta a punta (exportar + recargar + Z armada + negativos) |
 
 Dependencia: `PKG_F8_CARGA_MASIVA_YZ_SFCL.c_encabezado` (74 columnas) y
-`PKG_F8_GRABA_MASIVA_YZ_SFCL` de `sql/FCDVT-10/`, instalados y VALID.
+`PKG_F8_GRABA_MASIVA_YZ_SFCL` de `sql/FCDVT-10-carga-masiva-yz-sfcl/`, instalados y VALID.
 
 ### Exe — `FTEPROD/`
 
@@ -70,7 +70,7 @@ Dependencia: `PKG_F8_CARGA_MASIVA_YZ_SFCL.c_encabezado` (74 columnas) y
   fuente vivo), `diffs\` y `MANIFIESTO.md5` regenerados; `README.md` §2.3, §2.7
   y §3 actualizados.
 
-## Diseño del package (detalle en `sql/FCDVT-287/00_LEEME.md`)
+## Diseño del package (detalle en `sql/FCDVT-287-exporta-yz-sfcl/00_LEEME.md`)
 
 `fn_lineas(local, terminal, ini, fin, grupo)` arma el SELECT dinámicamente desde
 `c_encabezado`: identificación inversa de `pr_ins_libvta`/`pr_ins_zzz`, montos
@@ -88,15 +88,15 @@ filtro `vta_tiporeg in ('F8','Y') and vta_estado='A'`. Una columna inexistente
 
 ## Historial
 
-- **30-11-2026**: análisis de la HU, decisiones, scripts `sql/FCDVT-287/`,
+- **30-11-2026**: análisis de la HU, decisiones, scripts `sql/FCDVT-287-exporta-yz-sfcl/`,
   `Form176.frm` y `MDIForm1.frm` para SFCL, y sincronización de `Cambios\`.
 - **30-11-2026**: `MANIFIESTO_FCDVT-287.md5` (43 archivos congelados, MD5
   crudo; `docs/` = raíz del repo doc, `FTEPROD/` = `../../FTEPROD/`).
-- **10-12-2026**: `Requerimiento-FCDVT-287/Homologacion_Pantalla_YZ_vs_Excel_Carga_SFCL.xlsx`,
+- **10-12-2026**: `Req-FCDVT-287-exporta-yz-sfcl/Homologacion_Pantalla_YZ_vs_Excel_Carga_SFCL.xlsx`,
   comparación de la pantalla (`VTA_PAINT_Z` SFCL de test del 18-11-2026,
-  `sql/FCDVT-10/pruebas_cargar/paint_z_sfcl.csv`) con el CSV de 74 columnas, con el
+  `sql/FCDVT-10-carga-masiva-yz-sfcl/pruebas_cargar/paint_z_sfcl.csv`) con el CSV de 74 columnas, con el
   número y la letra de columna de Excel (A a BV). Los 63 conceptos editables calzan
   uno a uno y en el mismo orden. Las 8 filas `pop_up = 1` con columna técnica (los 5
   medios de ACT. GIFT CARD, TARJETA EXT., PREPAGO MOVISTAR, CANJE DE PUNTOS) son
   títulos no editables en la pantalla y no llevan columna. Mismo formato que el de
-  Chile (`Requerimiento-FCDVT-285/`).
+  Chile (`Req-FCDVT-285-exporta-z-chi/`).

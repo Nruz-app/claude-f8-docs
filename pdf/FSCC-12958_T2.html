@@ -36,7 +36,7 @@
     <li>Diagramas del requerimiento (BPMN) y correspondencia con el sistema</li>
     <li><b>Enfoque aprobado: implementación en base de datos (tabla homóloga + trigger + procedimiento)</b></li>
   </ol>
-  <div class="nota"><b>Actualización 06-10-2026:</b> se aprobó resolver T2 en Oracle, sin depender del exe. Ver la sección 12 y los scripts en <code>docs/sql/FSCC-12958/</code>. Las secciones 5 a 7 describen el diseño anterior (llamada desde <code>Form133</code>) y quedan como referencia. <b>Ajuste DF-SCC:</b> cajas sin movimiento y Consultas de Cuadratura (<code>Form43</code>) en la sección 12.5.</div>
+  <div class="nota"><b>Actualización 06-10-2026:</b> se aprobó resolver T2 en Oracle, sin depender del exe. Ver la sección 12 y los scripts en <code>docs/sql/FSCC-12958-cierre-caja-auto/</code>. Las secciones 5 a 7 describen el diseño anterior (llamada desde <code>Form133</code>) y quedan como referencia. <b>Ajuste DF-SCC:</b> cajas sin movimiento y Consultas de Cuadratura (<code>Form43</code>) en la sección 12.5.</div>
   <div class="alerta"><b>Actualización 07-10-2026: FACO opera solo con cierre Y.</b> El proceso cierra únicamente cierres Y (<code>vta_FACOtermstaty</code>), igual que <code>Form3Y.CierraTerminal</code>, y <b>no toca la Z</b> (<code>vta_FACOtermstat</code>). Todo lo que este documento dice sobre el cierre de la Z (sección 4.2, reglas RZ, fase Z del algoritmo, casos de la Z) queda <b>sin efecto</b>. Ver la sección 12.6.</div>
 </section>
 
@@ -48,7 +48,7 @@
   <tr><td>No hace</td><td>No crea compensaciones (eso es T1). No reabre cajas cerradas.</td></tr>
   <tr><td>Disparador</td><td>Inmediatamente después de T1, en la misma llamada desde <code>Form133</code>.</td></tr>
   <tr><td>Criterios de aceptación cubiertos</td><td>CA 1 (parte cierre), 2, 4, 9 de FSCC-12901.</td></tr>
-  <tr><td>Diagramas</td><td>"Flujo general de la historia" y "Proceso 2 · Cierre de caja automático" (<code>docs/Requeriemintos-FSCC-12901</code>). Reproducidos y contrastados en la sección 11.</td></tr>
+  <tr><td>Diagramas</td><td>"Flujo general de la historia" y "Proceso 2 · Cierre de caja automático" (<code>docs/Req-FSCC-12901-compensa-di-cierre-diario-co</code>). Reproducidos y contrastados en la sección 11.</td></tr>
   <tr><td>Precondiciones (diagrama general)</td><td>(1) La carga fue correcta. (2) El parámetro <b>T2 activa</b> = S. Si T1 está inactiva, T2 corre igual sobre las cajas abiertas de la carga.</td></tr>
   <tr><td>Marca del cierre (diagrama proceso 2)</td><td>"Estado cerrado, cerrado por <b>usuario de proceso</b>, <b>fecha y nota</b>": <code>ter_estado = 1</code>, <code>ter_cerradopor</code> = usuario de proceso, <code>ter_notas</code> = texto con fecha y hora (la columna de fecha no existe; ver P4).</td></tr>
 </table>
@@ -281,7 +281,7 @@ update vta_FACOtermstaty y set ter_estado = 0, ter_cerradopor = null
 </table>
 
 <h2 class="salto">12. Enfoque aprobado: implementación en base de datos</h2>
-<p>El cierre automático se implementa completo en Oracle (compatible con 10.2; scripts sin prefijo de esquema). El proceso automático no depende del exe. Scripts en <code>docs/sql/FSCC-12958/</code>. <b>Ajuste 06-10-2026 (DF-SCC):</b> el exe sí cambia en un punto: <code>Form43</code> (Consultas de Cuadratura) delega en el mismo paquete el cálculo de sus columnas y el botón "Cerrar Terminal" para Colombia (sección 12.5).</p>
+<p>El cierre automático se implementa completo en Oracle (compatible con 10.2; scripts sin prefijo de esquema). El proceso automático no depende del exe. Scripts en <code>docs/sql/FSCC-12958-cierre-caja-auto/</code>. <b>Ajuste 06-10-2026 (DF-SCC):</b> el exe sí cambia en un punto: <code>Form43</code> (Consultas de Cuadratura) delega en el mismo paquete el cálculo de sus columnas y el botón "Cerrar Terminal" para Colombia (sección 12.5).</p>
 <pre>Form133 / Form21 / Form124 ...  --INSERT-->  VTA_FACOPRD
                                      | TRG_VTA_FACOPRD_CIERRE_AI (tiporec F8 y DOL)
                                      v
@@ -330,7 +330,7 @@ update vta_FACOtermstaty y set ter_estado = 0, ter_cerradopor = null
 <ul>
   <li><code>PRC_CIERRE_AUTOMATICO</code> es el único punto de entrada: marca omitidas y vencidas en la cola → llama a <code>PKG_F8_FACO_COMPENSA_DI.PRC_COMPENSA_DI</code> (T1, si <code>CA_DI_ACTIVO = S</code>) → cierra Y y Z (T2, si <code>CA_ACTIVO = S</code>). Los interruptores son independientes y un error en T1 no detiene T2.</li>
   <li>El log distingue cada proceso con <code>log_proceso</code> (T1 / T2 / CC = botón Cerrar Terminal de <code>Form43</code>).</li>
-  <li><b>Instalación:</b> carpeta consolidada <code>docs/sql/FSCC-12901_T1_T2/</code> con <code>INSTALAR.sql</code>. El orden es: especificaciones de T2 y T1 → cuerpo de T1 → cuerpo de T2 → trigger.</li>
+  <li><b>Instalación:</b> carpeta consolidada <code>docs/sql/FSCC-12901-t1-t2-historico/</code> con <code>INSTALAR.sql</code>. El orden es: especificaciones de T2 y T1 → cuerpo de T1 → cuerpo de T2 → trigger.</li>
 </ul>
 
 <h3>12.4 Diferencias deliberadas con el exe</h3>
@@ -372,14 +372,14 @@ update vta_FACOtermstaty y set ter_estado = 0, ter_cerradopor = null
 
 <h3>Despliegue del ajuste</h3>
 <ol>
-  <li>Base: instalar con <code>docs/sql/FSCC-12901_T1_T2/INSTALAR.sql</code> (incluye 03b y 03c) y otorgar permisos con el paso 09 al usuario de la conexión <code>[CONNECT]</code> del exe.</li>
+  <li>Base: instalar con <code>docs/sql/FSCC-12901-t1-t2-historico/INSTALAR.sql</code> (incluye 03b y 03c) y otorgar permisos con el paso 09 al usuario de la conexión <code>[CONNECT]</code> del exe.</li>
   <li>Habilitar la opción 1515 para los perfiles que defina negocio (<code>Form47</code> o el <code>UPDATE</code> de 03c).</li>
   <li>Exe: compilar <code>f8a.exe</code> con el nuevo <code>Form43</code>, subir <code>Gversion</code> (<code>Módulo1.bas</code>) y <code>vta_parametros.vta_ultversion</code> de cada país al publicar. El cambio solo afecta a FACO, pero el exe es único.</li>
   <li>Orden: primero la base (si no, la consulta de <code>Form43</code> en FACO falla con "Problemas de comunicación").</li>
 </ol>
 
 <h2 class="salto">12.6 Documentación actualizada (07-10-2026): FACO solo cierre Y</h2>
-<p><b>Fuente:</b> <code>docs/Requeriemintos-FSCC-12901/Doc-Actualizado/</code>. La HU <code>FSCC-12901.doc</code> (actualizada el 06-10) agrega:</p>
+<p><b>Fuente:</b> <code>docs/Req-FSCC-12901-compensa-di-cierre-diario-co/Doc-Actualizado/</code>. La HU <code>FSCC-12901.doc</code> (actualizada el 06-10) agrega:</p>
 <ul>
   <li>"Este paso se debe ejecutar al momento de realizar la carga del archivo con la recaudación" ("es en esa pantalla": <code>Form133</code>).</li>
   <li>"Colombia opera con cierre Y".</li>
@@ -408,6 +408,6 @@ update vta_FACOtermstaty y set ter_estado = 0, ter_cerradopor = null
 </ul>
 <img src="img/form133_carga.png" alt="Form133" style="width:100%; border:1px solid #c9d1dc;">
 
-<div class="pie">Generado a partir del análisis del código VB6 de F8, de consultas de solo lectura a la base de test sgfnprds y de los diagramas BPMN del requerimiento (06-10-2026). Detalle de reglas y SQL en docs/CierreCaja_FACO_Reglas.md; contexto en docs/FSCC-12901_Analisis.md; scripts en docs/sql/FSCC-12958/.</div>
+<div class="pie">Generado a partir del análisis del código VB6 de F8, de consultas de solo lectura a la base de test sgfnprds y de los diagramas BPMN del requerimiento (06-10-2026). Detalle de reglas y SQL en docs/CierreCaja_FACO_Reglas.md; contexto en docs/FSCC-12901_Analisis.md; scripts en docs/sql/FSCC-12958-cierre-caja-auto/.</div>
 </body>
 </html>

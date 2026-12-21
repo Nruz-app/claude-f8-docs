@@ -2,11 +2,11 @@
 
 - **Ticket:** FCDVT-285 — `[SCCFIN][F8] HU03-EXT · Exportar los cierres Z en el formato de la plantilla de carga · Falabella Chile`
 - **Estado:** Refining · FCDVT Sprint 4 · 2 SP · informador `ext_lcalderonn` · asignada a `ext_nruz`
-- **Fuente:** `Requerimiento-FCDVT-285/FCDVT-285.doc` (export de Jira) + `image-20261116-123023.png` (maqueta)
+- **Fuente:** `Req-FCDVT-285-exporta-z-chi/FCDVT-285.doc` (export de Jira) + `image-20261116-123023.png` (maqueta)
 
 Es el **gemelo de FCDVT-259** (Colombia/FACO) y **FCDVT-287** (Tottus/SFCL):
 mismo formulario (`Form176`), mismos filtros y mismo CSV; cambian las tablas
-(`VTA_*`, sin prefijo), los 92 conceptos y el package. Exporta a CSV los cierres
+(`VTA_*`, sin prefijo), los 84 conceptos y el package. Exporta a CSV los cierres
 **Z** de un rango de fechas, local y terminal con la estructura de la plantilla
 de carga masiva de **FCDVT-1**, para volver a cargarlos en `Form174` sin armar el
 archivo a mano. **Falabella Chile trabaja solo con Z** (no hay Y).
@@ -28,9 +28,9 @@ de miles. Nombre de archivo: `carga_Z_compensa_<ddmmyyyy>_<ddmmyyyy>.csv`.
 
 ## Decisiones (30-11-2026)
 
-1. **Encabezado de 101 columnas** = `PKG_F8_CARGA_MASIVA_Z.c_encabezado`
+1. **Encabezado de 93 columnas** = `PKG_F8_CARGA_MASIVA_Z.c_encabezado`
    (`FECHA;LOCAL;TERMINAL;HORA;SECUENCIA;NUM_BOLETA;VENDEDOR;CONT_REPOSICION;TIPO_CARGA`
-   + 92 conceptos), **sin** columnas `TIPO` ni `NRO_Y`. El Gherkin que menciona
+   + 84 conceptos), **sin** columnas `TIPO` ni `NRO_Y`. El Gherkin que menciona
    "TIPO Z / NRO_Y vacía" es copy-paste del template Y/Z de FCDVT-259/287 y se
    descarta: el criterio 3 exige que el CSV se recargue, y la carga de Chile
    rechaza cualquier encabezado distinto.
@@ -50,11 +50,11 @@ de miles. Nombre de archivo: `carga_Z_compensa_<ddmmyyyy>_<ddmmyyyy>.csv`.
 
 ## Artefactos
 
-### Base — `sql/FCDVT-285/`
+### Base — `sql/FCDVT-285-exporta-z-chi/`
 
 | Paso | Archivo | Qué es |
 |---|---|---|
-| 0 | `00_prechecks.sql` | Solo lectura: 463 libre, perfiles del 462, packages VALID, 101 columnas, columnas existentes, `VTA_LOCALES.vta_grupo`, Z recientes |
+| 0 | `00_prechecks.sql` | Solo lectura: 463 libre, perfiles del 462, packages VALID, 93 columnas, columnas existentes, `VTA_LOCALES.vta_grupo`, Z recientes |
 | — | `INSTALAR.sql` | `02`+`03` con `whenever sqlerror exit failure rollback` |
 | 2 | `02_pkg_f8_exporta_masiva_z_spec.sql` | `PKG_F8_EXPORTA_MASIVA_Z` (spec) |
 | 3 | `03_pkg_f8_exporta_masiva_z_body.sql` | Cuerpo: `fn_encabezado`, `fn_lineas` (solo Z) |
@@ -65,8 +65,8 @@ de miles. Nombre de archivo: `carga_Z_compensa_<ddmmyyyy>_<ddmmyyyy>.csv`.
 | — | `00_LEEME.md` | Índice y orden de ejecución |
 | — | `pruebas/` | Sesión de prueba punta a punta (exportar + recargar) |
 
-Dependencia: `PKG_F8_CARGA_MASIVA_Z.c_encabezado` (101 columnas) y
-`PKG_F8_GRABA_MASIVA_Z` de `sql/FCDVT-1/`, instalados y VALID.
+Dependencia: `PKG_F8_CARGA_MASIVA_Z.c_encabezado` (93 columnas) y
+`PKG_F8_GRABA_MASIVA_Z` de `sql/FCDVT-1-carga-masiva-z-chi/`, instalados y VALID.
 
 ### Exe — `FTEPROD/`
 
@@ -87,19 +87,19 @@ Dependencia: `PKG_F8_CARGA_MASIVA_Z.c_encabezado` (101 columnas) y
   nuevo**: usa el permiso 16 del botón Z. Respaldo
   `MDIForm1.frm.bak_FCDVT-285_ingz`.
 - `Form174.frm` (10-12-2026, reclamo "falta una columna"): la plantilla de
-  **Exportar Excel** de Chile tiene las 101 columnas correctas (calzan una a una
-  con `Requerimiento-FCDVT-285/Homologacion_Pantalla_Z_vs_Excel_Carga_CHI.xlsx`),
+  **Exportar Excel** de Chile tiene las 93 columnas correctas (calzan una a una
+  con `Req-FCDVT-285-exporta-z-chi/Homologacion_Pantalla_Z_vs_Excel_Carga_CHI.xlsx`),
   pero se armaba con la lógica de FACO (2 columnas más: `NRO_Y` y `TIPO`), así que
   los comentarios de los encabezados quedaban corridos, `HORA` (D) tenía validación
   de entero y las instrucciones hablaban de TIPO/NRO_Y. Se corrigió solo la rama
   CHI de `Command2_Click` (y `GlosaPaintZ`, `GlosaColumnaZ`, `EjemploCHI`).
-  Detalle en `FCDVT-285/REVISION_COLUMNA_FALTANTE_Z_CHI.md` §6. Respaldo
+  Detalle en `Req-FCDVT-285-exporta-z-chi/REVISION_COLUMNA_FALTANTE_Z_CHI.md` §6. Respaldo
   `Form174.frm.bak_FCDVT-285`.
 - `recaudacion.vbp`: sin cambios (`Form=Form176.frm` ya está).
 - `Cambios\`: `archivos\` (Form176 y MDIForm1 sincronizados con el fuente vivo),
   `diffs\` y `MANIFIESTO.md5` regenerados; `README.md` actualizado.
 
-## Diseño del package (detalle en `sql/FCDVT-285/00_LEEME.md`)
+## Diseño del package (detalle en `sql/FCDVT-285-exporta-z-chi/00_LEEME.md`)
 
 `fn_lineas(local, terminal, ini, fin, grupo)` arma el SELECT dinámicamente desde
 `c_encabezado`: identificación inversa de `pr_ins_libvta`/`pr_ins_zzz`, montos
@@ -116,14 +116,14 @@ filtro `vta_tiporeg = 'F8' and vta_estado='A'`. Una columna inexistente →
   de grupo con local 0).
 - Regresión FACO/SFCL: sus packages (`PKG_F8_EXPORTA_MASIVA_YZ_FACO` /
   `_YZ_SFCL`) no se tocan.
-- Confirmar en la base (R7a de `FCDVT-285/consultas_columna_faltante_Z_CHI.sql`)
-  que el `fn_encabezado` **instalado** devuelve las mismas 101 columnas del script.
+- Confirmar en la base (R7a de `Req-FCDVT-285-exporta-z-chi/consultas_columna_faltante_Z_CHI.sql`)
+  que el `fn_encabezado` **instalado** devuelve las mismas 93 columnas del script.
 - Probar la plantilla corregida de `Form174` con un usuario CHI (README de
   `Cambios`, §2.4) y la de FACO/SFCL como regresión.
 
 ## Historial
 
-- **30-11-2026**: análisis de la HU, decisiones, scripts `sql/FCDVT-285/`,
+- **30-11-2026**: análisis de la HU, decisiones, scripts `sql/FCDVT-285-exporta-z-chi/`,
   `Form176.frm` y `MDIForm1.frm` para CHI, y sincronización de `Cambios\`.
 - **30-11-2026 (corrección)**: `Form176.LeeTerminales` normaliza
   `Flg_Pais$ = "CHI"` → `""` para leer `VTA_TERMINALES` sin prefijo (antes con
@@ -133,9 +133,15 @@ filtro `vta_tiporeg = 'F8' and vta_estado='A'`. Una columna inexistente →
   "Ingreso de Cierres Z" del botón Z (abre `Form19` en Chile), reutilizando el
   permiso 16 (sin script nuevo); `ZLV`/`INGZMA`/`EXPZ` se desplazan a
   `ButtonMenus` 2/3/4. Respaldo `MDIForm1.frm.bak_FCDVT-285_ingz`. Sin SQL
-  nuevo: `sql/FCDVT-285/` no cambia (el ítem no requiere permiso).
+  nuevo: `sql/FCDVT-285-exporta-z-chi/` no cambia (el ítem no requiere permiso).
 - **10-12-2026**: reclamo "falta una columna" en la plantilla de carga de Chile.
-  Encabezado = homologación del negocio (101 columnas, 0 diferencias). Se corrige
+  Encabezado = homologación del negocio (93 columnas, 0 diferencias). Se corrige
   la plantilla de Exportar Excel de `Form174` (rama CHI: glosas, HORA, enteros,
   instrucciones y ejemplo). Respaldo `Form174.frm.bak_FCDVT-285`; `Cambios\`
   sincronizado.
+- **21-12-2026**: se corrigen los textos de FCDVT-285 al encabezado vigente de
+  FCDVT-1 v2.2 (93 columnas = 9 identificación + 84 conceptos; antes decían 101/92):
+  `00_LEEME.md`, `00_prechecks.sql`, `02_..._spec.sql`, `03_..._body.sql`,
+  `05_pruebas.sql` (incluido el `decode(..., 93, 0, 1)`), `INSTALAR.sql`,
+  `pruebas/LEEME.md`, `pruebas/p0_verifica_datos.sql` y este README. Sin cambios
+  de lógica; `MANIFIESTO_FCDVT-285.md5` regenerado.

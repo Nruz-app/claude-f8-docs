@@ -4,7 +4,7 @@
 
 ## 1. Requerimiento
 
-- **Fuente**: [`Requerimiento-FCDVT-14/DF-SCC-vf_24.03.2025 Ingreso Cierre de caja F8.xlsx`](Requerimiento-FCDVT-14/) (DF-SCC del 24-03-2025).
+- **Fuente**: [`Req-FCDVT-14-carga-masiva-yz-faco/DF-SCC-vf_24.03.2025 Ingreso Cierre de caja F8.xlsx`](Req-FCDVT-14-carga-masiva-yz-faco/) (DF-SCC del 24-03-2025).
 - **Iniciativa**: "CARGA MASIVA CIERRES F8". Tipo Nuevo. Negocio Falabella Retail y Tottus. Países Chile y Colombia.
 - **Personas**: solicitante Paulo Arrieta; gerente de área Cristian Zúñiga; gerencia Pablo Aguirre Rigo-Righi.
 - **Sistemas impactados**: F8, LV y Tesorería = sí; CMP y SCC = no.
@@ -43,56 +43,56 @@
 
 **Al 03-11-2026 (congelado, manifiesto y ZIP en §9):** primera subtarea, **carga masiva de Y y Z para FACO**, etapa Buscar terminada. El usuario la probó en test con la versión del 30-10 y "funciona bien". Lo que se hizo después del 30-10 está **sin compilar ni ejecutar**.
 
-**04-11-2026:** el botón **Cargar** está programado (§5.9): `Command4_Click` en Form174 llama a `PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba`, un package propio separado del de Buscar. Hay pruebas en `docs/sql/FCDVT-14/pruebas_cargar/`. Está sin compilar ni ejecutar.
+**04-11-2026:** el botón **Cargar** está programado (§5.9): `Command4_Click` en Form174 llama a `PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba`, un package propio separado del de Buscar. Hay pruebas en `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas_cargar/`. Está sin compilar ni ejecutar.
 
 | Pieza | Estado |
 |---|---|
 | Submenú del botón Y (`MDIForm1.frm`, §5.2) | Implementado. Solo FACO: `INGY` → Form19Y con el permiso 15; `INGYMA` → Form174 con el permiso 460. El usuario lo compiló y lo vio funcionar en test |
-| Permiso 460 (`docs/sql/FCDVT-14/01_menu_ingreso_masivo_y.sql`) | **Ejecutado en test** por el usuario con los perfiles 10 y 11. Falta llevarlo a producción con los mismos 3 INSERT |
+| Permiso 460 (`docs/sql/FCDVT-14-carga-masiva-yz-faco/01_menu_ingreso_masivo_y.sql`) | **Ejecutado en test** por el usuario con los perfiles 10 y 11. Falta llevarlo a producción con los mismos 3 INSERT |
 | `Form174` Buscar (§5.5, §5.8) | Valida el CSV con `PKG_F8_CARGA_MASIVA_YZ_FACO` y muestra el resumen por terminal-día. Estados **PENDIENTE / ERROR / CARGADO** (CARGADO antes se llamaba PROCESADO). Pasa `Flg_Pais$` al package. La versión del 30-10 está probada en test; la del 03-11, sin compilar |
 | `Form174` clic en la grilla (§5.6) | Un **solo clic** en una fila abre `Form175` con el log del grupo |
 | `Form175` (nuevo, §5.6) | Detalle del log de un grupo. Está en el `.vbp`. Sin compilar |
 | `Form174` Exportar Excel (§5.7) | Genera una plantilla `.xlsx` con formato: hojas Carga, Instrucciones y Listas (oculta). El usuario la completa y la **guarda como CSV**; Buscar solo lee CSV, por decisión del usuario. Sin compilar |
 | `Form174` Cargar (`Command4`) | **Programado el 04-11** (§5.9), sin compilar. Llama a `PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba` (package propio, `04b`/`04c`), que graba cada grupo CARGADO (Z como Form19, Y como Form19Y), **reemplaza** lo que el terminal-día ya tenga, hace commit por grupo y lo deja en **GRABADO** (o ERROR con el motivo) |
 | `Form174` Salir | Ejecuta la **prueba temporal** del cierre diario (`EjecutaCierreDiario`, FSCC-12901, fecha fija `vFechaPrueba`). La copia de producción (`docs/Cambios/`) es idéntica, por decisión del usuario; está marcada como riesgo |
-| Packages y tablas (`docs/sql/FCDVT-14/02`-`06`, §5.8, §5.9) | **Multipaís** con tablas por prefijo `VTA_<pfx>CARGA_YZ_*`, solo FACO habilitado. Son dos packages: `PKG_F8_CARGA_MASIVA_YZ_FACO` (Buscar, `03`/`04`) y, desde el 04-11, `PKG_F8_GRABA_MASIVA_YZ_FACO` (Cargar, `04b`/`04c`). En test está instalada la **versión del 30-10** (solo FACO, respaldada en `anterior_2026-11-03/`). La multipaís sin `prc_graba` está respaldada en `anterior_2026-11-04/`. Falta ejecutar `INSTALAR.sql`, porque el exe nuevo lo necesita |
-| Archivos de prueba (`docs/sql/FCDVT-14/pruebas/`) | 8 CSV (`p01`-`p08`) con el resultado esperado en su `README.md` |
-| Sesiones de prueba Y + DI (`docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s1`..`s9`, `s10_exporta`, `s11_exporta`) | Carga masiva (Form174) + DI automática al cargar sobres (Form133, FSCC-12901), local 5. **Sesión 7** (11-11-2026, armada el 12-11) suma la **recarga v1/v2** del mismo terminal-día (T5 y T6): queda el monto del último archivo; si la recarga va después de los sobres, la DI de v1 no se recalcula. **Sesión 8** (12-11-2026, armada el 13-11) es la 7 repetida tal cual con otra fecha y sobres `5TT1211nn`. **Sesión 9** (20-11-2026, 13-11) es la 8 con otra fecha y sobres `5TT2011nn`. **Sesión 10** (27-11-2026, 01-12) es la 9 **solo con el v1** (sin recarga) y agrega el ida y vuelta de FCDVT-259: cargar → exportar con Form176 → **recargar el CSV exportado** en Form174. **Sesión 11** (16-12-2026, 17-12) es la 10 repetida tal cual con otra fecha y sobres `5TT1612nn`. Sin ejecutar |
+| Packages y tablas (`docs/sql/FCDVT-14-carga-masiva-yz-faco/02`-`06`, §5.8, §5.9) | **Multipaís** con tablas por prefijo `VTA_<pfx>CARGA_YZ_*`, solo FACO habilitado. Son dos packages: `PKG_F8_CARGA_MASIVA_YZ_FACO` (Buscar, `03`/`04`) y, desde el 04-11, `PKG_F8_GRABA_MASIVA_YZ_FACO` (Cargar, `04b`/`04c`). En test está instalada la **versión del 30-10** (solo FACO, respaldada en `anterior_2026-11-03/`). La multipaís sin `prc_graba` está respaldada en `anterior_2026-11-04/`. Falta ejecutar `INSTALAR.sql`, porque el exe nuevo lo necesita |
+| Archivos de prueba (`docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas/`) | 8 CSV (`p01`-`p08`) con el resultado esperado en su `README.md` |
+| Sesiones de prueba Y + DI (`docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s1`..`s9`, `s10_exporta`, `s11_exporta`) | Carga masiva (Form174) + DI automática al cargar sobres (Form133, FSCC-12901), local 5. **Sesión 7** (11-11-2026, armada el 12-11) suma la **recarga v1/v2** del mismo terminal-día (T5 y T6): queda el monto del último archivo; si la recarga va después de los sobres, la DI de v1 no se recalcula. **Sesión 8** (12-11-2026, armada el 13-11) es la 7 repetida tal cual con otra fecha y sobres `5TT1211nn`. **Sesión 9** (20-11-2026, 13-11) es la 8 con otra fecha y sobres `5TT2011nn`. **Sesión 10** (27-11-2026, 01-12) es la 9 **solo con el v1** (sin recarga) y agrega el ida y vuelta de FCDVT-259: cargar → exportar con Form176 → **recargar el CSV exportado** en Form174. **Sesión 11** (16-12-2026, 17-12) es la 10 repetida tal cual con otra fecha y sobres `5TT1612nn`. Sin ejecutar |
 | Cuadratura | Total Z = suma de los totales de las Y (§5.5). "Documentos = formas de pago" por Y, pendiente de negocio |
-| Update (`MODIFICAR`), SFCL y Chile | Pendientes (§7). Cargar ya reemplaza los cierres existentes. Para otro país, ver "Multipaís" en `docs/sql/FCDVT-14/00_LEEME.md` |
+| Update (`MODIFICAR`), SFCL y Chile | Pendientes (§7). Cargar ya reemplaza los cierres existentes. Para otro país, ver "Multipaís" en `docs/sql/FCDVT-14-carga-masiva-yz-faco/00_LEEME.md` |
 | Paso a producción | `docs/Cambios/` está sincronizado con `FTEPROD` (regla permanente de CLAUDE.md §9). Falta subir `Gversion` |
 
 ## 3. Artefactos
 
 | Archivo | Qué es |
 |---|---|
-| `docs/Requerimiento-FCDVT-14/DF-SCC-vf_24.03.2025 Ingreso Cierre de caja F8.xlsx` | Especificación funcional (fuente) |
+| `docs/Req-FCDVT-14-carga-masiva-yz-faco/DF-SCC-vf_24.03.2025 Ingreso Cierre de caja F8.xlsx` | Especificación funcional (fuente) |
 | `docs/README_FCDVT-14.md` | Este índice |
-| `docs/FCDVT-14/plantilla_carga_Y_FACO.csv` | Plantilla CSV (`;`, 54 columnas, una fila por Y) para la carga masiva de **inserción** de Y de FACO, con 3 filas ilustrativas |
-| `docs/FCDVT-14/FORMATO_CARGA_Y_FACO.md` | Especificación del CSV: reglas, columna por columna con su `vta_cmp_asoc` y tabla destino, validaciones, qué inserta y pendientes |
-| `docs/sql/FCDVT-14/00_prechecks.sql` | Consultas de solo lectura: `vta_paint_z` por empresa, glosas duplicadas, columnas de libvta/zzz/termstat(y), secuencias, tablas de log, menú, volumen; §11-12: código 460 libre y perfiles con permiso 15 |
-| `docs/sql/FCDVT-14/00_LEEME.md` | Índice y orden de ejecución de los scripts |
-| `docs/sql/FCDVT-14/01_menu_ingreso_masivo_y.sql` | Inserta el permiso 460 "Ingreso de cierre de terminal Y masivo" en `VTA_FACOMENU` (`MenuPrincipal`) y `VTA_FACORELPERMEN` (perfiles 10 y 11) con INSERT explícitos, los mismos para test y producción |
-| `docs/sql/FCDVT-14/99_rollback.sql` | Por partes: A borra el permiso 460; B desinstala la carga Y/Z |
-| `docs/sql/FCDVT-14/02` a `06`, `INSTALAR.sql` | Carga Y/Z, etapa Buscar (§5.5): tablas, `PKG_F8_CARGA_MASIVA_YZ_FACO`, grants y consultas de prueba |
-| `docs/sql/FCDVT-14/ejemplo_carga_Y_FACO_20.csv` | 23 filas (3 Z + 20 Y) del 16-10-2026, local 5; todo cuadra. Versión del 22-10 sin Z en `.bak_FCDVT-14_Z` |
-| `docs/sql/FCDVT-14/ejemplo_carga_YZ_FACO_errores.csv` | Un caso por resultado de Buscar (1 PROCESADO, 4 ERROR, 1 línea sin grupo) |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco-carga-masiva-yz-faco/plantilla_carga_Y_FACO.csv` | Plantilla CSV (`;`, 54 columnas, una fila por Y) para la carga masiva de **inserción** de Y de FACO, con 3 filas ilustrativas |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco-carga-masiva-yz-faco/FORMATO_CARGA_Y_FACO.md` | Especificación del CSV: reglas, columna por columna con su `vta_cmp_asoc` y tabla destino, validaciones, qué inserta y pendientes |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/00_prechecks.sql` | Consultas de solo lectura: `vta_paint_z` por empresa, glosas duplicadas, columnas de libvta/zzz/termstat(y), secuencias, tablas de log, menú, volumen; §11-12: código 460 libre y perfiles con permiso 15 |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/00_LEEME.md` | Índice y orden de ejecución de los scripts |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/01_menu_ingreso_masivo_y.sql` | Inserta el permiso 460 "Ingreso de cierre de terminal Y masivo" en `VTA_FACOMENU` (`MenuPrincipal`) y `VTA_FACORELPERMEN` (perfiles 10 y 11) con INSERT explícitos, los mismos para test y producción |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/99_rollback.sql` | Por partes: A borra el permiso 460; B desinstala la carga Y/Z |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/02` a `06`, `INSTALAR.sql` | Carga Y/Z, etapa Buscar (§5.5): tablas, `PKG_F8_CARGA_MASIVA_YZ_FACO`, grants y consultas de prueba |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/ejemplo_carga_Y_FACO_20.csv` | 23 filas (3 Z + 20 Y) del 16-10-2026, local 5; todo cuadra. Versión del 22-10 sin Z en `.bak_FCDVT-14_Z` |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/ejemplo_carga_YZ_FACO_errores.csv` | Un caso por resultado de Buscar (1 PROCESADO, 4 ERROR, 1 línea sin grupo) |
 | `FTEPROD/Form175.frm` (+ `.frx`) | Detalle del log de un grupo de la carga masiva; se abre con un clic en la grilla de Form174 (§5.6) |
 | `FTEPROD/Form174.frm.bak_FCDVT-14_Log`, `recaudacion.vbp.bak_FCDVT-14_Form175` | Respaldos antes de Form175 (03-11) |
 | `FTEPROD/Form174.frm.bak_FCDVT-14_Clic`, `Form174.frm.bak_FCDVT-14_Plantilla` | Respaldos antes del clic simple y antes de la plantilla .xlsx de Exportar Excel (03-11) |
-| `docs/sql/FCDVT-14/anterior_2026-11-03/`, `FTEPROD/Form174.frm.bak_FCDVT-14_Multipais`, `Form175.frm.bak_FCDVT-14_Multipais` | Respaldo de la versión solo FACO (scripts y exe) antes del package multipaís (§5.8) |
-| `docs/sql/FCDVT-14/pruebas/` | 8 CSV de prueba de Buscar, uno por tipo de caso (campos malos, falta de Z, cuadratura, `NRO_Y`, estructura de la línea, encabezado, volumen), con el resultado esperado en su `README.md` (03-11) |
-| `docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s7/` | Sesión 7 (12-11): las 4 pruebas de DI de la sesión 6 con fecha 11-11-2026 más la recarga v1/v2 (`carga_Y_compensa_v1.csv` y `_v2.csv`, T5 y T6), `py0`/`py2` (parte C: monto final)/`py9`, Excel de sobres y `Prueba-Y-DI_Resumen.xlsx` con la hoja "Recarga v1-v2" |
-| `docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s8/` | Sesión 8 (13-11): réplica exacta de la sesión 7 con fecha de venta 12-11-2026 y sobres `5TT1211nn` (mismas 6 pruebas, montos, recarga v1/v2 en T5/T6 y resultados esperados), con sus `py0`/`py2`/`py9`, CSV v1/v2 y Excel |
-| `docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s9/` | Sesión 9 (13-11): la 8 con fecha de venta 20-11-2026 y sobres `5TT2011nn` (mismas 6 pruebas y montos), con sus `py0`/`py2`/`py9`, CSV v1/v2 y Excel |
-| `docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s10_exporta/` | Sesión 10 (01-12): la 9 **solo con `carga_Y_compensa_v1.csv`** (sin v2, así T5 queda `FUERA_RANGO` +199.500) y fecha 27-11-2026, sobres `5TT2711nn`, más el **ida y vuelta de FCDVT-259**: Form176 exporta el día a un CSV con la misma plantilla de 56 columnas y ese CSV se vuelve a cargar en Form174 (reemplaza el terminal-día). `arma_sesion.py` genera el CSV, los 6 Excel de sobres y el resumen; `py2` parte C valida exportación y recarga |
-| `docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s11_exporta/` | Sesión 11 (17-12): la 10 repetida tal cual (misma carga, montos, pruebas y ida y vuelta de FCDVT-259) con fecha de venta **16-12-2026** y sobres `5TT1612nn`; CSV exportado `carga_Y_compensa_16122026_16122026.csv`. **Sin validar contra test** (la fecha la confirma `py0`); `arma_sesion.py` la regenera desde la s10 |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/anterior_2026-11-03/`, `FTEPROD/Form174.frm.bak_FCDVT-14_Multipais`, `Form175.frm.bak_FCDVT-14_Multipais` | Respaldo de la versión solo FACO (scripts y exe) antes del package multipaís (§5.8) |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas/` | 8 CSV de prueba de Buscar, uno por tipo de caso (campos malos, falta de Z, cuadratura, `NRO_Y`, estructura de la línea, encabezado, volumen), con el resultado esperado en su `README.md` (03-11) |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s7/` | Sesión 7 (12-11): las 4 pruebas de DI de la sesión 6 con fecha 11-11-2026 más la recarga v1/v2 (`carga_Y_compensa_v1.csv` y `_v2.csv`, T5 y T6), `py0`/`py2` (parte C: monto final)/`py9`, Excel de sobres y `Prueba-Y-DI_Resumen.xlsx` con la hoja "Recarga v1-v2" |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s8/` | Sesión 8 (13-11): réplica exacta de la sesión 7 con fecha de venta 12-11-2026 y sobres `5TT1211nn` (mismas 6 pruebas, montos, recarga v1/v2 en T5/T6 y resultados esperados), con sus `py0`/`py2`/`py9`, CSV v1/v2 y Excel |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s9/` | Sesión 9 (13-11): la 8 con fecha de venta 20-11-2026 y sobres `5TT2011nn` (mismas 6 pruebas y montos), con sus `py0`/`py2`/`py9`, CSV v1/v2 y Excel |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s10_exporta/` | Sesión 10 (01-12): la 9 **solo con `carga_Y_compensa_v1.csv`** (sin v2, así T5 queda `FUERA_RANGO` +199.500) y fecha 27-11-2026, sobres `5TT2711nn`, más el **ida y vuelta de FCDVT-259**: Form176 exporta el día a un CSV con la misma plantilla de 56 columnas y ese CSV se vuelve a cargar en Form174 (reemplaza el terminal-día). `arma_sesion.py` genera el CSV, los 6 Excel de sobres y el resumen; `py2` parte C valida exportación y recarga |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s11_exporta/` | Sesión 11 (17-12): la 10 repetida tal cual (misma carga, montos, pruebas y ida y vuelta de FCDVT-259) con fecha de venta **16-12-2026** y sobres `5TT1612nn`; CSV exportado `carga_Y_compensa_16122026_16122026.csv`. **Sin validar contra test** (la fecha la confirma `py0`); `arma_sesion.py` la regenera desde la s10 |
 | `FTEPROD/Form174.frm.bak_FCDVT-14_Resumen` | Respaldo de Form174 antes del Buscar con el package (30-10) |
 | `FTEPROD/MDIForm1.frm` | Submenú del botón Y solo en FACO (marcas `xintec-nruz 20-10-2026 FCDVT-14`), sin compilar |
 | `FTEPROD/Form174.frm` (+ `.frx`) | Pantalla "Ingreso de Cierres de Terminal Y Masivo" (la creó el usuario, en el `.vbp`). Programado: botón Buscar (§5.3) |
 | `FTEPROD/Form174.frm.bak_FCDVT-14` | Respaldo de Form174 antes de programar Buscar (solo el diseño) |
 | `FTEPROD/Form174.frm.bak_FCDVT-14_Exportar` | Respaldo de Form174 antes de programar Exportar Excel (ya con el botón Cargar del usuario) |
-| `docs/sql/FCDVT-14/plantilla_carga_Y_FACO.csv`, `FORMATO_CARGA_Y_FACO.md` | Copias idénticas de las de `docs/FCDVT-14/`, que el usuario dejó junto a los scripts |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/plantilla_carga_Y_FACO.csv`, `FORMATO_CARGA_Y_FACO.md` | Copias idénticas de las de `docs/sql/FCDVT-14-carga-masiva-yz-faco-carga-masiva-yz-faco/`, que el usuario dejó junto a los scripts |
 | `FTEPROD/MDIForm1.frm.bak_FCDVT-14_Form174` | Respaldo antes de conectar `INGYMA` a `Form174` |
 | `FTEPROD/MDIForm1.frm.bak_FCDVT-14` | Respaldo antes del cambio (incluye los dos ButtonMenus que el usuario agregó y guardó desde el IDE) |
 
@@ -250,7 +250,7 @@ La Z es la fila `vta_<pfx>libvta` con `tiporeg='F8'` y `vta_secuencia=99`, en la
 - No existe log de cargas masivas.
 - Modelos para el log nuevo:
   - `VTA_LOG_ING_ZLV` (`Form19_2` :628): usuario, sysdate, acción y documento.
-  - `VTA_FACOLOG_CIERRE_AUTO` (`docs/sql/FSCC-12958/02_log.sql`): una ejecución, N filas y un resultado por fila.
+  - `VTA_FACOLOG_CIERRE_AUTO` (`docs/sql/FSCC-12958-cierre-caja-auto/02_log.sql`): una ejecución, N filas y un resultado por fila.
 
 ## 5. Decisiones de diseño (propuestas, sin confirmar)
 
@@ -261,7 +261,7 @@ La Z es la fila `vta_<pfx>libvta` con `tiporeg='F8'` y `vta_secuencia=99`, en la
 
 ### 5.1 Submenú de Y: "Ingreso" + "Ingreso masivo" (análisis del 19-10-2026, sin cambios)
 
-**Qué pide el usuario.** Que el menú de Y tenga dos opciones: "Ingreso de cierre de terminal Y" (pantalla actual, `Form19Y`) e "Ingreso de cierre de terminal Y masivo" (pantalla nueva que carga el CSV de `docs/FCDVT-14/`).
+**Qué pide el usuario.** Que el menú de Y tenga dos opciones: "Ingreso de cierre de terminal Y" (pantalla actual, `Form19Y`) e "Ingreso de cierre de terminal Y masivo" (pantalla nueva que carga el CSV de `docs/sql/FCDVT-14-carga-masiva-yz-faco-carga-masiva-yz-faco/`).
 
 **Dónde está el menú de Y.**
 - El cuadro "Y" de "Cierre de Y" en la F8 (`Form3Y`) **no es un menú**: es el `Combo4` que elige qué N° de Y se consulta.
@@ -297,7 +297,7 @@ La Z es la fila `vta_<pfx>libvta` con `tiporeg='F8'` y `vta_secuencia=99`, en la
 | `FTEPROD/recaudacion.vbp` | `Form=Form174.frm` | 1 línea |
 | `FTEPROD/Módulo1.bas` | Subir `Gversion` (obligatorio para publicar); opcionalmente una constante | 1-3 líneas |
 | `FTEPROD/Modulo2.bas` (opcional) | Variante de `Est_TermStat` sin MsgBox, para validar en lote. También puede quedar privada en `Form174` | 0-40 líneas |
-| `docs/sql/FCDVT-14/` | Menú y permiso del masivo, parámetro de máximo de filas en `vta_FACOparam`, tabla y secuencia de log, `vta_parametros.vta_ultversion`, `99_rollback.sql` | Chico |
+| `docs/sql/FCDVT-14-carga-masiva-yz-faco/` | Menú y permiso del masivo, parámetro de máximo de filas en `vta_FACOparam`, tabla y secuencia de log, `vta_parametros.vta_ultversion`, `99_rollback.sql` | Chico |
 
 **No se tocan:** `Form19Y.frm`, `Form3Y.frm`, `Form3.frm`, `Form19.frm` ni otros países.
 
@@ -315,7 +315,7 @@ El usuario agregó desde el IDE, en `Button15`, dos ButtonMenus (`INGY` "Ingreso
 | `Toolbar1_ButtonClick`, `Case "YYYY"` (:1663) | En FACO, si `INGY` no está visible (el perfil solo tiene el 460), el clic en el cuerpo del botón no abre `Form19Y` y pide usar la flecha | Con dropdown, el cuerpo del botón sigue disparando `YYYY`; sin esta guarda, un perfil con solo el masivo entraría al ingreso unitario |
 | `Toolbar1_ButtonMenuClick` (:1919) | `Case "INGY"` → `Form19Y.Show 1` y refresco `ProcesoConsulta`. `Case "INGYMA"` → `Form174.Show 1` (solo si `Flg_Pais$ = "FACO"`) y refresco `ProcesoConsulta`; el `MsgBox` "en construcción" del primer cambio queda comentado (respaldo `MDIForm1.frm.bak_FCDVT-14_Form174`) | Abre la pantalla masiva |
 
-**Permiso 460** (`docs/sql/FCDVT-14/01_menu_ingreso_masivo_y.sql`):
+**Permiso 460** (`docs/sql/FCDVT-14-carga-masiva-yz-faco/01_menu_ingreso_masivo_y.sql`):
 - **Por qué 460:** está libre en el código. `SubBuscarOpcionMenu` ya usa 3, 16, 27, 32, 100, 104, 106, 116-120, 152-155, 281, 331-346, 421, 422 y 450-455. En desarrollo el máximo de `VTA_FACOMENU` es 83. En test se confirma con los prechecks §11.
 - **Qué inserta:**
   - `VTA_FACOMENU (460, 'Ingreso de cierre de terminal Y masivo', 'MenuPrincipal', -1)`. `mnu_tipomenu = 'MenuPrincipal'` es lo que filtra la query de `SubBuscarOpcionMenu`.
@@ -367,13 +367,13 @@ El usuario agregó desde el IDE, en `Button15`, dos ButtonMenus (`INGY` "Ingreso
 - **Esperado con la plantilla:** 3 filas, todas del 16-10-2026 en el local 5: T1 con 1.450.000, T1 con 842.000 y T2 con 300.000.
 - Sin compilar.
 
-**Pendiente:** Cargar (`Command4`: leer el CSV, validar e insertar según `docs/FCDVT-14/FORMATO_CARGA_Y_FACO.md`; puede recorrer la misma lectura de `CargaGrillaCsv`). Salir sigue con la prueba temporal del cierre diario (FSCC-12901 / FCDVT-56).
+**Pendiente:** Cargar (`Command4`: leer el CSV, validar e insertar según `docs/sql/FCDVT-14-carga-masiva-yz-faco-carga-masiva-yz-faco/FORMATO_CARGA_Y_FACO.md`; puede recorrer la misma lectura de `CargaGrillaCsv`). Salir sigue con la prueba temporal del cierre diario (FSCC-12901 / FCDVT-56).
 
 ### 5.4 Diseño propuesto del botón Cargar de Form174 (sin programar)
 
 > 30-10-2026: Cargar partirá de la carga validada por Buscar (§5.5). Grabará solo los grupos PROCESADO de `VTA_FACOCARGA_YZ_DET` (`mCarga`), sin volver a leer el archivo, y les dará un estado nuevo (por ejemplo CARGADO). Falta definir qué se graba con la fila Z. Lo que sigue es el diseño anterior, con lectura directa del CSV.
 
-Fuentes: `docs/FCDVT-14/FORMATO_CARGA_Y_FACO.md`, §6 (validaciones), §6.1 (diferencias con Form19Y) y §7 (qué inserta); y la §4.4 de este índice (`Form19Y.GrabaZZZ`).
+Fuentes: `docs/sql/FCDVT-14-carga-masiva-yz-faco-carga-masiva-yz-faco/FORMATO_CARGA_Y_FACO.md`, §6 (validaciones), §6.1 (diferencias con Form19Y) y §7 (qué inserta); y la §4.4 de este índice (`Form19Y.GrabaZZZ`).
 
 1. **Requisitos previos:** que haya un archivo (`mArchivoCsv`, lo llena Buscar) y que `Flg_Pais$ = "FACO"`. Mostrar `lblLoad` y el cursor de espera.
 2. **Leer el archivo** con `Open … For Input` + `Line Input` y `Split(linea, ";")`:
@@ -409,7 +409,7 @@ Fuentes: `docs/FCDVT-14/FORMATO_CARGA_Y_FACO.md`, §6 (validaciones), §6.1 (dif
 
 **Archivo (56 columnas).** `TIPO` (Y/Z) y `TIPO_CARGA` (INGRESAR; MODIFICAR se rechaza por ahora) van después de `CONT_REPOSICION`, como en el DF-SCC. Detalle en `FORMATO_CARGA_Y_FACO.md` §3.1, §6 y §6.2.
 
-**Base de datos** (`docs/sql/FCDVT-14/02` a `06`, `INSTALAR.sql`; índice en `00_LEEME.md`):
+**Base de datos** (`docs/sql/FCDVT-14-carga-masiva-yz-faco/02` a `06`, `INSTALAR.sql`; índice en `00_LEEME.md`):
 
 | Objeto | Qué es |
 |---|---|
@@ -448,7 +448,7 @@ ERROR si el grupo tiene líneas con error, si no tiene exactamente 1 Z, si no ti
 
 **`recaudacion.vbp`** (respaldo `recaudacion.vbp.bak_FCDVT-14_Form175`): `Form=Form175.frm` después de `Form=Form174.frm`.
 
-**Para probar:** compilar (y revisar que no aparezca `Form175.log`) → Buscar con `docs/sql/FCDVT-14/pruebas/p01_campos_malos.csv` → clic en 02-10 T2 (línea 6, HORA `25:00`), en 09-10 T2 (TIPO vacío y fila RESUMEN) y en 01-10 T1 ("Sin errores registrados para este grupo").
+**Para probar:** compilar (y revisar que no aparezca `Form175.log`) → Buscar con `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas/p01_campos_malos.csv` → clic en 02-10 T2 (línea 6, HORA `25:00`), en 09-10 T2 (TIPO vacío y fila RESUMEN) y en 01-10 T1 ("Sin errores registrados para este grupo").
 
 ### 5.7 Exportar Excel: plantilla .xlsx con formato (03-11-2026, sin compilar)
 
@@ -479,7 +479,7 @@ ERROR si el grupo tiene líneas con error, si no tiene exactamente 1 Z, si no ti
 2. Que `PKG_F8_CARGA_MASIVA_YZ_FACO` no tenga FACO fijo y sea **multipaís**, para pedirlo más adelante para Chile u otro país. Elige **tablas por país, con prefijo**, como el resto del F8.
 3. Que lo actual quede como respaldo.
 
-**Base** (`docs/sql/FCDVT-14/`; detalle en su `00_LEEME.md`, secciones "Multipaís" y "Respaldo"):
+**Base** (`docs/sql/FCDVT-14-carga-masiva-yz-faco/`; detalle en su `00_LEEME.md`, secciones "Multipaís" y "Respaldo"):
 - `02` crea, para el prefijo del bloque `EDITAR`, `VTA_<pfx>CARGA_YZ_DET/_RES/_LOG` y `SEQ_VTA_<pfx>CARGA_YZ[_LOG]`, solo si no existen. FACO conserva los nombres del 30-10, así que en test no crea nada.
 - `03`/`04`:
   - `pr_config` con lista blanca (solo `FACO`) y SQL dinámico con `{P}` + `fn_r`, el patrón de `PKG_F8_COMPENSA_DI_CARGA`;
@@ -500,7 +500,7 @@ ERROR si el grupo tiene líneas con error, si no tiene exactamente 1 Z, si no ti
 
 ### 5.9 Botón Cargar: `PKG_F8_GRABA_MASIVA_YZ_FACO.prc_graba` (04-11-2026, sin compilar ni ejecutar)
 
-> **04-11, más tarde:** a pedido del usuario, el grabado se **separó** en su propio package, `PKG_F8_GRABA_MASIVA_YZ_FACO` (`04b` spec y `04c` body), con el mismo código. `PKG_F8_CARGA_MASIVA_YZ_FACO` (`03`/`04`) volvió a la versión del 03-11, que solo valida y llena la grilla, con dos controles de LECTURA nuevos, para que el error no aparezca recién al grabar: VENDEDOR de más de 10 dígitos y montos de más de 12 dígitos (columnas `NUMBER(15,2)`). En el rollback, la parte C (volver a solo FACO) exige ejecutar antes la D, que borra el package de grabado. La versión con `prc_graba` dentro del package de carga quedó en `anterior_2026-11-04b/`. Form174 llama al package nuevo (respaldo `Form174.frm.bak_FCDVT-14_Paquete`). Las pruebas están en `docs/sql/FCDVT-14/pruebas_cargar/`, con el resultado esperado en su `README.md`.
+> **04-11, más tarde:** a pedido del usuario, el grabado se **separó** en su propio package, `PKG_F8_GRABA_MASIVA_YZ_FACO` (`04b` spec y `04c` body), con el mismo código. `PKG_F8_CARGA_MASIVA_YZ_FACO` (`03`/`04`) volvió a la versión del 03-11, que solo valida y llena la grilla, con dos controles de LECTURA nuevos, para que el error no aparezca recién al grabar: VENDEDOR de más de 10 dígitos y montos de más de 12 dígitos (columnas `NUMBER(15,2)`). En el rollback, la parte C (volver a solo FACO) exige ejecutar antes la D, que borra el package de grabado. La versión con `prc_graba` dentro del package de carga quedó en `anterior_2026-11-04b/`. Form174 llama al package nuevo (respaldo `Form174.frm.bak_FCDVT-14_Paquete`). Las pruebas están en `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas_cargar/`, con el resultado esperado en su `README.md`.
 
 **Decisiones del usuario (04-11):**
 - la fila Z se graba como en `Form19`: libvta `'F8'`/99 + zzz, y termstat en −1 solo si no existe;
@@ -508,7 +508,7 @@ ERROR si el grupo tiene líneas con error, si no tiene exactamente 1 Z, si no ti
 - si el terminal-día ya tiene una Z o unas Y, se **reemplazan** como hace `Form19`;
 - la glosa de `ter_notas` es propia: `CARGA MASIVA DE CIERRE Z - CARGA <n>` y `CARGA MASIVA DE CIERRE Y - CARGA <n>`.
 
-**Package** `PKG_F8_GRABA_MASIVA_YZ_FACO` (`docs/sql/FCDVT-14/04b` y `04c`). Tiene sus copias privadas de `pr_config` (la misma lista blanca), `fn_r` y `prc_log` (escribe en `VTA_{P}CARGA_YZ_LOG`), y toma `c_estado_ok` de la spec de `PKG_F8_CARGA_MASIVA_YZ_FACO`:
+**Package** `PKG_F8_GRABA_MASIVA_YZ_FACO` (`docs/sql/FCDVT-14-carga-masiva-yz-faco/04b` y `04c`). Tiene sus copias privadas de `pr_config` (la misma lista blanca), `fn_r` y `prc_log` (escribe en `VTA_{P}CARGA_YZ_LOG`), y toma `c_estado_ok` de la spec de `PKG_F8_CARGA_MASIVA_YZ_FACO`:
 
 `prc_graba(p_flg_pais, p_carga, p_usuario, o_grupos_ok, o_grupos_error)` lee los grupos CARGADO de `VTA_{P}CARGA_YZ_RES` antes del bucle y, para cada uno, ejecuta `pr_graba_grupo`:
 
@@ -565,7 +565,7 @@ Verificado en el clon de test:
 
 ### 5.10 Descargar Excel por local y fecha (16-11-2026, REVERTIDO; pasa a FCDVT-259)
 
-> **Revertido el 16-11-2026, a pedido del usuario: esta funcionalidad no va en Form174.** `FTEPROD/Form174.frm` volvió byte a byte a `Form174.frm.bak_FCDVT-14_Descargar` (versión del 11-11, con FCDVT-10); la versión con Descargar quedó en `Form174.frm.bak_FCDVT-259_Descargar`. La exportación pasó a una pantalla propia, **Form176** (FCDVT-259, `docs/README_FCDVT-259.md`), que exporta a **CSV**, solo para Colombia (FACO). `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (04d/04e, nunca instalado) se trasladó a `docs/sql/FCDVT-259/` y se sacó de `INSTALAR`, `05`, `06` y `99` de esta carpeta; `pruebas_descargar/` pasó a `docs/sql/FCDVT-259/pruebas/`. Lo que sigue queda como registro del diseño del 16-11.
+> **Revertido el 16-11-2026, a pedido del usuario: esta funcionalidad no va en Form174.** `FTEPROD/Form174.frm` volvió byte a byte a `Form174.frm.bak_FCDVT-14_Descargar` (versión del 11-11, con FCDVT-10); la versión con Descargar quedó en `Form174.frm.bak_FCDVT-259_Descargar`. La exportación pasó a una pantalla propia, **Form176** (FCDVT-259, `docs/README_FCDVT-259.md`), que exporta a **CSV**, solo para Colombia (FACO). `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (04d/04e, nunca instalado) se trasladó a `docs/sql/FCDVT-259-exporta-yz-faco/` y se sacó de `INSTALAR`, `05`, `06` y `99` de esta carpeta; `pruebas_descargar/` pasó a `docs/sql/FCDVT-259-exporta-yz-faco/pruebas/`. Lo que sigue queda como registro del diseño del 16-11.
 
 Pedido del usuario: en la franja superior de Form174 (marcada en rojo en su captura) un combo de **locales** y un **calendario**, y el botón de exportar movido ahí, para descargar en Excel **todos los montos de Y y Z** de esa fecha para todos los terminales, con un package que haga la consulta.
 
@@ -574,7 +574,7 @@ Decisiones del usuario (16-11):
 - Solo terminales **con Z o Y grabadas** ese día (libvta `'F8'`/`'Y'`), vengan de la carga masiva o de Form19/Form19Y.
 - La **grilla no cambia**: sigue siendo la del resumen de Buscar/Cargar.
 
-Base: `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (`docs/sql/FCDVT-14/04d` spec, `04e` body), package propio, solo lectura, lista blanca **FACO y SFCL** con SQL `{P}`:
+Base: `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (`docs/sql/FCDVT-14-carga-masiva-yz-faco/04d` spec, `04e` body), package propio, solo lectura, lista blanca **FACO y SFCL** con SQL `{P}`:
 - `fn_encabezado(pais)`: FACO `PKG_F8_CARGA_MASIVA_YZ_FACO.c_encabezado`; SFCL `PKG_F8_CARGA_MASIVA_YZ_SFCL.fn_encabezado` por SQL dinámico (compila sin él).
 - `fn_lineas(pais, local, fecha)` *pipelined*: una línea `;` por cierre (por terminal, la Z y luego las Y por número). Identificación al revés de `pr_ins_libvta` (`vta_bolfinal` → NUM_BOLETA, `vta_crepo_final` → CONT_REPOSICION, `vta_secuencia_srx` → SECUENCIA, `vta_hora` → HH:MM, `vta_secuencia` → NRO_Y, vacío en la Z). Montos: cada columna del encabezado se busca en `user_tab_columns` de libvta o zzz (si no está en ninguna, 0); números con punto decimal.
 - `fn_resumen(pais, local, fecha)` *pipelined*: por terminal `TERMINAL;CANT_Y;TOTAL_Y;TOTAL_Z;DIFERENCIA;ESTADO_Z;Y_CERRADAS` (`vta_totalvta`, `termstat`, `termstaty` estado 1/2).
@@ -595,13 +595,13 @@ Límites conocidos (el Excel se descarga igual, pero no se puede volver a cargar
 - Las Y de Form19Y pueden traer `vta_bolfinal`/`vta_crepo_final` en 0 o el vendedor corrido (§6). El Excel los muestra tal cual.
 - Montos con decimales o identificación nula en libvta: Buscar los rechaza.
 
-Prueba en test: `docs/sql/FCDVT-14/pruebas_descargar/` (README con los 6 pasos: Z grabada, Z armada con `d02`, día vacío, recarga del Excel descargado y otros controles; `d03_valida.sql` compara automáticamente cada monto de la Z con la suma de sus Y).
+Prueba en test: `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas_descargar/` (README con los 6 pasos: Z grabada, Z armada con `d02`, día vacío, recarga del Excel descargado y otros controles; `d03_valida.sql` compara automáticamente cada monto de la Z con la suma de sus Y).
 
 Pendiente: compilar el exe (VB6) e instalar `04d`/`04e` en test. Si la base de un país no tiene `ProLeeLocales` operativo (`vta_<pfx>locales`), Form174 cierra la aplicación al abrir (comportamiento de `ProLeeLocales`, que hace `End` ante un error de base).
 
 ## 6. Hechos verificados en la base de test
 
-Pendiente: correr `docs/sql/FCDVT-14/00_prechecks.sql`. Referencia previa (FSCC-12901): `VTA_PAINT_Z` de FACO tiene 53 filas en test, 47 campos, signo siempre `+`, grupos ZZZ 1, 2, 3, 6 y 7.
+Pendiente: correr `docs/sql/FCDVT-14-carga-masiva-yz-faco/00_prechecks.sql`. Referencia previa (FSCC-12901): `VTA_PAINT_Z` de FACO tiene 53 filas en test, 47 campos, signo siempre `+`, grupos ZZZ 1, 2, 3, 6 y 7.
 
 **20-10-2026, consultas de solo lectura en test (`uintranetts`):**
 - **`vta_paint_z` FACO, 53 filas:**
@@ -629,9 +629,9 @@ Pendiente: correr `docs/sql/FCDVT-14/00_prechecks.sql`. Referencia previa (FSCC-
 
 ## 8. Cómo retomar
 
-1. Correr `docs/sql/FCDVT-14/00_prechecks.sql` en test (VPN Fortinet; ver `README_FSCC-12901.md` §8) y anotar los resultados en §6.
+1. Correr `docs/sql/FCDVT-14-carga-masiva-yz-faco/00_prechecks.sql` en test (VPN Fortinet; ver `README_FSCC-12901.md` §8) y anotar los resultados en §6.
 2. Comparar las columnas del template con `vta_paint_z` de cada empresa (consultas 1 a 4 de los prechecks).
-3. Con las respuestas de §7, escribir el diseño detallado (`docs/FCDVT-14_Analisis.md`) y los scripts de log (`docs/sql/FCDVT-14/01..`, `99_rollback.sql`).
+3. Con las respuestas de §7, escribir el diseño detallado (`docs/FCDVT-14_Analisis.md`) y los scripts de log (`docs/sql/FCDVT-14-carga-masiva-yz-faco/01..`, `99_rollback.sql`).
 4. Antes de tocar `.frm`: respaldo `.bak_FCDVT-14` y edición binaria (Windows-1252 + CRLF).
 5. ~~Submenú de Y y permiso 460 en test~~: hecho el 20-10-2026 (§5.2).
 
@@ -639,7 +639,7 @@ Pendiente: correr `docs/sql/FCDVT-14/00_prechecks.sql`. Referencia previa (FSCC-
 1. Verificar que nada cambió desde que se congeló: `grep -v '^#' docs/MANIFIESTO_FCDVT-14.md5 | md5sum -c`. Si un `.frm` no coincide, el usuario lo editó en el IDE: leerlo antes de tocarlo y sincronizar `docs/Cambios/` (regla de CLAUDE.md §9).
 2. **El usuario edita en el IDE.** Antes de editar un `.frm`, pedirle que guarde y cierre el proyecto, y después que lo vuelva a abrir. Edición binaria CP1252 + CRLF (script Perl/Python, nunca Edit/Write directo), respaldo `.bak_FCDVT-14_<paso>`, marcas `xintec-nruz dd-mm-yyyy FCDVT-14`, lo anterior comentado. **Nunca** poner un comentario dentro de una sentencia continuada con `_`.
 3. Pendiente inmediato del usuario, en test:
-   1. ejecutar `docs/sql/FCDVT-14/INSTALAR.sql` (package multipaís; `02` no crea nada para FACO);
+   1. ejecutar `docs/sql/FCDVT-14-carga-masiva-yz-faco/INSTALAR.sql` (package multipaís; `02` no crea nada para FACO);
    2. compilar;
    3. probar con `pruebas/p02_falta_z.csv` (3 CARGADO, 3 ERROR), el clic que abre Form175 y Exportar Excel → CSV → Buscar.
    
@@ -647,11 +647,11 @@ Pendiente: correr `docs/sql/FCDVT-14/00_prechecks.sql`. Referencia previa (FSCC-
 4. ~~Siguiente desarrollo: **Cargar**~~: programado el 04-11 (§5.9). Pendiente del usuario en test:
    - `INSTALAR.sql`, que ahora instala los dos packages;
    - compilar;
-   - la prueba de `docs/sql/FCDVT-14/pruebas_cargar/README.md`;
+   - la prueba de `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas_cargar/README.md`;
    - `98_limpia_prueba.sql`.
 
    Si falla: `99_rollback.sql` parte D y `FTEPROD/Form17[45].frm.bak_FCDVT-14_Cargar`.
-5. Prueba pendiente del usuario en test: la sesión 11 (`docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s11_exporta/LEEME.md`, fecha 16-12-2026, armada el 17-12), que es la 10 repetida tal cual: `py0` (confirma que la fecha está libre) → `Form174` Buscar + Cargar el v1 → `Form176` exportar (local 5, terminal 0, 16-12 al 16-12) → `Form174` Buscar + Cargar el CSV exportado → Form133 con los 6 Excel de sobres → `py2` → cierre con CC del local 5. No presionar Salir de Form174 ni correr el cron de cierre diario sobre el 16-12. La s10 (27-11-2026) sigue en `docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s10_exporta/` y la s9 (20-11-2026, con la recarga v1/v2) en `docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s9/`.
+5. Prueba pendiente del usuario en test: la sesión 11 (`docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s11_exporta/LEEME.md`, fecha 16-12-2026, armada el 17-12), que es la 10 repetida tal cual: `py0` (confirma que la fecha está libre) → `Form174` Buscar + Cargar el v1 → `Form176` exportar (local 5, terminal 0, 16-12 al 16-12) → `Form174` Buscar + Cargar el CSV exportado → Form133 con los 6 Excel de sobres → `py2` → cierre con CC del local 5. No presionar Salir de Form174 ni correr el cron de cierre diario sobre el 16-12. La s10 (27-11-2026) sigue en `docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s10_exporta/` y la s9 (20-11-2026, con la recarga v1/v2) en `docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s9/`.
 6. Antes de producción: decidir qué hacer con la prueba del cierre diario en Salir (§2), subir `Gversion` y ejecutar `01` junto con el exe.
 
 ## 9. Historial
@@ -660,7 +660,7 @@ Pendiente: correr `docs/sql/FCDVT-14/00_prechecks.sql`. Referencia previa (FSCC-
 |---|---|
 | 16-10-2026 | Recepción del DF-SCC. Análisis del requerimiento y del flujo actual de Z/Y (Form19, Form19Y, cargas Excel, menú, log). README y prechecks creados. |
 | 16-10-2026 | Análisis detallado de `Form19Y.frm` (ingreso de Y) agregado en §4.4: validaciones, origen de los valores, grabado y defectos (columnas corridas, CONT. REPOSICION no se graba, zzz huérfana, número −1 si falla max+1). |
-| 16-10-2026 | Primera tarea acotada: **carga masiva de inserción de Y para FACO**. Se diseña el CSV (`docs/FCDVT-14/`). Las columnas salen de `vta_paint_z` FACO leída en desarrollo (47 filas); 5 conceptos del template quedan por confirmar en test. Sin cambios en formularios ni en la base. |
+| 16-10-2026 | Primera tarea acotada: **carga masiva de inserción de Y para FACO**. Se diseña el CSV (`docs/sql/FCDVT-14-carga-masiva-yz-faco-carga-masiva-yz-faco/`). Las columnas salen de `vta_paint_z` FACO leída en desarrollo (47 filas); 5 conceptos del template quedan por confirmar en test. Sin cambios en formularios ni en la base. |
 | 19-10-2026 | `CLAUDE.md` §9 incluye FCDVT-14 entre los requerimientos vigentes (estado: en análisis). Sin otros cambios. |
 | 19-10-2026 | Análisis del submenú de Y en §5.1: botón `YYYY` con dropdown solo en FACO ("Ingreso" + "Ingreso masivo", con permiso propio), siguiendo el precedente `ZLV`; lista de archivos a modificar y su magnitud (`MDIForm1.frm`, `Form174.frm` nuevo, `.vbp`, `Gversion`, scripts). Sin cambios en VB6. |
 | 20-10-2026 | Submenú de Y implementado en `MDIForm1.frm` (§5.2, sin compilar; respaldo `.bak_FCDVT-14`): `Button15` sin `Style = 5` y con `INGY`/`INGYMA` ocultos; dropdown solo en FACO por el permiso 15 (`INGY`) y el nuevo 460 (`INGYMA`); guarda en `YYYY`; `INGYMA` muestra "en construcción". Scripts `01_menu_ingreso_masivo_y.sql`, `99_rollback.sql`, `00_LEEME.md` y prechecks §11-12, sin ejecutar. |
@@ -671,13 +671,13 @@ Pendiente: correr `docs/sql/FCDVT-14/00_prechecks.sql`. Referencia previa (FSCC-
 | 20-10-2026 | Form174: el usuario agrega el botón Cargar. Se programa **Exportar Excel** (§5.3): guarda una plantilla CSV con el encabezado de 54 columnas y una fila con la fecha de ayer y los montos en 0. Se verificó que el encabezado es idéntico a la plantilla. Respaldo `Form174.frm.bak_FCDVT-14_Exportar`. Sin compilar. |
 | 20-10-2026 | **Estado congelado** ("graba todo"): §2 Estado, §5.4 diseño de Cargar, §8 guía para retomar, `CLAUDE.md` (§5 Form174 y §9 FCDVT-14), memoria. Manifiesto `docs/MANIFIESTO_FCDVT-14.md5` y respaldo `docs/respaldos/FCDVT-14_2026-10-20_form174-buscar-exportar.zip`. |
 | 22-10-2026 | Form174: **grilla con los registros del CSV** (§5.3). Al elegir el archivo con Buscar muestra Local, Terminal, Fecha Venta y Monto Total (TOTALES = BOLETAS + N.CREDITO + FACTURA). El formulario crece a 7200 de alto y los botones de abajo bajan. Respaldo `Form174.frm.bak_FCDVT-14_Grilla`. Sin compilar. Entretanto, por FCDVT-56, Salir pasó a la fecha de prueba 15-10-2026 (respaldo `.bak_FCDVT-56`). Se regeneró el manifiesto. |
-| 22-10-2026 | CSV de prueba de la grilla: `docs/sql/FCDVT-14/ejemplo_carga_Y_FACO_20.csv`. Tiene el formato de la plantilla y 20 Y del 16-10-2026 en el local 5 (T1 ×7, T2 ×7, T3 ×6), con las formas de pago cuadradas contra los TOTALES; la suma es 26.325.000. La plantilla no cambia. Se regeneró el manifiesto. |
+| 22-10-2026 | CSV de prueba de la grilla: `docs/sql/FCDVT-14-carga-masiva-yz-faco/ejemplo_carga_Y_FACO_20.csv`. Tiene el formato de la plantilla y 20 Y del 16-10-2026 en el local 5 (T1 ×7, T2 ×7, T3 ×6), con las formas de pago cuadradas contra los TOTALES; la suma es 26.325.000. La plantilla no cambia. Se regeneró el manifiesto. |
 | 22-10-2026 | **Paquete de paso a producción** en `docs/Cambios/`: `MDIForm1.frm`, `Form174.frm` (versión prod, con Salir solo `Unload Me`) + `.frx` y la línea `Form=Form174.frm` del `.vbp`. El permiso 460 va junto con el exe, o se posterga mientras Cargar no esté programado |
 | 26-10-2026 | `CLAUDE.md` al día (`/init`): §5 y §9 advierten que el `Form174` local no es el de producción, que está en `docs/Cambios/archivos/`. En `docs/MANIFIESTO_FCDVT-14.md5` solo cambian los MD5 de `CLAUDE.md` y de este índice. Respaldo `docs/respaldos/FSCC-12901_2026-10-26_claude-md.zip` |
 | 30-10-2026 | **Buscar con validación en la base (Y + Z)** (§5.5). El CSV pasa a 56 columnas (`TIPO`, `TIPO_CARGA`). `ejemplo_carga_Y_FACO_20.csv` queda con una Z por terminal (23 filas; respaldo `.bak_FCDVT-14_Z`) y se agrega `ejemplo_carga_YZ_FACO_errores.csv`. Scripts `02` a `06`, `INSTALAR.sql`, prechecks §13-14 y rollback parte B: `PKG_F8_CARGA_MASIVA_YZ_FACO` y tablas `VTA_FACOCARGA_YZ_DET` / `_RES` / `_LOG`, sin ejecutar. Form174: Buscar llama al package y la grilla muestra el resumen por terminal-día con su estado (respaldo `.bak_FCDVT-14_Resumen`, sin compilar). Plantilla y `FORMATO` actualizados (cuadratura §6.7 definida: total Z = ΣY). |
 | 30-10-2026 | **Estado congelado** antes de probar Buscar en test: manifiesto `docs/MANIFIESTO_FCDVT-14.md5` regenerado (agrega `02`-`06`, `INSTALAR.sql`, el CSV de errores, el respaldo del CSV de 20 Y y `Form174.frm.bak_FCDVT-14_Resumen`) y respaldo `docs/respaldos/FCDVT-14_2026-10-30_buscar-resumen-yz.zip`. Nada ejecutado en la base ni compilado. |
 | 02-11-2026 | Revisión: Buscar (`Command1_Click`) ya llamaba a `CargaGrillaCsv`, que usa `PKG_F8_CARGA_MASIVA_YZ_FACO` (30-10). Solo se cambia el título del diálogo a "cierres Y y Z" y se marca el llamado. Respaldo `Form174.frm.bak_FCDVT-14_Buscar`. Sin compilar. |
-| 03-11-2026 | El usuario confirma que Buscar funciona en test con los dos CSV de ejemplo. Se agregan 8 CSV de prueba en `docs/sql/FCDVT-14/pruebas/` (`p01` a `p08`): campos malos, falta de Z, Z sin Y, 2 Z, cuadratura, `NRO_Y` repetido, estructura de la línea, encabezado de 54 columnas, solo encabezado y volumen. El resultado esperado de cada uno está en `pruebas/README.md`, verificado reproduciendo las reglas del package. Sin cambios en el exe ni en la base. |
+| 03-11-2026 | El usuario confirma que Buscar funciona en test con los dos CSV de ejemplo. Se agregan 8 CSV de prueba en `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas/` (`p01` a `p08`): campos malos, falta de Z, Z sin Y, 2 Z, cuadratura, `NRO_Y` repetido, estructura de la línea, encabezado de 54 columnas, solo encabezado y volumen. El resultado esperado de cada uno está en `pruebas/README.md`, verificado reproduciendo las reglas del package. Sin cambios en el exe ni en la base. |
 | 03-11-2026 | **Form175** (§5.6): el doble clic en la grilla de Form174 abre el detalle del log del grupo (antes, un `MsgBox`). `Form175.frm` + `.frx` (copia de `Form174.frx`), `Form174.Grid1_DblClick` y `Form=Form175.frm` en el `.vbp`. Respaldos `Form174.frm.bak_FCDVT-14_Log` y `recaudacion.vbp.bak_FCDVT-14_Form175`. Sin compilar. Se sincronizó `docs/Cambios/`, que también recibe el cambio de `Form174` del 03-11 a las 10:02 (fecha de prueba 02-11-2026 de Salir) que no estaba. |
 | 03-11-2026 | Form174: Form175 se abre con **un solo clic** (`Grid1_Click`, antes `Grid1_DblClick`), a pedido del usuario. Un clic en el encabezado no abre nada (`MouseRow < 1`). El mensaje final de Buscar dice "Clic en una fila…". Respaldo `Form174.frm.bak_FCDVT-14_Clic`. Sin compilar. `docs/Cambios/` sincronizado. |
 | 03-11-2026 | Form174: **Exportar Excel genera una plantilla `.xlsx` con formato** (§5.7): hojas Carga (encabezado con comentarios, FECHA y HORA texto, enteros validados, listas en TIPO y TIPO_CARGA), Instrucciones y Listas oculta. El usuario la guarda como CSV para Buscar, que no cambia. Respaldo `Form174.frm.bak_FCDVT-14_Plantilla`. `FORMATO` §5 actualizado (2 copias). Sin compilar. `docs/Cambios/` sincronizado. |
@@ -687,13 +687,13 @@ Pendiente: correr `docs/sql/FCDVT-14/00_prechecks.sql`. Referencia previa (FSCC-
 | 04-11-2026 | **Estado congelado** antes de pasar a test el botón Cargar: `docs/MANIFIESTO_FCDVT-14.md5` regenerado (agrega `98_limpia_prueba.sql`, `anterior_2026-11-04/` y los `.bak_FCDVT-14_Cargar` de Form174 y Form175) y respaldo `docs/respaldos/FCDVT-14_2026-11-04_cargar-grabado.zip`. Nada ejecutado en la base ni compilado después del 30-10. |
 | 04-11-2026 | **Grabado separado en su propio package**, a pedido del usuario. `PKG_F8_GRABA_MASIVA_YZ_FACO` (`04b` spec y `04c` body nuevos) tiene el mismo código de `prc_graba`, con copias privadas de `pr_config`, `fn_r` y `prc_log`. `PKG_F8_CARGA_MASIVA_YZ_FACO` vuelve a la del 03-11 más el control de VENDEDOR (se verificó con un diff). `INSTALAR`, `05`, `99` parte D (`drop package`), `06` y `98` actualizados. Form174 llama al package nuevo (respaldo `.bak_FCDVT-14_Paquete`; `docs/Cambios` sincronizado). Carpeta nueva `pruebas_cargar/` (c00 a c05 + `README.md`). Después de la revisión de `f8-revisor`: tope de montos de 12 dígitos en Buscar, aviso en la parte C del rollback, sinónimos en las partes B y D, y la parte 2 de `c05` reabre la Y aunque se haya cerrado desde la F8. La versión anterior quedó en `anterior_2026-11-04b/`. Sin compilar ni ejecutar. |
 | 04-11-2026 | **Estado congelado** con los packages separados (`PKG_F8_CARGA_MASIVA_YZ_FACO` para Buscar y `PKG_F8_GRABA_MASIVA_YZ_FACO` para Cargar) y la carpeta `pruebas_cargar/`. `docs/MANIFIESTO_FCDVT-14.md5` regenerado (agrega `04b`, `04c`, `anterior_2026-11-04b/`, `pruebas_cargar/` y `Form174.frm.bak_FCDVT-14_Paquete`) y respaldo `docs/respaldos/FCDVT-14_2026-11-04_packages-separados.zip`. Nada ejecutado en la base ni compilado después del 30-10. |
-| 12-11-2026 | **Sesión de prueba 7** (`docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s7/`): réplica de la sesión 6 con fecha 11-11-2026 y sobres `5TT1111nn`, más la **recarga v1/v2** pedida por el usuario: dos archivos con la misma fecha, local y terminal y otro monto que cuadra. Según `PKG_F8_GRABA_MASIVA_YZ_FACO` (reemplaza por terminal-día, no toca prd/movdet/compdes, la termstat de la Z conserva la glosa de v1), **queda el monto del último archivo**. T5 (v1 1.000.000 → v2 1.200.000 → sobres 1.199.500): DI −500 calculada con v2. T6 (v1 1.500.800 → sobres 1.500.000, DI −800 → v2 1.490.000): la DI de v1 queda, Dif. Real +10.800 (pregunta 10 de §7). `py2` parte C, hoja "Recarga v1-v2" del resumen. Sin ejecutar en test. La misma prueba para Tottus está en `docs/sql/FCDVT-10/prueba_recarga_v1_v2/`. |
-| 13-11-2026 | **Sesión de prueba 8** (`docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s8/`): a pedido del usuario, la sesión 7 repetida tal cual con fecha de venta 12-11-2026 (libre; el package exige fecha anterior a hoy) y sobres `5TT1211nn`. Mismas cajas (local 5, T1 a T6), montos, orden v1 → sobres → v2 → sobres de T5 y resultados esperados. Sin ejecutar en test. |
+| 12-11-2026 | **Sesión de prueba 7** (`docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s7/`): réplica de la sesión 6 con fecha 11-11-2026 y sobres `5TT1111nn`, más la **recarga v1/v2** pedida por el usuario: dos archivos con la misma fecha, local y terminal y otro monto que cuadra. Según `PKG_F8_GRABA_MASIVA_YZ_FACO` (reemplaza por terminal-día, no toca prd/movdet/compdes, la termstat de la Z conserva la glosa de v1), **queda el monto del último archivo**. T5 (v1 1.000.000 → v2 1.200.000 → sobres 1.199.500): DI −500 calculada con v2. T6 (v1 1.500.800 → sobres 1.500.000, DI −800 → v2 1.490.000): la DI de v1 queda, Dif. Real +10.800 (pregunta 10 de §7). `py2` parte C, hoja "Recarga v1-v2" del resumen. Sin ejecutar en test. La misma prueba para Tottus está en `docs/sql/FCDVT-10-carga-masiva-yz-sfcl/prueba_recarga_v1_v2/`. |
+| 13-11-2026 | **Sesión de prueba 8** (`docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s8/`): a pedido del usuario, la sesión 7 repetida tal cual con fecha de venta 12-11-2026 (libre; el package exige fecha anterior a hoy) y sobres `5TT1211nn`. Mismas cajas (local 5, T1 a T6), montos, orden v1 → sobres → v2 → sobres de T5 y resultados esperados. Sin ejecutar en test. |
 | 16-11-2026 | **Descargar Excel por local y fecha** (§5.10). Form174: combo de locales, calendario y el botón Exportar Excel movido arriba como "Descargar Excel"; descarga la plantilla llena con la Z y las Y grabadas del local y la fecha (todos los terminales con cierres) y una hoja Resumen por terminal. Package nuevo `PKG_F8_EXPORTA_MASIVA_YZ_FACO` (`04d`/`04e`, solo lectura, FACO y SFCL). `INSTALAR`, `05`, `06` (consultas 10-11), `99` parte E y `00_LEEME` actualizados. Respaldo `Form174.frm.bak_FCDVT-14_Descargar`; `docs/Cambios` sincronizado. Sin compilar ni ejecutar. |
 | 16-11-2026 | Revisión de `f8-revisor` del Descargar Excel (§5.10), corregido: excepción propia para ORA-06548, filtro `vta_estado = 'A'`, cursor y fecha en Form174, encabezado de `INSTALAR`. Después, a pedido del usuario, **Z armada con la suma de las Y** para terminales sin Z en libvta (`fn_z_armada` en `04e`, campo `Z_ARMADA` en `fn_resumen`, columna "Z en el Excel" en la hoja Resumen). `docs/Cambios` sincronizado. Sin compilar ni ejecutar. |
-| 16-11-2026 | **Estado congelado** con Descargar Excel (§5.10: `PKG_F8_EXPORTA_MASIVA_YZ_FACO`, Z armada con la suma de las Y) y los cambios de FCDVT-10 desde el 04-11. `docs/MANIFIESTO_FCDVT-14.md5` regenerado (216 archivos: agrega `docs/sql/FCDVT-14` y `docs/sql/FCDVT-10` completas, `Form174.frm.bak_FCDVT-14_Descargar` y los `.bak_FCDVT-10` de Form174 y MDIForm1; ahora sin BOM) y respaldo `docs/respaldos/FCDVT-14_2026-11-16_descargar-excel-z-armada.zip`. Nada compilado ni ejecutado en la base. |
-| 16-11-2026 | Prueba de **Descargar Excel** para test: `docs/sql/FCDVT-14/pruebas_descargar/` (`d00` prechecks, `d01` CSV del 27-10-2026 local 5 T1-T3, `d02` deja el T2 solo con Y para la Z armada, `d03` validación automática, `d09` limpieza, `README.md` con pasos y resultado esperado). Sin ejecutar. |
-| 16-11-2026 | **Descargar Excel revertido** (§5.10), a pedido del usuario: Form174 vuelve a `Form174.frm.bak_FCDVT-14_Descargar` (11-11); respaldo de la versión con Descargar en `Form174.frm.bak_FCDVT-259_Descargar`. La exportación pasa a Form176 (FCDVT-259, CSV, solo FACO). Se quitan `04d`/`04e` y sus referencias de `INSTALAR`, `05`, `06` (consultas 10-11), `99` (parte E) y `00_LEEME`; el package y `pruebas_descargar/` pasan a `docs/sql/FCDVT-259/`. `docs/Cambios` sincronizado. |
-| 01-12-2026 | **Sesión de prueba 10** (`docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s10_exporta/`): a pedido del usuario, la sesión 9 con otra fecha (27-11-2026, verificada libre en test para el local 5) y **solo con `carga_Y_compensa_v1.csv`** (sin v2), más el **ida y vuelta de FCDVT-259**: cargar con Form174 → exportar el día con Form176 (local 5, terminal 0, 27-11 al 27-11, 12 líneas = 6 Y + 6 Z) → **recargar ese CSV exportado en Form174 sin editarlo** (Cargar reemplaza el terminal-día: quedan 2 filas por caja en libvta, no 4; la termstat de la Z conserva la glosa de la carga v1). Sin el v2, T5 queda `FUERA_RANGO` con +199.500 (la Y del v1 es 1.000.000 y los sobres 1.199.500) y T6 sigue siendo DI −800. Sobres `5TT2711nn`; `py0`/`py2` (parte C: exportación y recarga)/`py9`, `arma_sesion.py` y `Prueba-Y-DI_Exporta_Resumen.xlsx` (hoja "Exportacion y recarga"). `py0`, `py2` y `py9` se corrieron contra test el 01-12 sin errores (todo en 0: la fecha está limpia) y el CSV pasa `valida_formato_carga_yz.py`. Sin ejecutar la prueba. |
-| 17-12-2026 | **Sesión de prueba 11** (`docs/sql/FCDVT-14/prueba_carga_y_compensa_di_s11_exporta/`): a pedido del usuario, la sesión 10 repetida tal cual con otra fecha (16-12-2026, ayer; **sin validar contra test**: la confirma `py0`) y sobres `5TT1612nn`. Mismas 6 cajas (local 5, T1 a T6), montos, pruebas y ida y vuelta de FCDVT-259 (Form176 exporta `carga_Y_compensa_16122026_16122026.csv` y Form174 lo recarga). `py0`/`py2`/`py9`, los 6 Excel de sobres, `arma_sesion.py` (regenera desde la s10) y el resumen. El CSV pasa `valida_formato_carga_yz.py` (12 líneas, 6 grupos). `docs/MANIFIESTO_FCDVT-14.md5` actualizado: agrega la s11 y completa las entradas de s9 y s10, que faltaban. Sin ejecutar la prueba. |
+| 16-11-2026 | **Estado congelado** con Descargar Excel (§5.10: `PKG_F8_EXPORTA_MASIVA_YZ_FACO`, Z armada con la suma de las Y) y los cambios de FCDVT-10 desde el 04-11. `docs/MANIFIESTO_FCDVT-14.md5` regenerado (216 archivos: agrega `docs/sql/FCDVT-14-carga-masiva-yz-faco` y `docs/sql/FCDVT-10-carga-masiva-yz-sfcl` completas, `Form174.frm.bak_FCDVT-14_Descargar` y los `.bak_FCDVT-10` de Form174 y MDIForm1; ahora sin BOM) y respaldo `docs/respaldos/FCDVT-14_2026-11-16_descargar-excel-z-armada.zip`. Nada compilado ni ejecutado en la base. |
+| 16-11-2026 | Prueba de **Descargar Excel** para test: `docs/sql/FCDVT-14-carga-masiva-yz-faco/pruebas_descargar/` (`d00` prechecks, `d01` CSV del 27-10-2026 local 5 T1-T3, `d02` deja el T2 solo con Y para la Z armada, `d03` validación automática, `d09` limpieza, `README.md` con pasos y resultado esperado). Sin ejecutar. |
+| 16-11-2026 | **Descargar Excel revertido** (§5.10), a pedido del usuario: Form174 vuelve a `Form174.frm.bak_FCDVT-14_Descargar` (11-11); respaldo de la versión con Descargar en `Form174.frm.bak_FCDVT-259_Descargar`. La exportación pasa a Form176 (FCDVT-259, CSV, solo FACO). Se quitan `04d`/`04e` y sus referencias de `INSTALAR`, `05`, `06` (consultas 10-11), `99` (parte E) y `00_LEEME`; el package y `pruebas_descargar/` pasan a `docs/sql/FCDVT-259-exporta-yz-faco/`. `docs/Cambios` sincronizado. |
+| 01-12-2026 | **Sesión de prueba 10** (`docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s10_exporta/`): a pedido del usuario, la sesión 9 con otra fecha (27-11-2026, verificada libre en test para el local 5) y **solo con `carga_Y_compensa_v1.csv`** (sin v2), más el **ida y vuelta de FCDVT-259**: cargar con Form174 → exportar el día con Form176 (local 5, terminal 0, 27-11 al 27-11, 12 líneas = 6 Y + 6 Z) → **recargar ese CSV exportado en Form174 sin editarlo** (Cargar reemplaza el terminal-día: quedan 2 filas por caja en libvta, no 4; la termstat de la Z conserva la glosa de la carga v1). Sin el v2, T5 queda `FUERA_RANGO` con +199.500 (la Y del v1 es 1.000.000 y los sobres 1.199.500) y T6 sigue siendo DI −800. Sobres `5TT2711nn`; `py0`/`py2` (parte C: exportación y recarga)/`py9`, `arma_sesion.py` y `Prueba-Y-DI_Exporta_Resumen.xlsx` (hoja "Exportacion y recarga"). `py0`, `py2` y `py9` se corrieron contra test el 01-12 sin errores (todo en 0: la fecha está limpia) y el CSV pasa `valida_formato_carga_yz.py`. Sin ejecutar la prueba. |
+| 17-12-2026 | **Sesión de prueba 11** (`docs/sql/FCDVT-14-carga-masiva-yz-faco/prueba_carga_y_compensa_di_s11_exporta/`): a pedido del usuario, la sesión 10 repetida tal cual con otra fecha (16-12-2026, ayer; **sin validar contra test**: la confirma `py0`) y sobres `5TT1612nn`. Mismas 6 cajas (local 5, T1 a T6), montos, pruebas y ida y vuelta de FCDVT-259 (Form176 exporta `carga_Y_compensa_16122026_16122026.csv` y Form174 lo recarga). `py0`/`py2`/`py9`, los 6 Excel de sobres, `arma_sesion.py` (regenera desde la s10) y el resumen. El CSV pasa `valida_formato_carga_yz.py` (12 líneas, 6 grupos). `docs/MANIFIESTO_FCDVT-14.md5` actualizado: agrega la s11 y completa las entradas de s9 y s10, que faltaban. Sin ejecutar la prueba. |
 | 17-12-2026 | **`vta_nserie = '0'` en la carga FACO** (`04c_pkg_f8_graba_masiva_yz_faco_body.sql`): a pedido del usuario, `pr_ins_libvta` inserta explícitamente `vta_nserie = '0'` en `VTA_FACOLIBVTA` (antes se omitía y en test tomaba el default `'  '`), para que `Form53` use `VTA_FACOTERMINALES.TER_NSERIE` y el Libro de Venta muestre el serial del terminal sin el `ORA-01722`. Solo se editó el body de `PKG_F8_GRABA_MASIVA_YZ_FACO`; `MANIFIESTO_FCDVT-14.md5` actualizado. Sin compilar ni ejecutar. |

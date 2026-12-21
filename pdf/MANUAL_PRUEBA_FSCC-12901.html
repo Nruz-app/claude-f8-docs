@@ -47,7 +47,7 @@
     <tr><td><b>Qué se prueba</b></td><td>La carga del archivo de recaudación en <b>Carga Manual de Sobres</b> (<code>Form133</code>), el proceso automático (T1 → T2) y el resultado en las pantallas de F8</td></tr>
     <tr><td><b>Ambiente</b></td><td><b>Desarrollo</b> (esquema <code>INTRANETDE</code>, con los objetos de FSCC-12901 instalados). <b>Nunca en producción</b></td></tr>
     <tr><td><b>Datos</b></td><td>29 sobres reales de <code>PRD 3.xlsx</code> (locales 6 y 13, venta del 28-08-2026) y 23 cajas preparadas con resultados conocidos de antemano</td></tr>
-    <tr><td><b>Archivos</b></td><td><code>docs/sql/FSCC-12901_POC/</code> (scripts <code>01</code>–<code>03</code>, <code>06</code>, <code>98</code>, <code>99</code>) y <code>docs/sql/FSCC-12901_POC/manual/</code> (<code>M1</code>, <code>M2</code>, <code>M9</code> y el Excel de prueba)</td></tr>
+    <tr><td><b>Archivos</b></td><td><code>docs/sql/FSCC-12901-poc/</code> (scripts <code>01</code>–<code>03</code>, <code>06</code>, <code>98</code>, <code>99</code>) y <code>docs/sql/FSCC-12901-poc/manual/</code> (<code>M1</code>, <code>M2</code>, <code>M9</code> y el Excel de prueba)</td></tr>
     <tr><td><b>Fecha</b></td><td>08-10-2026</td></tr>
   </table>
 </section>
@@ -285,6 +285,6 @@
 </table>
 <p><code>M9</code> quita lo propio de la prueba manual: los sobres cargados por pantalla y su cola, las Z que creó <code>Form133</code>, y el recaudador, la fila FACO del usuario y la opción 1515, si los agregó <code>M1</code>. <code>99</code> borra el resto (cajas, DI, log) y restaura <code>CA_DIAS</code>.</p>
 
-<div class="pie">Manual generado el 08-10-2026 a partir del código de <code>Form133</code>, <code>MDIForm1</code> y <code>Form43</code>, de los scripts de <code>docs/sql/FSCC-12901_POC/</code> y de consultas de solo lectura a desarrollo y test. Índice del requerimiento: <code>docs/README_FSCC-12901.md</code>.</div>
+<div class="pie">Manual generado el 08-10-2026 a partir del código de <code>Form133</code>, <code>MDIForm1</code> y <code>Form43</code>, de los scripts de <code>docs/sql/FSCC-12901-poc/</code> y de consultas de solo lectura a desarrollo y test. Índice del requerimiento: <code>docs/README_FSCC-12901.md</code>.</div>
 </body>
 </html>
