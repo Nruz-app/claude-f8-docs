@@ -5,7 +5,7 @@ Consultas **de solo lectura** para la investigación HU-16.1 (FCDVT-62). Su obje
 - **Spec:** `docs/specs/FCDVT-61/01-FCDVT-62-investigacion-ecompay.md`, paso 2 (script) y paso 3 (ejecución).
 - **Índice del ticket:** `docs/README_FCDVT-61.md`.
 - **Base:** test `sgfinperds`, dueño `INTRANETTS` (app `UINTRANETTS`). Si R2 no trae filas en test, se corre el mismo script en **producción** con un usuario de lectura.
-- **No crea ni modifica nada.** Por eso no hay `00_prechecks.sql`, `INSTALAR.sql` ni `99_rollback.sql`: `01` y `02` son de lectura. `sql-lint` avisa que faltan; es esperado. La única excepción es la sesión de prueba: `Form174` graba en test, y `prueba_ecompay_s1/pe9_limpiar.sql` lo borra (solo test).
+- **No crea ni modifica nada.** Por eso no hay `00_prechecks.sql`, `INSTALAR.sql` ni `99_rollback.sql`: `01` y `02` son de lectura. `sql-lint` avisa que faltan; es esperado. La única excepción es la sesión de prueba: `Form174` graba en test, y cada sesion tiene su `pe9_limpiar.sql` (solo test): `prueba_ecompay_s1/` y `prueba_ecompay_s2/`.
 
 ## Archivos
 
@@ -14,6 +14,7 @@ Consultas **de solo lectura** para la investigación HU-16.1 (FCDVT-62). Su obje
 | `01_traza_ecompay_y.sql` | Bloques R1 a R8, solo `SELECT`/`WITH`, ASCII, Oracle 10.2, sin `SET` ni `PROMPT`; corre igual en DBeaver y en SQL*Plus |
 | `02_veredicto_app_o_data.sql` | **Veredicto: ¿aplicación o carga de datos?** Bloques V1 (¿la pantalla lee ECOMPAY? y pop_up de Form19Y), V2 (por terminal-día: suma de las Y, origen de las Y y veredicto), V3a (resumen por veredicto) y V3b (conclusión en una fila). Solo lectura, mismas reglas que el 01 |
 | `prueba_ecompay_s1/` | **Sesión de prueba en test** (11-12-2026, local 5, T1 a T3): carga con `Form174` una Z y sus Y con ECOMPAY −1.769.800 (el valor del ticket) y se mira en `Form3` y `Form3Y`. Detalle en su `LEEME.md` |
+| `prueba_ecompay_s2/` | **Sesion de prueba 2** (26-12-2026, local 5, T1 a T3): replica los tres escenarios de s1 con el mismo exe y ECOMPAY. Disponibilidad validada en test el 27-12-2026 con consultas de solo lectura; falta cargarla por Form174 y completar evidencia |
 | `resultados/<test\|prod>_<aaaa-mm-dd>/` | Se crea al ejecutar: un CSV o Excel por bloque (`R1a.csv`, `R2.csv`, `V2.csv`, …) |
 
 ## ¿Aplicación o carga de datos? (14-12-2026)
@@ -46,6 +47,8 @@ Orden recomendado:
 2. `02` sobre el periodo real en test.
 3. Si V3b da `SIN_CASOS`, `02` en producción.
 4. Un caso con R4 y R5 de `01` para confirmar.
+
+**Retest s2:** fecha 26-12-2026, local 5, terminales 1 a 3. La consulta en test del 27-12-2026 confirmo disponibilidad y prerrequisitos; repetir `pe0_prechecks.sql` inmediatamente antes de cargar. La carga con Form174, la evidencia de pantalla y la limpieza siguen pendientes.
 
 ## Cómo ejecutarlo
 
@@ -91,3 +94,4 @@ Los hallazgos se escriben en `docs/Req-FCDVT-61-ecompay-y-faco/HALLAZGOS_ECOMPAY
   - la sesión `prueba_ecompay_s1/`: CSV validado con `valida_formato_carga_yz.py`, con 3 grupos y 0 problemas; `pe0`, `pe2` y `pe9`, `LEEME.md`, el Excel de evidencia y el generador.
 
   `sql-lint`: 0 errores. Las columnas se verificaron en el clon y, para `VTA_FACOCARGA_YZ_*`, en `FCDVT-14-carga-masiva-yz-faco/02_tablas_carga_yz.sql`. Nada se ejecutó todavía.
+- **27-12-2026:** se agrega `prueba_ecompay_s2/` para 26-12-2026 (local 5, terminales 1 a 3). Consulta de solo lectura en test: disponibilidad, packages, columna, paint y permiso 460 verificados. CSV validado; sin carga ni limpieza en la base.

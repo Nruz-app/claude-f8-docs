@@ -18,6 +18,12 @@ En algunos terminales de Falabella Colombia la Z del día trae el monto ECOMPAY 
 - **Exe:** sin cambios.
 - **Aviso:** la carpeta `docs/specs/FCDVT-61/` que citan las tablas de abajo **no está en disco** (revisado el 14-12-2026 por la tarde; tampoco existe `specs/` en la raíz). Hay que reponerla desde un respaldo o volver a escribir las specs.
 
+## Actualizacion (27-12-2026)
+
+- Se preparo `prueba_ecompay_s2/` para 26-12-2026, local 5, terminales 1 a 3. La fecha es distinta de s1 y permite repetir el control con el mismo exe y los mismos montos.
+- Consulta de solo lectura en test: el local esta vigente; cajas 1-3 vigentes y tipo 0; sin resultados de carga para local/fecha, sin TERMSTATY, sin LIBVTA F8/Y y sin Z cerradas. Especificaciones visibles de los paquetes FCDVT-14 VALID (los bodies no son visibles con UINTRANETTS), columna `REC_ECOMPAY` presente, la pantalla lee ECOMPAY y perfiles 10/11 tienen permiso 460 (`rel_estado = -1`).
+- El CSV pasa `valida_formato_carga_yz.py` (7 filas de datos, 3 grupos, 0 problemas). No se ejecuto Form174 ni los scripts `pe2`/`pe9`; la carga y la evidencia visual quedan pendientes para el usuario. Repetir `pe0_prechecks.sql` antes de cargar.
+
 ## Criterios de aceptación (Jira)
 
 1. **ECOMPAY en el cierre Y:** dado un terminal FACO con ECOMPAY en la Z, cuando se carga la Y desde el POS, la Y muestra el mismo monto ECOMPAY.
@@ -66,6 +72,7 @@ Escrito el 14-12-2026 (paso 2); sin ejecutar.
 | `01_traza_ecompay_y.sql` | 17 consultas de solo lectura: R1 paint FACO y si el exe lee ECOMPAY; R2 y R3 terminal-días con ECOMPAY en la Z contra la suma de las Y; R4 a R6 detalle de un caso (cuadratura, columnas, estado y notas); R7 origen de las Y; R8 quién escribe en las tablas |
 | `02_veredicto_app_o_data.sql` | **¿Aplicación o carga de datos?** V1: si la pantalla lee ECOMPAY y si Form19Y deja grabarlo (`pop_up`). V2: por terminal-día, la suma de las Y, el origen de las Y (`INTERFAZ` / `CARGA_MASIVA` / `MANUAL_F8`) y el veredicto. V3a: resumen. V3b: conclusión (`CARGA_DE_DATA`, `APLICACION`, `OPERATIVO`, `SIN_CASOS`…) |
 | `prueba_ecompay_s1/` | Sesión de prueba en test (11-12-2026, local 5, T1 a T3), cargada con `Form174`. T1: Z e Y con ECOMPAY −1.769.800. T2: la Y sin ECOMPAY (reproduce el ticket). T3: dos Y que suman la Z. Incluye el CSV, `pe0`/`pe2`/`pe9`, el Excel de evidencia por pantalla, `LEEME.md` y el generador |
+| `prueba_ecompay_s2/` | Sesion 2 en test (26-12-2026, local 5, T1 a T3), mismos tres escenarios de ECOMPAY. Prechecks de disponibilidad y prerrequisitos verificados solo lectura el 27-12; incluye `pe0`/`pe2`/`pe9`, CSV validado, Excel y generador. Sin ejecutar la carga |
 
 `01` y `02` son de lectura, así que no hay `00_prechecks`, `INSTALAR` ni `99_rollback`. La sesión graba en test con `Form174`, y `pe9` lo borra. `sql-lint` da 0 errores y 2 avisos esperados.
 
@@ -85,11 +92,14 @@ Sin cambios en HU-16.1.
   1. la sesión `docs/sql/FCDVT-61-ecompay-y-faco/prueba_ecompay_s1/` en test, siguiendo su `LEEME.md`, y completa el Excel de evidencia;
   2. `02_veredicto_app_o_data.sql` y `01_traza_ecompay_y.sql` en test, o en producción si no hay casos;
   3. deja los resultados en `docs/sql/FCDVT-61-ecompay-y-faco/resultados/`.
+- **Retest s2:** ejecutar `prueba_ecompay_s2/LEEME.md`, completar el Excel y guardar resultados despues de correr Form174 y `pe2`; usar `pe9` solo si se decide limpiar la prueba.
 - **Paso 4:** escribir los hallazgos, confirmar la causa (H1 a H4) e identificar el proceso que carga las Y de FACO.
 - **HU-16.2:** elegir el camino en la spec 02.
 - **Aparte, no es de este ticket (resuelto el 15-12-2026):** `docs/Cambios/` no cuadraba por `Módulo1.bas`. El usuario confirmó que ese archivo es el de producción; se movió de `archivos/` a `PROD/` y `cambios check` da OK. Ver el párrafo del 15-12 en `docs/Cambios/README.md`.
 
 ## Historial
+
+- **27-12-2026:** consulta de solo lectura en test para preparar `prueba_ecompay_s2/` (26-12-2026, local 5, terminales 1-3); disponibilidad y prerrequisitos confirmados. Se genero el CSV y Excel, y el validador reporta 0 problemas. No se cargaron ni borraron datos.
 
 - **14-12-2026:**
   - Análisis del Jira, el DF-SCC, el código y el clon.
