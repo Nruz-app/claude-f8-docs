@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#FCDVT-45] [SCCFIN][F8] HU-12 · Llave de pareo depósitos banco vs tienda (Tottus CL)</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://falabella.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://falabella.atlassian.net/browse/FSCC-13183">FSCC-13183</a>)</span>
+                <h3 class="formtitle"><img src="https://falabella.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [FCDVT-45]&nbsp;<a href="https://falabella.atlassian.net/browse/FCDVT-45">[SCCFIN][F8] HU-12 · Llave de pareo depósitos banco vs tienda (Tottus CL)</a>
+            <span class="subText">
+               Creada: 13/oct/26                   &nbsp;Actualizada: 29/dic/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">Refining</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/secure/BrowseProject.jspa?id=12126">Finance Control Ventas - Recaudacion</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                                        <a title="SCCFIN - 	Iniciativas SCC Finanzas"
+                href="https://falabella.atlassian.net/issues/?jql=project%3D12126%20AND%20%22component%22%3D20912%20ORDER%20BY%20priority%20ASC"
+            >SCCFIN</a>                        </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Principal:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Historia
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                id="word_reporter_712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3Ad846a4fa-bf70-4548-bf68-e037bfc6ab76">
+                    Luis Belisario Calderon Nilo
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                id="word_assignee_712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A905c47b9-eb83-41b9-80c2-05770e63d207">
+                    Nicolas Ruz
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-2647531-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Tiempo empleado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Estimación original:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Adjuntos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-202415.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-202619.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-202450.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-202352.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261013-202520.png &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+    
+
+
+            <tr><td bgcolor="#f0f0f0" width="20%" valign="top"><b>Subtareas:</b></td>
+    <td bgcolor="#ffffff" valign="top">
+        <table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            <tr bgcolor="#f0f0f0">
+                <td>
+                    <b>Clave</b><br/>
+                </td>
+                <td>
+                    <b>Resumen</b><br/>
+                </td>
+                <td>
+                    <b>Tipo</b><br/>
+                </td>
+                <td>
+                    <b>Estado</b><br/>
+                </td>
+                <td>
+                    <b>Persona asignada</b><br/>
+                </td>
+            </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-46">FCDVT-46</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-46">HU-12.1 · Parear solo con coincidenci...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-47">FCDVT-47</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-47">HU-12.2 · Parear lo pendiente con has...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-48">FCDVT-48</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-48">HU-12.3 · Ver el resultado del pareo ...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                    </table>
+    </td>
+</tr>
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Story Points:</b></td>
+                <td id="customfield_10032-2647531-value" class="value" bgcolor="#ffffff" width="80%">    5
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-2647531-value" class="value" bgcolor="#ffffff" width="80%">FCDVT Sprint 6</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <h3><a name="Historia"></a>Historia</h3>
+
+<p>Como tesorería central de Tottus Chile, quiero que el pareo automático solo una depósitos que coincidan exactamente, para evitar pareos cruzados que después hay que desparear. La regla para realizar el pareo son : </p>
+
+<ul>
+	<li>Fecha Depósito, Sucursal, monto, tipo (Efectivo, Cheque, etc.) y 4 dígitos del número de depósito identicos.  </li>
+	<li>Sucursal, monto, tipo (Efectivo, Cheque, etc.) y 4 dígitos del número de depósito identicos y fecha depósitos que considere rango de 2 dias hacia atras y hacia adelante de la fecha real.</li>
+</ul>
+
+
+
+
+<h3><a name="Criteriosdeaceptaci%C3%B3n"></a>Criterios de aceptación</h3>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Escenario: pareo por coincidencia exacta
+  Dado un depósito y un recuento de Tottus Chile con misma fecha, sucursal, monto, tipo y últimos 4 dígitos
+  Cuando se procesa el pareo automático
+  Entonces quedan pareados por la llave 1
+
+Escenario: pareo con desfase permitido
+  Dado un par que coincide en todo salvo la fecha, dentro del rango permitido
+  Cuando se procesa el pareo
+  Entonces quedan pareados por la llave 2
+
+Escenario: sin coincidencia exacta
+  Dado un par con distinto tipo (efectivo y cheque) o fuera del rango de fechas
+  Cuando se procesa el pareo
+  Entonces no se parea y queda pendiente para pareo manual
+
+Escenario: resultado por llave
+  Dado el proceso de pareo terminado
+  Cuando se revisa el resultado
+  Entonces se muestra la cantidad pareada por llave</pre>
+</div></div>
+
+<h3><a name="Historiashijas"></a>Historias hijas</h3>
+
+<ul>
+	<li>HU-12.1 · Parear solo con coincidencia exacta (llave 1)</li>
+	<li>HU-12.2 · Parear lo pendiente con hasta 2 días de desfase (llave 2)</li>
+	<li>HU-12.3 · Ver el resultado del pareo por llave</li>
+</ul>
+
+
+<h3><a name="Procesodellegadoinvolucrado"></a>Proceso del legado involucrado</h3>
+
+<p><b>Conciliación bancaria</b>. Se inicia con: Llega el archivo de depósitos del banco. Frecuencia: Diaria. Participan: Tesorería central, banco, F8.</p>
+
+<h3><a name="Pantallasinvolucradas"></a>Pantallas involucradas</h3>
+
+<ul>
+	<li>Pantalla de proceso de pareo (Form85)</li>
+	<li>Pareo Manual (Form83)</li>
+	<li>Despareo Manual (Form86)</li>
+</ul>
+
+
+<h3><a name="Tablasyobjetosdebasededatos"></a>Tablas y objetos de base de datos</h3>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'><b>Tabla u objeto</b></th>
+<th class='confluenceTh'><b>Columnas o detalle</b></th>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>VTA_SFCLDEPBANCO</tt></td>
+<td class='confluenceTd'>dep_dfechapago, dep_csucursal, dep_mmontopagado, dep_formapago</td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>VTA_SFCLRECUENTOTESOR</tt></td>
+<td class='confluenceTd'>vta_dfechadeposito, vta_clocal, vta_monto, vta_ctipopago, vta_cnumdeposito</td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>VTA_SFCLCONCILIACION</tt></td>
+<td class='confluenceTd'>—</td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>Procedimiento pkg_vta_f8lv.proc_pareobancorecauda</tt></td>
+<td class='confluenceTd'>—</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<hr />
+
+<h3><a name="Diagramas%2Cevidenciasycontextot%C3%A9cnico"></a>Diagramas, evidencias y contexto técnico</h3>
+
+<p><b>Cómo se divide la historia padre</b></p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163341" alt="image-20261013-202352.png" height="183" width="682" style="border: 0px solid black" /></span></p>
+
+<hr />
+
+<h4><a name="Evidenciasdelnegocioycapturasdelsistema"></a>Evidencias del negocio y capturas del sistema</h4>
+
+<p>F8 · Pantalla de proceso de pareo (automático).</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163338" alt="image-20261013-202415.png" height="183" width="258" style="border: 0px solid black" /></span></p>
+
+<p>F8 · Pareo Manual: Banco, Recuento, conciliación y pareados.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163340" alt="image-20261013-202450.png" height="183" width="530" style="border: 0px solid black" /></span></p>
+
+<hr />
+
+<h4><a name="DiagramasBPMNdelainiciativa"></a>Diagramas BPMN de la iniciativa</h4>
+
+<p><b>Flujo propuesto</b></p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163342" alt="image-20261013-202520.png" height="183" width="682" style="border: 0px solid black" /></span></p>
+
+<h4><a name="Procesodellegadoinvolucrado"></a>Proceso del legado involucrado</h4>
+
+<p>Proceso: <b>Conciliación bancaria</b></p>
+
+<p>Se inicia con :Llega el archivo de depósitos del banco</p>
+
+<p>Frecuencia :Diaria</p>
+
+<p>Participan : Tesorería central, banco, F8</p>
+
+<p><b>Conciliación bancaria · situación actual en el legado</b></p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2163339" alt="image-20261013-202619.png" height="183" width="682" style="border: 0px solid black" /></span></p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generado a las Tue Dec 29 12:20:14 UTC 2026 por Nicolas Ruz usando JIRA 1001.0.0-SNAPSHOT#100300-rev:e44322fa1a6ab6b451efafd75c8c47a99396b723.
+
+</body>
+</html>

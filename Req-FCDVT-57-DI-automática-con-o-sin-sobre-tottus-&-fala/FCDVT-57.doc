@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#FCDVT-57] [SCCFIN][F8] HU-15 · DI automática con o sin sobre (CROSS CL)</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://falabella.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://falabella.atlassian.net/browse/FSCC-13183">FSCC-13183</a>)</span>
+                <h3 class="formtitle"><img src="https://falabella.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [FCDVT-57]&nbsp;<a href="https://falabella.atlassian.net/browse/FCDVT-57">[SCCFIN][F8] HU-15 · DI automática con o sin sobre (CROSS CL)</a>
+            <span class="subText">
+               Creada: 14/oct/26                   &nbsp;Actualizada: 29/dic/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">Refining</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/secure/BrowseProject.jspa?id=12126">Finance Control Ventas - Recaudacion</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                                        <a title="SCCFIN - 	Iniciativas SCC Finanzas"
+                href="https://falabella.atlassian.net/issues/?jql=project%3D12126%20AND%20%22component%22%3D20912%20ORDER%20BY%20priority%20ASC"
+            >SCCFIN</a>                        </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Principal:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Historia
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                id="word_reporter_712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3Ad846a4fa-bf70-4548-bf68-e037bfc6ab76">
+                    Luis Belisario Calderon Nilo
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                id="word_assignee_712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A905c47b9-eb83-41b9-80c2-05770e63d207">
+                    Nicolas Ruz
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-2648498-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Tiempo empleado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Estimación original:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Adjuntos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-143055.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-143003.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-142954.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-143030.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-143041.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-143019.png &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+    
+
+
+            <tr><td bgcolor="#f0f0f0" width="20%" valign="top"><b>Subtareas:</b></td>
+    <td bgcolor="#ffffff" valign="top">
+        <table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            <tr bgcolor="#f0f0f0">
+                <td>
+                    <b>Clave</b><br/>
+                </td>
+                <td>
+                    <b>Resumen</b><br/>
+                </td>
+                <td>
+                    <b>Tipo</b><br/>
+                </td>
+                <td>
+                    <b>Estado</b><br/>
+                </td>
+                <td>
+                    <b>Persona asignada</b><br/>
+                </td>
+            </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-58">FCDVT-58</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-58">HU-15.1 · Compensar también los termi...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Cancelado
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-59">FCDVT-59</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-59">HU-15.2 · Aplicar el rango −100 a +20...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Cancelado
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-60">FCDVT-60</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-60">HU-15.3 · Ver la DI automática en los...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Cancelado
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                    </table>
+    </td>
+</tr>
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Story Points:</b></td>
+                <td id="customfield_10032-2648498-value" class="value" bgcolor="#ffffff" width="80%">    5
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-2648498-value" class="value" bgcolor="#ffffff" width="80%">FCDVT Sprint 6</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <h2><a name="Descripci%C3%B3n"></a>Descripción</h2>
+
+<p><b>Como</b> tesorería de Tottus Chile y Falabella Chile</p>
+
+<p><b>Quiero</b> que, una vez cargada la Z en F8, las diferencias reales dentro del rango definido se compensen solas como DI (Diferencia No Imputable), tenga o no sobre de retiro el terminal</p>
+
+<p><b>Para</b> dejar de compensar a mano las diferencias de pocos pesos y que el terminal quede en cero, listo para cerrarse</p>
+
+<h2><a name="Contexto%2Fsituaci%C3%B3nactual"></a>Contexto / situación actual</h2>
+
+<p>Hoy una diferencia menor se compensa caja por caja: el usuario abre Compensación de Diferencia de Caja, elige Diferencia No Imputable, ingresa el monto, graba y después cierra el terminal. Es común en cajas stand alone, usadas para cambios y notas de crédito, que quedan con diferencias de 2, 4 u 8 pesos.</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Negocio</th>
+<th class='confluenceTh'>Cuándo se genera la DI hoy</th>
+<th class='confluenceTh'>Qué cambia con esta historia</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile</td>
+<td class='confluenceTd'>A mano</td>
+<td class='confluenceTd'>DI automática después de la carga de la Z</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Falabella Chile</td>
+<td class='confluenceTd'>Automática al cargar el recuento de Prosegur en el mantenedor; a mano en los demás casos</td>
+<td class='confluenceTd'>Se agrega la DI automática después de la carga de la Z. La de Prosegur se mantiene como está</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>El orden del proceso es: <b>carga de la Z → generación de las DI → cierre de los terminales con Diferencia Real 0</b>.</p>
+
+<h2><a name="Alcance"></a>Alcance</h2>
+
+<p><b>Incluye:</b></p>
+
+<ol>
+	<li>Generar las DI en Tottus Chile y Falabella Chile cuando termina la carga de la Z.</li>
+	<li>Compensar las diferencias reales entre −100 y +20.000, faltantes y sobrantes, con el mismo signo.</li>
+	<li>Aplicar la regla a terminales con y sin sobre de retiro.</li>
+	<li>Entregar los terminales que quedan en 0 al cierre automático, en la misma ejecución.</li>
+	<li>Identificar la DI automática en Diferencia No Imputable y en el Informe de Diferencias de Compensaciones.</li>
+</ol>
+
+
+<p><b>No incluye:</b></p>
+
+<ul>
+	<li>Ejecución en un horario fijo: el proceso parte con la carga.</li>
+	<li>Ejecución al ingresar una Z a mano en F8.</li>
+	<li>Cambios a la DI que ya opera con la carga de Prosegur en Falabella Chile.</li>
+	<li>Compensación automática de otros conceptos, como Vendedor/Cajero o Carta Aviso.</li>
+	<li>Cambios a la compensación manual, que sigue disponible.</li>
+</ul>
+
+
+<h2><a name="Historiashijas"></a>Historias hijas</h2>
+
+<p>Cómo se divide la historia padre</p>
+
+<p><em>FCDVT-57_01_Division-en-historias-hijas.png</em></p>
+
+<ul>
+	<li><b>HU-15.1</b> · Generar la DI después de la carga de la Z, con o sin sobre de retiro</li>
+	<li><b>HU-15.2</b> · Aplicar el rango −100 a +20.000 sobre la Diferencia Real</li>
+	<li><b>HU-15.3</b> · Ver la DI automática en los informes y el terminal cerrado</li>
+</ul>
+
+
+<h2><a name="Flujopropuesto"></a>Flujo propuesto</h2>
+
+<p>Flujo propuesto (BPMN)</p>
+
+<p><em>FCDVT-57_02_Flujo-propuesto.png</em></p>
+
+<h2><a name="Origen%2Crelacionesyfiltros"></a>Origen, relaciones y filtros</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Elemento</th>
+<th class='confluenceTh'>Definición</th>
+<th class='confluenceTh'>Estado</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Inicio del proceso</td>
+<td class='confluenceTd'>Fin de la carga de la Z en F8</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Inicio adicional en Falabella Chile</td>
+<td class='confluenceTd'>Carga del recuento de Prosegur en el Mantenedor de Validación (Form130)</td>
+<td class='confluenceTd'>Confirmado, ya opera</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Terminales a evaluar</td>
+<td class='confluenceTd'>Pendientes cuya Z viene en la carga que se está procesando, cualquiera sea su fecha de venta</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Base de cálculo</td>
+<td class='confluenceTd'>Diferencia Real = Diferencia de Caja − Compensación</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Rango Falabella Chile</td>
+<td class='confluenceTd'>−100 a +20.000</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Rango Tottus Chile</td>
+<td class='confluenceTd'>−100 a +20.000</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Límites del rango</td>
+<td class='confluenceTd'>−100 y +20.000 se compensan</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Nivel de evaluación, Falabella Chile</td>
+<td class='confluenceTd'>Local, fecha de venta y terminal</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Nivel de evaluación, Tottus Chile</td>
+<td class='confluenceTd'>Local, fecha de venta, terminal y cierre Y</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Sobres por recontar</td>
+<td class='confluenceTd'>Terminales con sobres de retiro que aún no tienen recuento: no se compensan</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Pantallas</td>
+<td class='confluenceTd'>Cuadratura por caja (Form3 / Form3Y), Compensación de Diferencia de Caja (Form4), Diferencia No Imputable (Form38), Informes de Diferencias de Compensaciones (Form7), Consultas de Cuadratura (Form43), Estado General de Terminales (Form2)</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tablas Tottus Chile</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET, VTA_SFCLCONCEPDIF, VTA_SFCLPARAM, VTA_SFCLTERMSTAT, VTA_SFCLTERMSTATY, VTA_SFCLLIBVTA, VTA_SFCLZZZ, VTA_SFCLPRD</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tablas Falabella Chile</td>
+<td class='confluenceTd'>VTA_MOVDET, VTA_CONCEPDIF, VTA_PARAM, VTA_TERMSTAT, VTA_LIBVTA, VTA_ZZZ, VTA_PRD, VTA_SOBREPRD, VTA_ENVIOCONTAB</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Querypropuesta%28porvalidar%29"></a>Query propuesta (por validar)</h2>
+
+<div class="code panel" style="border-width: 1px;"><div class="codeContent panelContent">
+<pre class="code-sql"><span class="code-comment">-- Falabella Chile: terminales Pendientes con Z cargada, sin sobres por recontar
+</span><span class="code-comment">-- y con Diferencia <span class="code-keyword">Real</span> dentro del rango
+</span><span class="code-keyword">SELECT</span> x.vta_local, x.vta_terminal, x.vta_fecha_venta, x.diferencia_real
+  <span class="code-keyword">FROM</span> (<span class="code-keyword">SELECT</span> z.vta_local, z.vta_terminal, z.vta_fecha_venta,
+               FUN_F8_COMPENSACION_DI_DR(z.vta_fecha_venta, z.vta_local,
+                                         z.vta_terminal, <span class="code-keyword">NULL</span>, 0, 0) <span class="code-keyword">AS</span> diferencia_real
+          <span class="code-keyword">FROM</span> (<span class="code-keyword">SELECT</span> <span class="code-keyword">DISTINCT</span> l.vta_local, l.vta_terminal, l.vta_fecha_venta
+                  <span class="code-keyword">FROM</span> vta_libvta l
+                  <span class="code-keyword">JOIN</span> vta_zzz r <span class="code-keyword">ON</span> r.rec_techkey = l.vta_techkey
+                 <span class="code-keyword">WHERE</span> l.vta_tiporeg = <span class="code-quote">'F8'</span>
+                   <span class="code-keyword">AND</span> l.vta_estado  = <span class="code-quote">'<span class="code-keyword">A</span>'</span>
+                   <span class="code-keyword">AND</span> l.vta_fecha_venta = :fecha_venta_de_la_carga) z
+          <span class="code-keyword">LEFT</span> <span class="code-keyword">JOIN</span> vta_termstat t
+                 <span class="code-keyword">ON</span> t.ter_local    = z.vta_local
+                <span class="code-keyword">AND</span> t.ter_terminal = z.vta_terminal
+                <span class="code-keyword">AND</span> t.ter_fecha    = z.vta_fecha_venta
+         <span class="code-keyword">WHERE</span> NVL(t.ter_estado, 0) &lt;&gt; 1              <span class="code-comment">-- 1 = Cerrado
+</span>           <span class="code-keyword">AND</span> <span class="code-keyword">NOT</span> <span class="code-keyword">EXISTS</span> (<span class="code-keyword">SELECT</span> 1                   <span class="code-comment">-- sobres sin recuento
+</span>                             <span class="code-keyword">FROM</span> vta_sobreprd s
+                            <span class="code-keyword">WHERE</span> s.sob_local       = z.vta_local
+                              <span class="code-keyword">AND</span> s.sob_terminal    = z.vta_terminal
+                              <span class="code-keyword">AND</span> s.sob_fecha_venta = z.vta_fecha_venta
+                              <span class="code-keyword">AND</span> <span class="code-keyword">NOT</span> <span class="code-keyword">EXISTS</span> (<span class="code-keyword">SELECT</span> 1
+                                                <span class="code-keyword">FROM</span> vta_prd p
+                                               <span class="code-keyword">WHERE</span> p.prv_sobre = s.prv_sobre))) x
+ <span class="code-keyword">WHERE</span> x.diferencia_real <span class="code-keyword">BETWEEN</span> :minimo <span class="code-keyword">AND</span> :maximo  <span class="code-comment">-- -100 y 20000
+</span>   <span class="code-keyword">AND</span> x.diferencia_real &lt;&gt; 0;
+
+<span class="code-comment">-- Por cada fila: registrar en VTA_MOVDET un movimiento con
+</span><span class="code-comment">-- mov_tipomov = <span class="code-quote">'DI'</span> y mov_monto = diferencia_real.
+</span>
+<span class="code-comment">-- Tottus Chile: misma lógica sobre las tablas VTA_SFCL, agregando el número
+</span><span class="code-comment">-- de cierre (mov_cierrey). Requiere su propio <span class="code-keyword">c</span>álculo de Diferencia <span class="code-keyword">Real</span>:
+</span><span class="code-comment">-- la función existente lee solo las tablas de Falabella Chile.</span>
+</pre>
+</div></div>
+
+<h2><a name="Reglasdenegocio"></a>Reglas de negocio</h2>
+
+<p><b>RN01. Inicio con la Z.</b> El proceso corre al terminar la carga de la Z en F8, en Tottus Chile y Falabella Chile.</p>
+
+<p><b>RN02. Solo terminales con Z.</b> Un terminal cuya Z no se ha cargado no se compensa.</p>
+
+<p><b>RN03. Base Diferencia Real.</b> La DI se calcula sobre la Diferencia Real, es decir, después de descontar las compensaciones que ya tenga el terminal.</p>
+
+<p><b>RN04. Rango.</b> Se compensan las diferencias reales desde −100 hasta +20.000, incluidos ambos límites. El rango se configura por negocio.</p>
+
+<p><b>RN05. Mismo signo y monto.</b> La DI se registra por el monto exacto de la Diferencia Real y con su mismo signo, de modo que el terminal queda en 0.</p>
+
+<p><b>RN06. Con o sin sobre.</b> La regla se aplica tenga o no sobre de retiro el terminal.</p>
+
+<p><b>RN07. Sobres por recontar.</b> Si el terminal tiene sobres de retiro sin recuento, no se compensa hasta que se carga su recaudación.</p>
+
+<p><b>RN08. Fuera de rango.</b> Si la Diferencia Real está fuera del rango, no se crea la DI y el terminal sigue Pendiente para gestión de la tienda.</p>
+
+<p><b>RN09. Cierres Y de Tottus Chile.</b> El rango se evalúa en cada cierre Y y la DI se registra en ese cierre. La Z refleja la suma de sus cierres Y y no recibe una DI adicional.</p>
+
+<p><b>RN10. Identificación.</b> La DI automática queda con usuario de proceso y glosa «Compensación automática DI», para distinguirla de la manual.</p>
+
+<p><b>RN11. Prosegur en Falabella Chile.</b> La DI que hoy se genera al cargar el recuento de Prosegur sigue funcionando igual.</p>
+
+<h2><a name="Mapeodecampos"></a>Mapeo de campos</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Dato</th>
+<th class='confluenceTh'>Origen</th>
+<th class='confluenceTh'>Transformación</th>
+<th class='confluenceTh'>Campo destino Falabella Chile</th>
+<th class='confluenceTh'>Campo destino Tottus Chile</th>
+<th class='confluenceTh'>Estado</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Concepto</td>
+<td class='confluenceTd'>Valor fijo</td>
+<td class='confluenceTd'>«DI»</td>
+<td class='confluenceTd'>VTA_MOVDET.mov_tipomov</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET.mov_tipomov</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Monto</td>
+<td class='confluenceTd'>Diferencia Real</td>
+<td class='confluenceTd'>Mismo monto y signo</td>
+<td class='confluenceTd'>VTA_MOVDET.mov_monto</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET.mov_monto</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Fecha</td>
+<td class='confluenceTd'>Fecha de venta de la Z</td>
+<td class='confluenceTd'>Sin transformación</td>
+<td class='confluenceTd'>VTA_MOVDET.mov_fecha</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET.mov_fecha</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Local y terminal</td>
+<td class='confluenceTd'>Z cargada</td>
+<td class='confluenceTd'>Sin transformación</td>
+<td class='confluenceTd'>VTA_MOVDET.mov_local, mov_terminal</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET.mov_local, mov_terminal</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Cierre Y</td>
+<td class='confluenceTd'>Cierre evaluado</td>
+<td class='confluenceTd'>Sin transformación</td>
+<td class='confluenceTd'>No aplica</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET.mov_cierrey</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Registrado por</td>
+<td class='confluenceTd'>Usuario de proceso</td>
+<td class='confluenceTd'>Valor fijo por negocio</td>
+<td class='confluenceTd'>VTA_MOVDET.mov_hechopor</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET.mov_hechopor</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Glosa</td>
+<td class='confluenceTd'>Valor fijo</td>
+<td class='confluenceTd'>«Compensación automática DI»</td>
+<td class='confluenceTd'>VTA_MOVDET.mov_nombre</td>
+<td class='confluenceTd'>VTA_SFCLMOVDET.mov_nombre</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Rango</td>
+<td class='confluenceTd'>Parámetro por negocio</td>
+<td class='confluenceTd'>Mínimo −100, máximo 20000</td>
+<td class='confluenceTd'>VTA_PARAM</td>
+<td class='confluenceTd'>VTA_SFCLPARAM</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Estructuraresultante"></a>Estructura resultante</h2>
+
+<p>Ejemplo con ventas del 26-07-2026, según Consultas de Cuadratura:</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Negocio y local</th>
+<th class='confluenceTh'>Terminal</th>
+<th class='confluenceTh'>Cierre</th>
+<th class='confluenceTh'>Diferencia Real antes</th>
+<th class='confluenceTh'>DI automática</th>
+<th class='confluenceTh'>Diferencia Real después</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Falabella Chile, 8500</td>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Z</td>
+<td class='confluenceTd'>−8</td>
+<td class='confluenceTd'>−8</td>
+<td class='confluenceTd'>0</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile, 504</td>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>410</td>
+<td class='confluenceTd'>410</td>
+<td class='confluenceTd'>0</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile, 504</td>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Y2</td>
+<td class='confluenceTd'>−100</td>
+<td class='confluenceTd'>−100</td>
+<td class='confluenceTd'>0</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile, 504</td>
+<td class='confluenceTd'>5</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>110</td>
+<td class='confluenceTd'>110</td>
+<td class='confluenceTd'>0</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile, 504</td>
+<td class='confluenceTd'>6</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>3.540</td>
+<td class='confluenceTd'>3.540</td>
+<td class='confluenceTd'>0</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile, 504</td>
+<td class='confluenceTd'>6</td>
+<td class='confluenceTd'>Y2</td>
+<td class='confluenceTd'>−1.810</td>
+<td class='confluenceTd'>No se crea</td>
+<td class='confluenceTd'>−1.810</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile, 504</td>
+<td class='confluenceTd'>8</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>−3.600</td>
+<td class='confluenceTd'>No se crea</td>
+<td class='confluenceTd'>−3.600</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Criteriosdeaceptaci%C3%B3n"></a>Criterios de aceptación</h2>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Escenario 1: DI después de la carga de la Z en Tottus Chile
+  Dado el cierre Y1 del terminal 2 del local 504 de Tottus Chile en estado Pendiente con Diferencia Real 410
+  Cuando termina la carga de la Z
+  Entonces el proceso deberá registrar una DI de 410 y la Diferencia Real deberá quedar en 0
+
+Escenario 2: DI después de la carga de la Z en Falabella Chile, sin sobre
+  Dado el terminal 2 del local 8500 de Falabella Chile, sin sobre de retiro y con Diferencia Real −8
+  Cuando termina la carga de la Z
+  Entonces el proceso deberá registrar una DI de −8 sin esperar la carga de Prosegur
+
+Escenario 3: sobrante dentro del rango
+  Dado un terminal sin sobre de retiro con Diferencia Real +50
+  Cuando termina la carga de la Z
+  Entonces el proceso deberá registrar una DI de +50 y la Diferencia Real deberá quedar en 0
+
+Escenario 4: límites del rango
+  Dado un terminal con Diferencia Real −100 y otro con Diferencia Real +20.000
+  Cuando termina la carga de la Z
+  Entonces el proceso deberá compensar ambos
+
+Escenario 5: fuera del rango
+  Dado un terminal con Diferencia Real −101 y otro con Diferencia Real +20.001
+  Cuando termina la carga de la Z
+  Entonces el proceso no deberá crear DI y ambos terminales deberán seguir Pendientes
+
+Escenario 6: compensación manual previa
+  Dado un terminal con Diferencia de Caja −5.008 y una compensación previa de −5.000
+  Cuando termina la carga de la Z
+  Entonces el proceso deberá registrar una DI de −8, correspondiente a la Diferencia Real
+
+Escenario 7: sobres por recontar
+  Dado un terminal de Falabella Chile con un sobre de retiro sin recuento y Diferencia Real −80
+  Cuando termina la carga de la Z
+  Entonces el proceso no deberá crear DI y el terminal deberá seguir Pendiente hasta la carga del recuento
+
+Escenario 8: carga de Prosegur en Falabella Chile
+  Dado un terminal de Falabella Chile con sobre de retiro y Diferencia Real dentro del rango
+  Cuando se carga el recuento de Prosegur en el mantenedor
+  Entonces el proceso deberá generar la DI y cerrar el terminal, como ocurre actualmente
+
+Escenario 9: terminal sin Z
+  Dado un terminal cuya Z no viene en la carga
+  Cuando corre el proceso
+  Entonces no deberá crearse DI para ese terminal
+
+Escenario 10: cierres Y en Tottus Chile
+  Dado el terminal 6 de Tottus Chile con Diferencia Real 3.540 en el cierre Y1 y −1.810 en el cierre Y2
+  Cuando termina la carga de la Z
+  Entonces el proceso deberá crear la DI solo en el cierre Y1 y no deberá crear otra DI en la Z
+
+Escenario 11: Z corregida después de la DI
+  Dado un terminal con una DI automática de −8 y una Z corregida que deja su Diferencia Real en +3
+  Cuando termina la carga de la Z corregida
+  Entonces el proceso deberá registrar una DI de +3 y conservar la DI anterior
+
+Escenario 12: DI automática en el informe
+  Dado una DI automática de −8
+  Cuando se consulta el Informe de Diferencias de Compensaciones por el concepto Diferencia no Imputable
+  Entonces la DI deberá aparecer identificada como automática
+
+Escenario 13: cierre del terminal
+  Dado un terminal que queda con Diferencia Real 0 por la DI y sin conceptos por regularizar
+  Cuando corre el cierre automático de la misma ejecución
+  Entonces el terminal deberá quedar Cerrado y aparecer en verde en Estado General de Terminales
+</pre>
+</div></div>
+
+<h2><a name="Consideracionest%C3%A9cnicas"></a>Consideraciones técnicas</h2>
+
+<ul>
+	<li>Invocar el proceso al final de la interfaz de carga de la Z, solo si la carga terminó bien, y antes del cierre de terminales.</li>
+	<li>En Falabella Chile, la carga del Mantenedor de Validación ya invoca PKG_F8_COMPENSACION_DI.CIERRE_TERMINAL_DI. Evaluar su reutilización para la carga de la Z y validar con pruebas de regresión que la carga de Prosegur sigue operando igual.</li>
+	<li>La función FUN_F8_COMPENSACION_DI_DR lee solo tablas de Falabella Chile. Tottus Chile necesita su equivalente sobre las tablas VTA_SFCL y por cierre Y.</li>
+	<li>FUN_F8_COMPENSACION_DI_DR devuelve 1 cuando ocurre un error. Ese valor cae dentro del rango, por lo que se debe distinguir el error de una diferencia real de 1 para no crear una DI equivocada.</li>
+	<li>El cálculo de Diferencia Real debe dar el mismo valor que Cuadratura por caja (Form3 / Form3Y).</li>
+	<li>Guardar el mínimo y el máximo del rango como parámetros por negocio, junto con un indicador para activar o desactivar el proceso.</li>
+	<li>Trabajar una transacción por terminal o cierre Y: un error en uno no debe detener ni revertir los demás, ni la carga de la Z.</li>
+	<li>La DI automática sigue el mismo envío contable que una DI manual.</li>
+</ul>
+
+
+<h2><a name="Procesoactualenellegado"></a>Proceso actual en el legado</h2>
+
+<p><b>Compensación de diferencias de caja.</b> Se inicia cuando un terminal tiene Diferencia Real distinta de 0. Es diario. Participan la tesorería, la jefatura que autoriza y F8.</p>
+
+<p>Situación actual en el legado (BPMN)</p>
+
+<p><em>FCDVT-57_03_Situacion-actual-compensacion.png</em></p>
+
+<h2><a name="Evidenciasdelnegocio"></a>Evidencias del negocio</h2>
+
+<p>F8 · Cuadratura por caja, Falabella Chile: Diferencia Real −8 en estado Pendiente.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758227" alt="image-20261219-142954.png" width="564" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-57_04_F8-Cuadratura-por-caja_Falabella-DR-menos-8.png</em></p>
+
+<p>F8 · Compensación de Diferencia de Caja, Diferencia No Imputable: ingreso manual del monto.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758226" alt="image-20261219-143003.png" width="469" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-57_05_F8-Compensacion_Diferencia-No-Imputable.png</em></p>
+
+<p>F8 · Informes de Diferencias de Compensaciones, concepto Diferencia no Imputable.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758230" alt="image-20261219-143019.png" width="383" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-57_06_F8-Informe-de-Diferencias-de-Compensaciones.png</em></p>
+
+<p>F8 · Consultas de Cuadratura, Falabella Chile: el terminal con −8 sigue Pendiente.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758228" alt="image-20261219-143030.png" width="534" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-57_07_F8-Consultas-de-Cuadratura_Falabella-DR-menos-8-Pendiente.png</em></p>
+
+<p>F8 · Estado General de Terminales, Falabella Chile.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758229" alt="image-20261219-143041.png" width="445" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-57_08_F8-Estado-General-de-Terminales_Falabella.png</em></p>
+
+<p>F8 · Consultas de Cuadratura, Tottus Chile: diferencias menores en terminales y cierres Y.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758225" alt="image-20261219-143055.png" width="536" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-57_09_F8-Consultas-de-Cuadratura_Tottus-diferencias-menores.png</em></p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generado a las Tue Dec 29 12:26:43 UTC 2026 por Nicolas Ruz usando JIRA 1001.0.0-SNAPSHOT#100300-rev:e44322fa1a6ab6b451efafd75c8c47a99396b723.
+
+</body>
+</html>

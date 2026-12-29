@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#FCDVT-49] [SCCFIN][F8] HU-13 · Cierre automático de terminales con DR 0 (CROSS CL)</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://falabella.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://falabella.atlassian.net/browse/FSCC-13183">FSCC-13183</a>)</span>
+                <h3 class="formtitle"><img src="https://falabella.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [FCDVT-49]&nbsp;<a href="https://falabella.atlassian.net/browse/FCDVT-49">[SCCFIN][F8] HU-13 · Cierre automático de terminales con DR 0 (CROSS CL)</a>
+            <span class="subText">
+               Creada: 14/oct/26                   &nbsp;Actualizada: 29/dic/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">Refining</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/secure/BrowseProject.jspa?id=12126">Finance Control Ventas - Recaudacion</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                                        <a title="SCCFIN - 	Iniciativas SCC Finanzas"
+                href="https://falabella.atlassian.net/issues/?jql=project%3D12126%20AND%20%22component%22%3D20912%20ORDER%20BY%20priority%20ASC"
+            >SCCFIN</a>                        </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Principal:</b></td>
+        <td width="80%"><a href="https://falabella.atlassian.net/browse/FSCC-13183">[SCCFIN] Mejoras Legado F8 y Control de Ventas</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Historia
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                id="word_reporter_712020:d846a4fa-bf70-4548-bf68-e037bfc6ab76"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3Ad846a4fa-bf70-4548-bf68-e037bfc6ab76">
+                    Luis Belisario Calderon Nilo
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                id="word_assignee_712020:905c47b9-eb83-41b9-80c2-05770e63d207"
+                href="https://falabella.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A905c47b9-eb83-41b9-80c2-05770e63d207">
+                    Nicolas Ruz
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-2648482-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Tiempo empleado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Σ Estimación original:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+                    </td>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap>
+                            Desconocido
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Adjuntos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-142536.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-142600.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-142716.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://falabella.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20261219-142656.png &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+    
+
+
+            <tr><td bgcolor="#f0f0f0" width="20%" valign="top"><b>Subtareas:</b></td>
+    <td bgcolor="#ffffff" valign="top">
+        <table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            <tr bgcolor="#f0f0f0">
+                <td>
+                    <b>Clave</b><br/>
+                </td>
+                <td>
+                    <b>Resumen</b><br/>
+                </td>
+                <td>
+                    <b>Tipo</b><br/>
+                </td>
+                <td>
+                    <b>Estado</b><br/>
+                </td>
+                <td>
+                    <b>Persona asignada</b><br/>
+                </td>
+            </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-50">FCDVT-50</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-50">HU-13.1 · Ubicar la interfaz de carga...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-51">FCDVT-51</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-51">HU-13.2 · Cerrar automáticamente los ...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-52">FCDVT-52</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-52">HU-13.3 · Reabrir un terminal cerrado...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-53">FCDVT-53</a>
+                    </td>
+                    <td valign="top" width="25%">
+                        <a href="https://falabella.atlassian.net/browse/FCDVT-53">HU-13.4 · Ver los terminales cerrados...</a>
+                    </td>
+                    <td>
+                        Subtarea
+                    </td>
+                    <td>
+                        Tareas por hacer
+                    </td>
+                    <td>
+                                                     &nbsp;
+                                            </td>
+                </tr>
+                    </table>
+    </td>
+</tr>
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Story Points:</b></td>
+                <td id="customfield_10032-2648482-value" class="value" bgcolor="#ffffff" width="80%">    5
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-2648482-value" class="value" bgcolor="#ffffff" width="80%">FCDVT Sprint 6</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <h2><a name="Descripci%C3%B3n"></a>Descripción</h2>
+
+<p><b>Como</b> tesorería de Tottus Chile y Falabella Chile</p>
+
+<p><b>Quiero</b> que, una vez cargada la Z en F8 y generadas las DI (Diferencias No Imputables), los terminales con Diferencia Real 0 se cierren solos</p>
+
+<p><b>Para</b> agilizar el cierre de cajas y dejar de cerrar a mano los terminales que ya están cuadrados</p>
+
+<h2><a name="Contexto%2Fsituaci%C3%B3nactual"></a>Contexto / situación actual</h2>
+
+<p>Hoy un terminal con Diferencia Real 0 sigue Pendiente hasta que alguien presiona «Cerrar Terminal» en Cuadratura por caja o en Consultas de Cuadratura. Mientras no se cierra, el día aparece en rojo en Estado General de Terminales.</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Negocio</th>
+<th class='confluenceTh'>Cuándo se cierran los terminales hoy</th>
+<th class='confluenceTh'>Qué cambia con esta historia</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile</td>
+<td class='confluenceTd'>A mano</td>
+<td class='confluenceTd'>Cierre automático después de la carga de la Z</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Falabella Chile</td>
+<td class='confluenceTd'>Automático al cargar el recuento de Prosegur en el mantenedor; a mano en los demás casos</td>
+<td class='confluenceTd'>Se agrega el cierre automático después de la carga de la Z. El de Prosegur se mantiene como está</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>El orden del proceso es: <b>carga de la Z → generación de las DI → cierre de los terminales con Diferencia Real 0</b>.</p>
+
+<h2><a name="Alcance"></a>Alcance</h2>
+
+<p><b>Incluye:</b></p>
+
+<ol>
+	<li>Ejecutar el cierre automático en Tottus Chile y Falabella Chile cuando termina la carga de la Z y la generación de las DI.</li>
+	<li>Cerrar los terminales con Diferencia Real 0 que pasan las validaciones de «Cerrar Terminal».</li>
+	<li>Dejar Pendientes, con el motivo, los terminales que no se pueden cerrar.</li>
+	<li>Reabrir y volver a evaluar un terminal cerrado cuando una carga posterior cambia su Z o su recaudación.</li>
+	<li>Registrar el resultado de cada ejecución y mostrar los terminales cerrados en Estado General de Terminales.</li>
+</ol>
+
+
+<p><b>No incluye:</b></p>
+
+<ul>
+	<li>Ejecución en un horario fijo: el proceso parte con la carga.</li>
+	<li>Ejecución al ingresar una Z a mano en F8.</li>
+	<li>Cambios al cierre que ya opera con la carga de Prosegur en Falabella Chile.</li>
+	<li>Cambios a las validaciones de «Cerrar Terminal» ni al cierre manual, que sigue disponible.</li>
+</ul>
+
+
+<h2><a name="Historiashijas"></a>Historias hijas</h2>
+
+<p>Cómo se divide la historia padre</p>
+
+<p><em>FCDVT-49_01_Division-en-historias-hijas.png</em></p>
+
+<ul>
+	<li><b>HU-13.1</b> · Ubicar la interfaz de carga nocturna y el punto de invocación (investigación)</li>
+	<li><b>HU-13.2</b> · Cerrar automáticamente los terminales con Diferencia Real 0</li>
+	<li><b>HU-13.3</b> · Reabrir un terminal cerrado cuando llega una carga posterior</li>
+	<li><b>HU-13.4</b> · Ver los terminales cerrados por el proceso</li>
+</ul>
+
+
+<h2><a name="Flujopropuesto"></a>Flujo propuesto</h2>
+
+<p>Flujo propuesto (BPMN)</p>
+
+<p><em>FCDVT-49_02_Flujo-propuesto.png</em></p>
+
+<h2><a name="Origen%2Crelacionesyfiltros"></a>Origen, relaciones y filtros</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Elemento</th>
+<th class='confluenceTh'>Definición</th>
+<th class='confluenceTh'>Estado</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Inicio del proceso</td>
+<td class='confluenceTd'>Fin de la carga de la Z en F8 y de la generación de las DI</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Inicio adicional en Falabella Chile</td>
+<td class='confluenceTd'>Carga del recuento de Prosegur en el Mantenedor de Validación (Form130)</td>
+<td class='confluenceTd'>Confirmado, ya opera</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Terminales a evaluar</td>
+<td class='confluenceTd'>Pendientes cuya Z viene en la carga que se está procesando, cualquiera sea su fecha de venta</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Nivel de evaluación, Falabella Chile</td>
+<td class='confluenceTd'>Local, fecha de venta y terminal</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Nivel de evaluación, Tottus Chile</td>
+<td class='confluenceTd'>Local, fecha de venta, terminal y cierre (Y y Z)</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Diferencia Real</td>
+<td class='confluenceTd'>Diferencia de Caja − Compensación, igual a la que muestra Cuadratura por caja</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Sobres por recontar</td>
+<td class='confluenceTd'>Terminales con sobres de retiro que aún no tienen recuento: no se cierran</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Pantallas</td>
+<td class='confluenceTd'>Cuadratura por caja (Form3 / Form3Y), Consultas de Cuadratura (Form43), Estado General de Terminales (Form2)</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tablas Tottus Chile</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT, VTA_SFCLTERMSTATY, VTA_SFCLESTATUS, VTA_SFCLLIBVTA, VTA_SFCLZZZ, VTA_SFCLPRD, VTA_SFCLMOVDET</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tablas Falabella Chile</td>
+<td class='confluenceTd'>VTA_TERMSTAT, VTA_ESTATUS, VTA_LIBVTA, VTA_ZZZ, VTA_PRD, VTA_MOVDET</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Querypropuesta%28porvalidar%29"></a>Query propuesta (por validar)</h2>
+
+<div class="code panel" style="border-width: 1px;"><div class="codeContent panelContent">
+<pre class="code-sql"><span class="code-comment">-- Falabella Chile: terminales Pendientes con Z cargada y Diferencia <span class="code-keyword">Real</span> 0
+</span><span class="code-keyword">SELECT</span> z.vta_local, z.vta_terminal, z.vta_fecha_venta
+  <span class="code-keyword">FROM</span> (<span class="code-keyword">SELECT</span> <span class="code-keyword">DISTINCT</span> l.vta_local, l.vta_terminal, l.vta_fecha_venta
+          <span class="code-keyword">FROM</span> vta_libvta l
+          <span class="code-keyword">JOIN</span> vta_zzz r <span class="code-keyword">ON</span> r.rec_techkey = l.vta_techkey
+         <span class="code-keyword">WHERE</span> l.vta_tiporeg = <span class="code-quote">'F8'</span>
+           <span class="code-keyword">AND</span> l.vta_estado  = <span class="code-quote">'<span class="code-keyword">A</span>'</span>
+           <span class="code-keyword">AND</span> l.vta_fecha_venta = :fecha_venta_de_la_carga) z
+  <span class="code-keyword">LEFT</span> <span class="code-keyword">JOIN</span> vta_termstat t
+         <span class="code-keyword">ON</span> t.ter_local    = z.vta_local
+        <span class="code-keyword">AND</span> t.ter_terminal = z.vta_terminal
+        <span class="code-keyword">AND</span> t.ter_fecha    = z.vta_fecha_venta
+ <span class="code-keyword">WHERE</span> NVL(t.ter_estado, 0) &lt;&gt; 1                      <span class="code-comment">-- 1 = Cerrado
+</span>   <span class="code-keyword">AND</span> FUN_F8_COMPENSACION_DI_DR(z.vta_fecha_venta, z.vta_local,
+                                 z.vta_terminal, <span class="code-keyword">NULL</span>, 0, 0) = 0;
+
+<span class="code-comment">-- Tottus Chile: misma lógica sobre VTA_SFCLLIBVTA, VTA_SFCLZZZ,
+</span><span class="code-comment">-- VTA_SFCLTERMSTAT y VTA_SFCLTERMSTATY, agregando el número de cierre (ter_cierrey).
+</span><span class="code-comment">-- Requiere su propio <span class="code-keyword">c</span>álculo de Diferencia <span class="code-keyword">Real</span>: la función existente
+</span><span class="code-comment">-- lee solo las tablas de Falabella Chile.</span>
+</pre>
+</div></div>
+
+<h2><a name="Reglasdenegocio"></a>Reglas de negocio</h2>
+
+<p><b>RN01. Orden del proceso.</b> Primero termina la carga de la Z, después se generan las DI y al final se cierran los terminales.</p>
+
+<p><b>RN02. Solo terminales con Z.</b> Un terminal cuya Z no se ha cargado no se evalúa y sigue Pendiente.</p>
+
+<p><b>RN03. Diferencia Real 0.</b> Solo se cierran los terminales con Diferencia Real igual a 0.</p>
+
+<p><b>RN04. Mismas validaciones del cierre manual.</b> Se aplican las validaciones de «Cerrar Terminal»: conceptos sin regularizar, tarjetas, monto por compensar, cierres Y, Z cuadrada y dólares.</p>
+
+<p><b>RN05. Sobres por recontar.</b> Un terminal con sobres de retiro sin recuento sigue Pendiente hasta que se carga su recaudación.</p>
+
+<p><b>RN06. Cierres Y de Tottus Chile.</b> Cada cierre Y se evalúa por separado. La Z del terminal se cierra cuando todos sus cierres Y están cerrados y su Diferencia Real es 0.</p>
+
+<p><b>RN07. Identificación.</b> El terminal cerrado por el proceso queda con un usuario de proceso, distinto de los usuarios de las personas.</p>
+
+<p><b>RN08. Motivo.</b> Si el terminal no se puede cerrar, sigue Pendiente y se registra el motivo.</p>
+
+<p><b>RN09. Reapertura.</b> Si una carga posterior cambia la Z o la recaudación de un terminal cerrado, la carga lo reabre y el proceso lo vuelve a evaluar.</p>
+
+<p><b>RN10. Prosegur en Falabella Chile.</b> El cierre que hoy ocurre al cargar el recuento de Prosegur sigue funcionando igual.</p>
+
+<h2><a name="Mapeodecampos"></a>Mapeo de campos</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Dato</th>
+<th class='confluenceTh'>Origen</th>
+<th class='confluenceTh'>Transformación</th>
+<th class='confluenceTh'>Campo destino Falabella Chile</th>
+<th class='confluenceTh'>Campo destino Tottus Chile</th>
+<th class='confluenceTh'>Estado</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Estado</td>
+<td class='confluenceTd'>Resultado del proceso</td>
+<td class='confluenceTd'>1 = Cerrado</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_estado</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT / TERMSTATY.ter_estado</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Cerrado por</td>
+<td class='confluenceTd'>Usuario de proceso</td>
+<td class='confluenceTd'>Valor fijo por negocio</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_cerradopor</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT / TERMSTATY.ter_cerradopor</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Fecha de cierre</td>
+<td class='confluenceTd'>Fecha y hora del servidor</td>
+<td class='confluenceTd'>Sin transformación</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_fechacierre</td>
+<td class='confluenceTd'>Registro de ejecución (las tablas de estado no tienen esta columna)</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Motivo de Pendiente</td>
+<td class='confluenceTd'>Validación que no se cumplió</td>
+<td class='confluenceTd'>Texto del motivo</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_notas</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT / TERMSTATY.ter_notas</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Cierre Y</td>
+<td class='confluenceTd'>Número de cierre</td>
+<td class='confluenceTd'>Sin transformación</td>
+<td class='confluenceTd'>No aplica</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTATY.ter_cierrey</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Estructuraresultante"></a>Estructura resultante</h2>
+
+<p>Ejemplo con el local 504 de Tottus Chile, venta del 26-07-2026, según Consultas de Cuadratura. La columna «Después» supone que las DI ya se generaron con el rango −100 a +20.000.</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Terminal</th>
+<th class='confluenceTh'>Cierre</th>
+<th class='confluenceTh'>Diferencia Real antes</th>
+<th class='confluenceTh'>Diferencia Real después de las DI</th>
+<th class='confluenceTh'>Estado final</th>
+</tr>
+<tr>
+<td class='confluenceTd'>4</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>410</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Y2</td>
+<td class='confluenceTd'>−100</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>6</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>3.540</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>6</td>
+<td class='confluenceTd'>Y2</td>
+<td class='confluenceTd'>−1.810</td>
+<td class='confluenceTd'>−1.810</td>
+<td class='confluenceTd'>Pendiente: Diferencia Real distinta de 0</td>
+</tr>
+<tr>
+<td class='confluenceTd'>8</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>−3.600</td>
+<td class='confluenceTd'>−3.600</td>
+<td class='confluenceTd'>Pendiente: Diferencia Real distinta de 0</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Registro de cada ejecución: negocio, fecha y hora, carga que la originó, terminales evaluados, terminales cerrados, terminales Pendientes con su motivo y errores.</p>
+
+<h2><a name="Criteriosdeaceptaci%C3%B3n"></a>Criterios de aceptación</h2>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Escenario 1: cierre después de la carga de la Z en Tottus Chile
+  Dado el terminal 4 del local 504 de Tottus Chile con su Z cargada, Diferencia Real 0 y sin conceptos por regularizar
+  Cuando termina la generación de las DI
+  Entonces el terminal deberá quedar Cerrado con usuario de proceso
+
+Escenario 2: cierre después de la carga de la Z en Falabella Chile
+  Dado un terminal de Falabella Chile con su Z cargada, Diferencia Real 0, sin sobres por recontar y sin conceptos por regularizar
+  Cuando termina la generación de las DI
+  Entonces el terminal deberá quedar Cerrado con usuario de proceso y fecha de cierre
+
+Escenario 3: terminal que llega a 0 por la DI
+  Dado un terminal con Diferencia Real −8 antes del proceso
+  Cuando se registra una DI de −8 y corre el cierre
+  Entonces el terminal deberá quedar con Diferencia Real 0 y Cerrado en la misma ejecución
+
+Escenario 4: Diferencia Real distinta de 0
+  Dado un terminal con Diferencia Real −3.600 después de la generación de las DI
+  Cuando corre el cierre
+  Entonces el terminal deberá seguir Pendiente
+
+Escenario 5: concepto por regularizar
+  Dado un terminal con Diferencia Real 0 y un concepto por regularizar
+  Cuando corre el cierre
+  Entonces el terminal deberá seguir Pendiente con el motivo registrado
+
+Escenario 6: terminal sin Z
+  Dado un terminal cuya Z no viene en la carga
+  Cuando corre el cierre
+  Entonces el proceso no deberá evaluarlo y deberá seguir Pendiente
+
+Escenario 7: sobres por recontar
+  Dado un terminal de Falabella Chile con su Z cargada y un sobre de retiro sin recuento de Prosegur
+  Cuando corre el cierre después de la carga de la Z
+  Entonces el terminal deberá seguir Pendiente hasta la carga del recuento
+
+Escenario 8: carga de Prosegur en Falabella Chile
+  Dado un terminal de Falabella Chile que espera el recuento de sus sobres
+  Cuando se carga el recuento de Prosegur en el mantenedor y su Diferencia Real queda en 0
+  Entonces el terminal deberá quedar Cerrado, como ocurre actualmente
+
+Escenario 9: cierres Y en Tottus Chile
+  Dado el terminal 6 de Tottus Chile con el cierre Y1 en Diferencia Real 0 y el cierre Y2 en −1.810
+  Cuando corre el cierre
+  Entonces el cierre Y1 deberá quedar Cerrado y el cierre Y2 y la Z del terminal deberán seguir Pendientes
+
+Escenario 10: Z corregida después del cierre
+  Dado un terminal cerrado por el proceso
+  Cuando una carga posterior trae una Z distinta para ese terminal y fecha de venta
+  Entonces la carga deberá reabrir el terminal y el proceso deberá volver a evaluarlo
+
+Escenario 11: recaudación después del cierre
+  Dado un terminal cerrado por el proceso
+  Cuando una carga posterior trae recaudación para ese terminal y fecha de venta
+  Entonces la carga deberá reabrir el terminal y el proceso deberá volver a evaluarlo
+
+Escenario 12: carga sin cambios para el terminal
+  Dado un terminal cerrado por el proceso
+  Cuando una carga posterior no trae datos de ese terminal
+  Entonces el terminal deberá seguir Cerrado
+
+Escenario 13: consulta del resultado
+  Dado una ejecución terminada
+  Cuando la tesorería consulta Estado General de Terminales
+  Entonces los terminales cerrados deberán aparecer en verde y los Pendientes en rojo
+
+Escenario 14: diferencia con el cierre manual
+  Dado un terminal cerrado por el proceso y otro cerrado por una persona
+  Cuando se revisa quién cerró cada terminal
+  Entonces el usuario de proceso deberá distinguir el cierre automático del manual
+</pre>
+</div></div>
+
+<h2><a name="Consideracionest%C3%A9cnicas"></a>Consideraciones técnicas</h2>
+
+<ul>
+	<li>Invocar el proceso al final de la interfaz de carga de la Z, solo si la carga terminó bien, y ejecutar el cierre después de la generación de las DI.</li>
+	<li>FUN_F8_COMPENSACION_DI_DR devuelve 1 cuando ocurre un error: registrar ese caso como error y no solo como terminal descuadrado.</li>
+	<li>El cálculo de Diferencia Real debe dar el mismo valor que Cuadratura por caja (Form3 / Form3Y).</li>
+	<li>En Falabella Chile, la carga del Mantenedor de Validación ya invoca PKG_F8_COMPENSACION_DI.CIERRE_TERMINAL_DI. Validar con pruebas de regresión que sigue operando igual.</li>
+	<li>En Tottus Chile, el estado se guarda por terminal (VTA_SFCLTERMSTAT) y por cierre Y (VTA_SFCLTERMSTATY).</li>
+	<li>Trabajar una transacción por terminal o cierre Y: un error en uno no debe detener ni revertir los demás, ni la carga de la Z.</li>
+	<li>Activar el proceso con un parámetro por negocio, para habilitar Tottus Chile y Falabella Chile por separado.</li>
+</ul>
+
+
+<h2><a name="Procesoactualenellegado"></a>Proceso actual en el legado</h2>
+
+<p><b>Cuadratura y cierre del terminal.</b> Se inicia cuando hay Z y recaudación para un terminal y día. Es diario por terminal. Participan la tesorería de tienda o central y F8.</p>
+
+<p>Situación actual en el legado (BPMN)</p>
+
+<p><em>FCDVT-49_03_Situacion-actual-cuadratura-y-cierre.png</em></p>
+
+<h2><a name="Evidenciasdelnegocio"></a>Evidencias del negocio</h2>
+
+<p>F8 · Cuadratura por caja, Tottus Chile: terminal con Diferencia Real 0 en estado Pendiente.</p>
+
+<h2><a name="Descripci%C3%B3n"></a>Descripción</h2>
+
+<p><b>Como</b> tesorería de Tottus Chile y Falabella Chile</p>
+
+<p><b>Quiero</b> que, una vez cargada la Z en F8 y generadas las DI (Diferencias No Imputables), los terminales con Diferencia Real 0 se cierren solos</p>
+
+<p><b>Para</b> agilizar el cierre de cajas y dejar de cerrar a mano los terminales que ya están cuadrados</p>
+
+<h2><a name="Contexto%2Fsituaci%C3%B3nactual"></a>Contexto / situación actual</h2>
+
+<p>Hoy un terminal con Diferencia Real 0 sigue Pendiente hasta que alguien presiona «Cerrar Terminal» en Cuadratura por caja o en Consultas de Cuadratura. Mientras no se cierra, el día aparece en rojo en Estado General de Terminales.</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Negocio</th>
+<th class='confluenceTh'>Cuándo se cierran los terminales hoy</th>
+<th class='confluenceTh'>Qué cambia con esta historia</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Tottus Chile</td>
+<td class='confluenceTd'>A mano</td>
+<td class='confluenceTd'>Cierre automático después de la carga de la Z</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Falabella Chile</td>
+<td class='confluenceTd'>Automático al cargar el recuento de Prosegur en el mantenedor; a mano en los demás casos</td>
+<td class='confluenceTd'>Se agrega el cierre automático después de la carga de la Z. El de Prosegur se mantiene como está</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>El orden del proceso es: <b>carga de la Z → generación de las DI → cierre de los terminales con Diferencia Real 0</b>.</p>
+
+<h2><a name="Alcance"></a>Alcance</h2>
+
+<p><b>Incluye:</b></p>
+
+<ol>
+	<li>Ejecutar el cierre automático en Tottus Chile y Falabella Chile cuando termina la carga de la Z y la generación de las DI.</li>
+	<li>Cerrar los terminales con Diferencia Real 0 que pasan las validaciones de «Cerrar Terminal».</li>
+	<li>Dejar Pendientes, con el motivo, los terminales que no se pueden cerrar.</li>
+	<li>Reabrir y volver a evaluar un terminal cerrado cuando una carga posterior cambia su Z o su recaudación.</li>
+	<li>Registrar el resultado de cada ejecución y mostrar los terminales cerrados en Estado General de Terminales.</li>
+</ol>
+
+
+<p><b>No incluye:</b></p>
+
+<ul>
+	<li>Ejecución en un horario fijo: el proceso parte con la carga.</li>
+	<li>Ejecución al ingresar una Z a mano en F8.</li>
+	<li>Cambios al cierre que ya opera con la carga de Prosegur en Falabella Chile.</li>
+	<li>Cambios a las validaciones de «Cerrar Terminal» ni al cierre manual, que sigue disponible.</li>
+</ul>
+
+
+<h2><a name="Historiashijas"></a>Historias hijas</h2>
+
+<p>Cómo se divide la historia padre</p>
+
+<p><em>FCDVT-49_01_Division-en-historias-hijas.png</em></p>
+
+<ul>
+	<li><b>HU-13.1</b> · Ubicar la interfaz de carga nocturna y el punto de invocación (investigación)</li>
+	<li><b>HU-13.2</b> · Cerrar automáticamente los terminales con Diferencia Real 0</li>
+	<li><b>HU-13.3</b> · Reabrir un terminal cerrado cuando llega una carga posterior</li>
+	<li><b>HU-13.4</b> · Ver los terminales cerrados por el proceso</li>
+</ul>
+
+
+<h2><a name="Flujopropuesto"></a>Flujo propuesto</h2>
+
+<p>Flujo propuesto (BPMN)</p>
+
+<p><em>FCDVT-49_02_Flujo-propuesto.png</em></p>
+
+<h2><a name="Origen%2Crelacionesyfiltros"></a>Origen, relaciones y filtros</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Elemento</th>
+<th class='confluenceTh'>Definición</th>
+<th class='confluenceTh'>Estado</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Inicio del proceso</td>
+<td class='confluenceTd'>Fin de la carga de la Z en F8 y de la generación de las DI</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Inicio adicional en Falabella Chile</td>
+<td class='confluenceTd'>Carga del recuento de Prosegur en el Mantenedor de Validación (Form130)</td>
+<td class='confluenceTd'>Confirmado, ya opera</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Terminales a evaluar</td>
+<td class='confluenceTd'>Pendientes cuya Z viene en la carga que se está procesando, cualquiera sea su fecha de venta</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Nivel de evaluación, Falabella Chile</td>
+<td class='confluenceTd'>Local, fecha de venta y terminal</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Nivel de evaluación, Tottus Chile</td>
+<td class='confluenceTd'>Local, fecha de venta, terminal y cierre (Y y Z)</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Diferencia Real</td>
+<td class='confluenceTd'>Diferencia de Caja − Compensación, igual a la que muestra Cuadratura por caja</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Sobres por recontar</td>
+<td class='confluenceTd'>Terminales con sobres de retiro que aún no tienen recuento: no se cierran</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Pantallas</td>
+<td class='confluenceTd'>Cuadratura por caja (Form3 / Form3Y), Consultas de Cuadratura (Form43), Estado General de Terminales (Form2)</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tablas Tottus Chile</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT, VTA_SFCLTERMSTATY, VTA_SFCLESTATUS, VTA_SFCLLIBVTA, VTA_SFCLZZZ, VTA_SFCLPRD, VTA_SFCLMOVDET</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Tablas Falabella Chile</td>
+<td class='confluenceTd'>VTA_TERMSTAT, VTA_ESTATUS, VTA_LIBVTA, VTA_ZZZ, VTA_PRD, VTA_MOVDET</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Querypropuesta%28porvalidar%29"></a>Query propuesta (por validar)</h2>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>-- Falabella Chile: terminales Pendientes con Z cargada y Diferencia Real 0
+SELECT z.vta_local, z.vta_terminal, z.vta_fecha_venta
+  FROM (SELECT DISTINCT l.vta_local, l.vta_terminal, l.vta_fecha_venta
+          FROM vta_libvta l
+          JOIN vta_zzz r ON r.rec_techkey = l.vta_techkey
+         WHERE l.vta_tiporeg = 'F8'
+           AND l.vta_estado  = 'A'
+           AND l.vta_fecha_venta = :fecha_venta_de_la_carga) z
+  LEFT JOIN vta_termstat t
+         ON t.ter_local    = z.vta_local
+        AND t.ter_terminal = z.vta_terminal
+        AND t.ter_fecha    = z.vta_fecha_venta
+ WHERE NVL(t.ter_estado, 0) &lt;&gt; 1                      -- 1 = Cerrado
+   AND FUN_F8_COMPENSACION_DI_DR(z.vta_fecha_venta, z.vta_local,
+                                 z.vta_terminal, NULL, 0, 0) = 0;
+
+-- Tottus Chile: misma lógica sobre VTA_SFCLLIBVTA, VTA_SFCLZZZ,
+-- VTA_SFCLTERMSTAT y VTA_SFCLTERMSTATY, agregando el número de cierre (ter_cierrey).
+-- Requiere su propio cálculo de Diferencia Real: la función existente
+-- lee solo las tablas de Falabella Chile.
+</pre>
+</div></div>
+
+<h2><a name="Reglasdenegocio"></a>Reglas de negocio</h2>
+
+<p><b>RN01. Orden del proceso.</b> Primero termina la carga de la Z, después se generan las DI y al final se cierran los terminales.</p>
+
+<p><b>RN02. Solo terminales con Z.</b> Un terminal cuya Z no se ha cargado no se evalúa y sigue Pendiente.</p>
+
+<p><b>RN03. Diferencia Real 0.</b> Solo se cierran los terminales con Diferencia Real igual a 0.</p>
+
+<p><b>RN04. Mismas validaciones del cierre manual.</b> Se aplican las validaciones de «Cerrar Terminal»: conceptos sin regularizar, tarjetas, monto por compensar, cierres Y, Z cuadrada y dólares.</p>
+
+<p><b>RN05. Sobres por recontar.</b> Un terminal con sobres de retiro sin recuento sigue Pendiente hasta que se carga su recaudación.</p>
+
+<p><b>RN06. Cierres Y de Tottus Chile.</b> Cada cierre Y se evalúa por separado. La Z del terminal se cierra cuando todos sus cierres Y están cerrados y su Diferencia Real es 0.</p>
+
+<p><b>RN07. Identificación.</b> El terminal cerrado por el proceso queda con un usuario de proceso, distinto de los usuarios de las personas.</p>
+
+<p><b>RN08. Motivo.</b> Si el terminal no se puede cerrar, sigue Pendiente y se registra el motivo.</p>
+
+<p><b>RN09. Reapertura.</b> Si una carga posterior cambia la Z o la recaudación de un terminal cerrado, la carga lo reabre y el proceso lo vuelve a evaluar.</p>
+
+<p><b>RN10. Prosegur en Falabella Chile.</b> El cierre que hoy ocurre al cargar el recuento de Prosegur sigue funcionando igual.</p>
+
+<h2><a name="Mapeodecampos"></a>Mapeo de campos</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Dato</th>
+<th class='confluenceTh'>Origen</th>
+<th class='confluenceTh'>Transformación</th>
+<th class='confluenceTh'>Campo destino Falabella Chile</th>
+<th class='confluenceTh'>Campo destino Tottus Chile</th>
+<th class='confluenceTh'>Estado</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Estado</td>
+<td class='confluenceTd'>Resultado del proceso</td>
+<td class='confluenceTd'>1 = Cerrado</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_estado</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT / TERMSTATY.ter_estado</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Cerrado por</td>
+<td class='confluenceTd'>Usuario de proceso</td>
+<td class='confluenceTd'>Valor fijo por negocio</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_cerradopor</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT / TERMSTATY.ter_cerradopor</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Fecha de cierre</td>
+<td class='confluenceTd'>Fecha y hora del servidor</td>
+<td class='confluenceTd'>Sin transformación</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_fechacierre</td>
+<td class='confluenceTd'>Registro de ejecución (las tablas de estado no tienen esta columna)</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Motivo de Pendiente</td>
+<td class='confluenceTd'>Validación que no se cumplió</td>
+<td class='confluenceTd'>Texto del motivo</td>
+<td class='confluenceTd'>VTA_TERMSTAT.ter_notas</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTAT / TERMSTATY.ter_notas</td>
+<td class='confluenceTd'>Propuesto</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Cierre Y</td>
+<td class='confluenceTd'>Número de cierre</td>
+<td class='confluenceTd'>Sin transformación</td>
+<td class='confluenceTd'>No aplica</td>
+<td class='confluenceTd'>VTA_SFCLTERMSTATY.ter_cierrey</td>
+<td class='confluenceTd'>Confirmado</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Estructuraresultante"></a>Estructura resultante</h2>
+
+<p>Ejemplo con el local 504 de Tottus Chile, venta del 26-07-2026, según Consultas de Cuadratura. La columna «Después» supone que las DI ya se generaron con el rango −100 a +20.000.</p>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Terminal</th>
+<th class='confluenceTh'>Cierre</th>
+<th class='confluenceTh'>Diferencia Real antes</th>
+<th class='confluenceTh'>Diferencia Real después de las DI</th>
+<th class='confluenceTh'>Estado final</th>
+</tr>
+<tr>
+<td class='confluenceTd'>4</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>410</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>2</td>
+<td class='confluenceTd'>Y2</td>
+<td class='confluenceTd'>−100</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>6</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>3.540</td>
+<td class='confluenceTd'>0</td>
+<td class='confluenceTd'>Cerrado</td>
+</tr>
+<tr>
+<td class='confluenceTd'>6</td>
+<td class='confluenceTd'>Y2</td>
+<td class='confluenceTd'>−1.810</td>
+<td class='confluenceTd'>−1.810</td>
+<td class='confluenceTd'>Pendiente: Diferencia Real distinta de 0</td>
+</tr>
+<tr>
+<td class='confluenceTd'>8</td>
+<td class='confluenceTd'>Y1</td>
+<td class='confluenceTd'>−3.600</td>
+<td class='confluenceTd'>−3.600</td>
+<td class='confluenceTd'>Pendiente: Diferencia Real distinta de 0</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<p>Registro de cada ejecución: negocio, fecha y hora, carga que la originó, terminales evaluados, terminales cerrados, terminales Pendientes con su motivo y errores.</p>
+
+<h2><a name="Criteriosdeaceptaci%C3%B3n"></a>Criterios de aceptación</h2>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Escenario 1: cierre después de la carga de la Z en Tottus Chile
+  Dado el terminal 4 del local 504 de Tottus Chile con su Z cargada, Diferencia Real 0 y sin conceptos por regularizar
+  Cuando termina la generación de las DI
+  Entonces el terminal deberá quedar Cerrado con usuario de proceso
+
+Escenario 2: cierre después de la carga de la Z en Falabella Chile
+  Dado un terminal de Falabella Chile con su Z cargada, Diferencia Real 0, sin sobres por recontar y sin conceptos por regularizar
+  Cuando termina la generación de las DI
+  Entonces el terminal deberá quedar Cerrado con usuario de proceso y fecha de cierre
+
+Escenario 3: terminal que llega a 0 por la DI
+  Dado un terminal con Diferencia Real −8 antes del proceso
+  Cuando se registra una DI de −8 y corre el cierre
+  Entonces el terminal deberá quedar con Diferencia Real 0 y Cerrado en la misma ejecución
+
+Escenario 4: Diferencia Real distinta de 0
+  Dado un terminal con Diferencia Real −3.600 después de la generación de las DI
+  Cuando corre el cierre
+  Entonces el terminal deberá seguir Pendiente
+
+Escenario 5: concepto por regularizar
+  Dado un terminal con Diferencia Real 0 y un concepto por regularizar
+  Cuando corre el cierre
+  Entonces el terminal deberá seguir Pendiente con el motivo registrado
+
+Escenario 6: terminal sin Z
+  Dado un terminal cuya Z no viene en la carga
+  Cuando corre el cierre
+  Entonces el proceso no deberá evaluarlo y deberá seguir Pendiente
+
+Escenario 7: sobres por recontar
+  Dado un terminal de Falabella Chile con su Z cargada y un sobre de retiro sin recuento de Prosegur
+  Cuando corre el cierre después de la carga de la Z
+  Entonces el terminal deberá seguir Pendiente hasta la carga del recuento
+
+Escenario 8: carga de Prosegur en Falabella Chile
+  Dado un terminal de Falabella Chile que espera el recuento de sus sobres
+  Cuando se carga el recuento de Prosegur en el mantenedor y su Diferencia Real queda en 0
+  Entonces el terminal deberá quedar Cerrado, como ocurre actualmente
+
+Escenario 9: cierres Y en Tottus Chile
+  Dado el terminal 6 de Tottus Chile con el cierre Y1 en Diferencia Real 0 y el cierre Y2 en −1.810
+  Cuando corre el cierre
+  Entonces el cierre Y1 deberá quedar Cerrado y el cierre Y2 y la Z del terminal deberán seguir Pendientes
+
+Escenario 10: Z corregida después del cierre
+  Dado un terminal cerrado por el proceso
+  Cuando una carga posterior trae una Z distinta para ese terminal y fecha de venta
+  Entonces la carga deberá reabrir el terminal y el proceso deberá volver a evaluarlo
+
+Escenario 11: recaudación después del cierre
+  Dado un terminal cerrado por el proceso
+  Cuando una carga posterior trae recaudación para ese terminal y fecha de venta
+  Entonces la carga deberá reabrir el terminal y el proceso deberá volver a evaluarlo
+
+Escenario 12: carga sin cambios para el terminal
+  Dado un terminal cerrado por el proceso
+  Cuando una carga posterior no trae datos de ese terminal
+  Entonces el terminal deberá seguir Cerrado
+
+Escenario 13: consulta del resultado
+  Dado una ejecución terminada
+  Cuando la tesorería consulta Estado General de Terminales
+  Entonces los terminales cerrados deberán aparecer en verde y los Pendientes en rojo
+
+Escenario 14: diferencia con el cierre manual
+  Dado un terminal cerrado por el proceso y otro cerrado por una persona
+  Cuando se revisa quién cerró cada terminal
+  Entonces el usuario de proceso deberá distinguir el cierre automático del manual
+</pre>
+</div></div>
+
+<h2><a name="Consideracionest%C3%A9cnicas"></a>Consideraciones técnicas</h2>
+
+<ul>
+	<li>Invocar el proceso al final de la interfaz de carga de la Z, solo si la carga terminó bien, y ejecutar el cierre después de la generación de las DI.</li>
+	<li>FUN_F8_COMPENSACION_DI_DR devuelve 1 cuando ocurre un error: registrar ese caso como error y no solo como terminal descuadrado.</li>
+	<li>El cálculo de Diferencia Real debe dar el mismo valor que Cuadratura por caja (Form3 / Form3Y).</li>
+	<li>En Falabella Chile, la carga del Mantenedor de Validación ya invoca PKG_F8_COMPENSACION_DI.CIERRE_TERMINAL_DI. Validar con pruebas de regresión que sigue operando igual.</li>
+	<li>En Tottus Chile, el estado se guarda por terminal (VTA_SFCLTERMSTAT) y por cierre Y (VTA_SFCLTERMSTATY).</li>
+	<li>Trabajar una transacción por terminal o cierre Y: un error en uno no debe detener ni revertir los demás, ni la carga de la Z.</li>
+	<li>Activar el proceso con un parámetro por negocio, para habilitar Tottus Chile y Falabella Chile por separado.</li>
+</ul>
+
+
+<h2><a name="Procesoactualenellegado"></a>Proceso actual en el legado</h2>
+
+<p><b>Cuadratura y cierre del terminal.</b> Se inicia cuando hay Z y recaudación para un terminal y día. Es diario por terminal. Participan la tesorería de tienda o central y F8.</p>
+
+<p>Situación actual en el legado (BPMN)</p>
+
+<p><em>FCDVT-49_03_Situacion-actual-cuadratura-y-cierre.png</em></p>
+
+<h2><a name="Evidenciasdelnegocio"></a>Evidencias del negocio</h2>
+
+<p>F8 · Cuadratura por caja, Tottus Chile: terminal con Diferencia Real 0 en estado Pendiente.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758216" alt="image-20261219-142536.png" width="563" style="border: 0px solid black" /></span></p>
+
+<p><em>FCDVT-49_04_F8-Cuadratura-por-caja_Tottus-DR-0-Pendiente.png</em></p>
+
+<p>F8 · Consultas de Cuadratura, Tottus Chile: terminales y cierres Y con Diferencia Real 0 en estado Pendiente.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758217" alt="image-20261219-142600.png" width="536" style="border: 0px solid black" /></span></p>
+
+<p><em>FCDVT-49_05_F8-Consultas-de-Cuadratura_Tottus-terminales-Pendientes.png</em></p>
+
+<p>F8 · Estado General de Terminales, Tottus Chile: días en rojo por terminales Pendientes.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758219" alt="image-20261219-142656.png" width="445" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-49_06_F8-Estado-General-de-Terminales_Tottus.png</em></p>
+
+<p>F8 · Consultas de Cuadratura, Falabella Chile: terminales en estado Cerrado con fecha de cierre.</p>
+
+<p><span class="image-wrap" style=""><img src="https://falabella.atlassian.net/rest/api/3/attachment/content/2758218" alt="image-20261219-142716.png" width="513" style="border: 0px solid black" /></span></p>
+
+
+
+<p><em>FCDVT-49_07_F8-Consultas-de-Cuadratura_Falabella-Cerrado-con-fecha.png</em></p>
+
+<p><em>FCDVT-49_04_F8-Cuadratura-por-caja_Tottus-DR-0-Pendiente.png</em></p>
+
+<p>F8 · Consultas de Cuadratura, Tottus Chile: terminales y cierres Y con Diferencia Real 0 en estado Pendiente.</p>
+
+<p><em>FCDVT-49_05_F8-Consultas-de-Cuadratura_Tottus-terminales-Pendientes.png</em></p>
+
+<p>F8 · Estado General de Terminales, Tottus Chile: días en rojo por terminales Pendientes.</p>
+
+<p><em>FCDVT-49_06_F8-Estado-General-de-Terminales_Tottus.png</em></p>
+
+<p>F8 · Consultas de Cuadratura, Falabella Chile: terminales en estado Cerrado con fecha de cierre.</p>
+
+<p><em>FCDVT-49_07_F8-Consultas-de-Cuadratura_Falabella-Cerrado-con-fecha.png</em></p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generado a las Tue Dec 29 12:24:41 UTC 2026 por Nicolas Ruz usando JIRA 1001.0.0-SNAPSHOT#100300-rev:e44322fa1a6ab6b451efafd75c8c47a99396b723.
+
+</body>
+</html>
