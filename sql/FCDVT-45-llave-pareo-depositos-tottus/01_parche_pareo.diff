@@ -1,0 +1,495 @@
+FCDVT-45 - parche de PKG_VTA_F8LV.proc_pareobancorecauda.
+Numeros de linea = los de user_source (linea 1 = 'package body PKG_VTA_F8LV is').
+Usarlo cuando 00_prechecks Q1 de DISTINTO: reemplazar a mano el procedimiento
+completo en el body del ambiente, respaldado antes con 00b_respaldo_body.sql.
+Comparar primero el procedimiento del ambiente con las lineas '-- antes:'.
+
+--- anterior/PKG_VTA_F8LV_body (clon desa)
++++ 01_pkg_vta_f8lv_body (FCDVT-45)
+@@ -641,179 +641,329 @@
+     
+   end;
+ 
++-- INI xintec-nruz 29-12-2026 FCDVT-45: pareo automatico de Tottus Chile por llave 1 (exacta) y llave 2 (+/- 2 dias).
++-- Reemplaza las 4 busquedas anteriores (3 o 2 digitos, sin fecha, sin numero, sin comparar el tipo, rownum = 1).
+ procedure proc_pareobancorecauda(prt_fecha   in varchar,  prt_usuario in varchar2, temp_cursorsal out types.ref_cursor) is
+-    
+-    temp_cursor   Types.ref_cursor;
+-    xdfechapago   date;
+-    xlocal        number;
+-    xmmontorecaud number;
+-    xidrecuento   number;
+-    xidbanco      number;
+-    respuesta     varchar2(100);
++
++    type t_numeros is table of number index by binary_integer;
++    v_banco       t_numeros;
++    v_recuento    t_numeros;
++    v_fecha       date;
++    v_dias        number;
++    v_llave1      number := 0;
++    v_llave2      number := 0;
++    v_duplicados  number := 0;
+     xidpareo      number;
+-    xcontador       number;
+-    mmontorecargos number;
++    respuesta     varchar2(1000);
++
++    -- Pares deposito - recuento que cumplen la llave y son unicos en los dos
++    -- sentidos (n_rec = recuentos del deposito, n_dep = depositos del recuento).
++    -- p_dias: 0 = llave 1 (misma fecha), 2 = llave 2 (+/- 2 dias corridos).
++    -- El numero de deposito del banco esta en dep_mmontorecargos (numerico, sin
++    -- ceros a la izquierda): por eso se rellena antes de tomar los 4 digitos.
++    cursor c_pares(p_fecha date, p_dias number) is
++      select q.dep_techkey, q.vta_idregistro
++        from (select b.dep_techkey,
++                     r.vta_idregistro,
++                     count(*) over (partition by b.dep_techkey) as n_rec,
++                     count(*) over (partition by r.vta_idregistro) as n_dep
++                from vta_sfcldepbanco b, vta_sfclrecuentotesor r
++               where b.dep_dfechapago <= p_fecha
++                 and b.vta_estadopareo = 0
++                 and b.dep_mmontorecaud > 0
++                 and b.dep_mmontorecargos <> 0
++                 and r.vta_estadopareo = 0
++                 and r.vta_cestado <= 2
++                 and r.vta_idregistro is not null
++                 and ltrim(trim(r.vta_cnumdeposito), '0') is not null
++                 and r.vta_dfechadeposito >= trunc(b.dep_dfechapago) - p_dias
++                 and r.vta_dfechadeposito < trunc(b.dep_dfechapago) + p_dias + 1
++                 and r.vta_monto = b.dep_mmontorecaud
++                 and ((b.dep_formapago = 'E' and r.vta_ctipopago = 1) or
++                      (b.dep_formapago = 'D' and r.vta_ctipopago = 2))
++                 and substr('0000' || trim(r.vta_cnumdeposito), -4) =
++                     substr('0000' || to_char(abs(b.dep_mmontorecargos)), -4)
++                 and exists (select 1
++                        from vta_sfclcodprosegur c
++                       where c.vta_localsrx = r.vta_clocal
++                         and ltrim(trim(c.vta_clientesif), '0') = to_char(b.vta_local))) q
++       where q.n_rec = 1
++         and q.n_dep = 1
++       order by q.dep_techkey;
+   begin
+-  xcontador  :=  0 ;
+-    OPEN temp_cursor FOR
+-      select p.dep_dfechapago,
+-             p.vta_local,
+-             p.dep_mmontorecaud,
+-             CASE WHEN (length( p.dep_mmontorecargos) <  4  )
+-             THEN abs( nvl(p.dep_mmontorecargos,0))
+-                ELSE
+-              abs(   to_number( substr(p.dep_mmontorecargos,(length( p.dep_mmontorecargos)-3),4)) ) 
+-             END   ,             
+-             p.dep_techkey
+-        from vta_sfcldepbanco p
+-       where p.dep_dfechapago <= to_date(prt_fecha, 'yyyymmdd')
+-         and p.dep_formapago in ('D', 'E')
+-         and p.vta_estadopareo = 0;
+-  
+-    LOOP
+-      FETCH temp_cursor
+-        INTO xdfechapago, xlocal, xmmontorecaud,mmontorecargos, xidbanco;
+-      EXIT WHEN(temp_cursor%NOTFOUND) or(temp_cursor%NOTFOUND is NULL);
+-      xidrecuento := -1;
+-    
+-      begin
+-        select r.vta_idregistro
+-          into xidrecuento
+-          from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
+-         where r.vta_dfechadeposito = xdfechapago
+-           and ( to_number( nvl( substr( lpad(r.vta_cnumdeposito,10,0),(length(lpad(r.vta_cnumdeposito,10,0) )-3),4),'0') )  = mmontorecargos  or
+-                 to_number( substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-2),3) ) = mmontorecargos or
+-                 to_number( substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-1),2) ) = mmontorecargos )
+-           and r.vta_clocal =  p.vta_localsrx    
+-           and p.vta_clientesif  = xlocal
+-           and r.vta_monto = xmmontorecaud
+-           and r.vta_ctipopago in (1, 2   )
+-           and r.vta_cestado <= 2
+-           and r.vta_estadopareo = 0
+-           and rownum = 1;
+-      EXCEPTION
+-        When NO_DATA_FOUND Then
+-          xidrecuento := -1;
+-        WHEN OTHERS THEN
+-          xidrecuento := -1;
+-        
+-      end;
+-
+-       if xidrecuento = -1 then
+-             
+-            begin
+-              select r.vta_idregistro
+-                into xidrecuento
+-                from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
+-               where   r.vta_clocal =  p.vta_localsrx    and 
+-                 ((r.vta_dfechadeposito - xdfechapago ) ) between -2 and 2
+-                 and (   to_number(substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-3),4) ) = mmontorecargos                  
+-                      or  to_number(substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-2),3) ) = mmontorecargos        )
+-                 and p.vta_clientesif  = xlocal
+-                 and r.vta_monto = xmmontorecaud
+-                 and r.vta_ctipopago in (1, 2)
+-                 and r.vta_cestado <= 2
+-                 and r.vta_estadopareo = 0
+-                 and rownum = 1;
+-            EXCEPTION
+-              When NO_DATA_FOUND Then
+-                xidrecuento := -1;
+-              WHEN OTHERS THEN
+-                xidrecuento := -1;
+-              
+-            end;
+-       end if;
+-       if xidrecuento = -1 then
+-             
+-            begin
+-              select r.vta_idregistro
+-                into xidrecuento
+-                from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
+-               where r.vta_clocal =  p.vta_localsrx and 
+-                 (  to_number( substr( lpad(r.vta_cnumdeposito,10,0),(length(lpad(r.vta_cnumdeposito,10,0))-3),4)) = mmontorecargos                       or  to_number( substr( r.vta_cnumdeposito,(length( r.vta_cnumdeposito)-2),3))  =  mmontorecargos                       )
+-                  and p.vta_clientesif  = xlocal
+-                 and r.vta_monto = xmmontorecaud
+-                 and r.vta_ctipopago in (1, 2)
+-                 and r.vta_cestado <= 2
+-                 and r.vta_estadopareo = 0
+-                 and rownum = 1;
+-            EXCEPTION
+-              When NO_DATA_FOUND Then
+-                xidrecuento := -1;
+-              WHEN OTHERS THEN
+-                xidrecuento := -1;
+-              
+-            end;
+-       end if;
+-       
+-    if xidrecuento = -1 then
+-       begin
+-        select r.vta_idregistro
+-          into xidrecuento
+-          from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
+-         where r.vta_dfechadeposito = xdfechapago
+-           and r.vta_clocal =  p.vta_localsrx    
+-           and p.vta_clientesif  = xlocal
+-           and r.vta_monto = xmmontorecaud
+-           and r.vta_ctipopago in (1, 2  ,5 )
+-           and r.vta_cestado <= 2
+-           and r.vta_estadopareo = 0
+-           and rownum = 1;
+-      EXCEPTION
+-        When NO_DATA_FOUND Then
+-          xidrecuento := -1;
+-        WHEN OTHERS THEN
+-          xidrecuento := -1;
+-        
+-      end;
+-      end if; 
+- 
+-      
+-      if xidrecuento <> -1 then
+-        begin
+-          select SEQ_VTA_SFCLPAREO.NEXTVAL into xidpareo from dual;
+-        
+-          update vta_sfcldepbanco p
+-             set p.VTA_ESTADOPAREO      = 2,
+-                 p.VTA_FECHAPAREO       = sysdate,
+-                 p.VTA_IDPAREO          = xidpareo,
+-                 p.vta_idregistro       = xidrecuento,
+-                 p.VTA_USUARIOPAREO     = prt_usuario,
+-                 p.VTA_DESCRIPCIONPAREO = prt_fecha
+-                
+-           where p.dep_techkey = xidbanco;
+-        
++    v_fecha := to_date(prt_fecha, 'yyyymmdd');
++
++    -- La llave 1 se resuelve para TODOS los depositos antes de empezar la 2.
++    for v_llave in 1 .. 2 loop
++      if v_llave = 1 then
++        v_dias := 0;
++      else
++        v_dias := 2;
++      end if;
++
++      open c_pares(v_fecha, v_dias);
++      fetch c_pares bulk collect into v_banco, v_recuento;
++      close c_pares;
++
++      for i in 1 .. v_banco.count loop
++        select SEQ_VTA_SFCLPAREO.NEXTVAL into xidpareo from dual;
++        savepoint sp_par;
++
++        update vta_sfcldepbanco p
++           set p.VTA_ESTADOPAREO      = 2,
++               p.VTA_FECHAPAREO       = sysdate,
++               p.VTA_IDPAREO          = xidpareo,
++               p.vta_idregistro       = v_recuento(i),
++               p.VTA_USUARIOPAREO     = prt_usuario,
++               p.VTA_DESCRIPCIONPAREO = prt_fecha || '-L' || to_char(v_llave)
++         where p.dep_techkey = v_banco(i)
++           and p.vta_estadopareo = 0;
++
++        if sql%rowcount = 1 then
+           update vta_sfclrecuentotesor r
+              set r.VTA_ESTADOPAREO      = 2,
+                  r.VTA_FECHAPAREO       = sysdate,
+-                 r.DEP_TECHKEY          = xidbanco,
++                 r.DEP_TECHKEY          = v_banco(i),
+                  r.VTA_IDPAREO          = xidpareo,
+                  r.VTA_USUARIOPAREO     = prt_usuario,
+-                 r.VTA_DESCRIPCIONPAREO = prt_fecha,
++                 r.VTA_DESCRIPCIONPAREO = prt_fecha || '-L' || to_char(v_llave),
+                  r.vta_cestado          = 3
+-           where r.vta_idregistro = xidrecuento;
+-           xcontador:= xcontador+1;
+-        end;
+-      end if;
+-    END LOOP;
+-  
+-    CLOSE temp_cursor;
+-  
+-  
+-  
++           where r.vta_idregistro = v_recuento(i)
++             and r.vta_estadopareo = 0;
++        end if;
++
++        -- Si otro usuario tomo el deposito o el recuento entre medio, no se parea.
++        if sql%rowcount = 1 then
++          if v_llave = 1 then
++            v_llave1 := v_llave1 + 1;
++          else
++            v_llave2 := v_llave2 + 1;
++          end if;
++        else
++          rollback to sp_par;
++        end if;
++      end loop;
++    end loop;
++
++    -- Depositos que siguen pendientes y si tienen recuento para la llave 2: su
++    -- coincidencia esta duplicada (del lado del banco o del recuento).
++    select count(*)
++      into v_duplicados
++      from vta_sfcldepbanco b
++     where b.dep_dfechapago <= v_fecha
++       and b.vta_estadopareo = 0
++       and b.dep_mmontorecaud > 0
++       and b.dep_mmontorecargos <> 0
++       and exists (select 1
++              from vta_sfclrecuentotesor r, vta_sfclcodprosegur c
++             where r.vta_estadopareo = 0
++               and r.vta_cestado <= 2
++               and r.vta_idregistro is not null
++               and ltrim(trim(r.vta_cnumdeposito), '0') is not null
++               and r.vta_dfechadeposito >= trunc(b.dep_dfechapago) - 2
++               and r.vta_dfechadeposito < trunc(b.dep_dfechapago) + 3
++               and r.vta_monto = b.dep_mmontorecaud
++               and ((b.dep_formapago = 'E' and r.vta_ctipopago = 1) or
++                    (b.dep_formapago = 'D' and r.vta_ctipopago = 2))
++               and substr('0000' || trim(r.vta_cnumdeposito), -4) =
++                   substr('0000' || to_char(abs(b.dep_mmontorecargos)), -4)
++               and c.vta_localsrx = r.vta_clocal
++               and ltrim(trim(c.vta_clientesif), '0') = to_char(b.vta_local));
++
+     commit;
+-    respuesta := 'OK proceso terminado, N° pareado : ' || to_char(xcontador) ;
++
++    -- 3 lineas: es lo que cabe en Form85.Labelresultado.
++    respuesta := 'OK proceso terminado, total pareado : ' || to_char(v_llave1 + v_llave2)
++              || chr(13) || chr(10)
++              || 'Llave 1 (misma fecha) : ' || to_char(v_llave1)
++              || '  -  Llave 2 (+/- 2 dias) : ' || to_char(v_llave2)
++              || chr(13) || chr(10)
++              || 'Pendientes por coincidencia duplicada : ' || to_char(v_duplicados);
+     OPEN temp_cursorsal FOR
+-      select respuesta , xcontador  from dual;
+-    
++      select respuesta, v_llave1 + v_llave2 from dual;
++
+   EXCEPTION
+     WHEN OTHERS THEN
++      respuesta := 'ERROR ' || sqlerrm;
+       rollback;
+-      respuesta := 'ERROR ' || sqlerrm;
+       OPEN temp_cursorsal FOR
+-      select respuesta,-1 from dual;
+-      
++        select respuesta, -1 from dual;
+   end;
++-- antes:
++-- procedure proc_pareobancorecauda(prt_fecha   in varchar,  prt_usuario in varchar2, temp_cursorsal out types.ref_cursor) is
++--
++--     temp_cursor   Types.ref_cursor;
++--     xdfechapago   date;
++--     xlocal        number;
++--     xmmontorecaud number;
++--     xidrecuento   number;
++--     xidbanco      number;
++--     respuesta     varchar2(100);
++--     xidpareo      number;
++--     xcontador       number;
++--     mmontorecargos number;
++--   begin
++--   xcontador  :=  0 ;
++--     OPEN temp_cursor FOR
++--       select p.dep_dfechapago,
++--              p.vta_local,
++--              p.dep_mmontorecaud,
++--              CASE WHEN (length( p.dep_mmontorecargos) <  4  )
++--              THEN abs( nvl(p.dep_mmontorecargos,0))
++--                 ELSE
++--               abs(   to_number( substr(p.dep_mmontorecargos,(length( p.dep_mmontorecargos)-3),4)) ) 
++--              END   ,             
++--              p.dep_techkey
++--         from vta_sfcldepbanco p
++--        where p.dep_dfechapago <= to_date(prt_fecha, 'yyyymmdd')
++--          and p.dep_formapago in ('D', 'E')
++--          and p.vta_estadopareo = 0;
++--
++--     LOOP
++--       FETCH temp_cursor
++--         INTO xdfechapago, xlocal, xmmontorecaud,mmontorecargos, xidbanco;
++--       EXIT WHEN(temp_cursor%NOTFOUND) or(temp_cursor%NOTFOUND is NULL);
++--       xidrecuento := -1;
++--
++--       begin
++--         select r.vta_idregistro
++--           into xidrecuento
++--           from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
++--          where r.vta_dfechadeposito = xdfechapago
++--            and ( to_number( nvl( substr( lpad(r.vta_cnumdeposito,10,0),(length(lpad(r.vta_cnumdeposito,10,0) )-3),4),'0') )  = mmontorecargos  or
++--                  to_number( substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-2),3) ) = mmontorecargos or
++--                  to_number( substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-1),2) ) = mmontorecargos )
++--            and r.vta_clocal =  p.vta_localsrx    
++--            and p.vta_clientesif  = xlocal
++--            and r.vta_monto = xmmontorecaud
++--            and r.vta_ctipopago in (1, 2   )
++--            and r.vta_cestado <= 2
++--            and r.vta_estadopareo = 0
++--            and rownum = 1;
++--       EXCEPTION
++--         When NO_DATA_FOUND Then
++--           xidrecuento := -1;
++--         WHEN OTHERS THEN
++--           xidrecuento := -1;
++--
++--       end;
++--
++--        if xidrecuento = -1 then
++--
++--             begin
++--               select r.vta_idregistro
++--                 into xidrecuento
++--                 from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
++--                where   r.vta_clocal =  p.vta_localsrx    and 
++--                  ((r.vta_dfechadeposito - xdfechapago ) ) between -2 and 2
++--                  and (   to_number(substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-3),4) ) = mmontorecargos                  
++--                       or  to_number(substr( lpad(r.vta_cnumdeposito,10,0),(length( lpad(r.vta_cnumdeposito,10,0) )-2),3) ) = mmontorecargos        )
++--                  and p.vta_clientesif  = xlocal
++--                  and r.vta_monto = xmmontorecaud
++--                  and r.vta_ctipopago in (1, 2)
++--                  and r.vta_cestado <= 2
++--                  and r.vta_estadopareo = 0
++--                  and rownum = 1;
++--             EXCEPTION
++--               When NO_DATA_FOUND Then
++--                 xidrecuento := -1;
++--               WHEN OTHERS THEN
++--                 xidrecuento := -1;
++--
++--             end;
++--        end if;
++--        if xidrecuento = -1 then
++--
++--             begin
++--               select r.vta_idregistro
++--                 into xidrecuento
++--                 from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
++--                where r.vta_clocal =  p.vta_localsrx and 
++--                  (  to_number( substr( lpad(r.vta_cnumdeposito,10,0),(length(lpad(r.vta_cnumdeposito,10,0))-3),4)) = mmontorecargos                       or  to_number( substr( r.vta_cnumdeposito,(length( r.vta_cnumdeposito)-2),3))  =  mmontorecargos                       )
++--                   and p.vta_clientesif  = xlocal
++--                  and r.vta_monto = xmmontorecaud
++--                  and r.vta_ctipopago in (1, 2)
++--                  and r.vta_cestado <= 2
++--                  and r.vta_estadopareo = 0
++--                  and rownum = 1;
++--             EXCEPTION
++--               When NO_DATA_FOUND Then
++--                 xidrecuento := -1;
++--               WHEN OTHERS THEN
++--                 xidrecuento := -1;
++--
++--             end;
++--        end if;
++--
++--     if xidrecuento = -1 then
++--        begin
++--         select r.vta_idregistro
++--           into xidrecuento
++--           from vta_sfclrecuentotesor r , vta_sfclcodprosegur p
++--          where r.vta_dfechadeposito = xdfechapago
++--            and r.vta_clocal =  p.vta_localsrx    
++--            and p.vta_clientesif  = xlocal
++--            and r.vta_monto = xmmontorecaud
++--            and r.vta_ctipopago in (1, 2  ,5 )
++--            and r.vta_cestado <= 2
++--            and r.vta_estadopareo = 0
++--            and rownum = 1;
++--       EXCEPTION
++--         When NO_DATA_FOUND Then
++--           xidrecuento := -1;
++--         WHEN OTHERS THEN
++--           xidrecuento := -1;
++--
++--       end;
++--       end if; 
++--
++--
++--       if xidrecuento <> -1 then
++--         begin
++--           select SEQ_VTA_SFCLPAREO.NEXTVAL into xidpareo from dual;
++--
++--           update vta_sfcldepbanco p
++--              set p.VTA_ESTADOPAREO      = 2,
++--                  p.VTA_FECHAPAREO       = sysdate,
++--                  p.VTA_IDPAREO          = xidpareo,
++--                  p.vta_idregistro       = xidrecuento,
++--                  p.VTA_USUARIOPAREO     = prt_usuario,
++--                  p.VTA_DESCRIPCIONPAREO = prt_fecha
++--
++--            where p.dep_techkey = xidbanco;
++--
++--           update vta_sfclrecuentotesor r
++--              set r.VTA_ESTADOPAREO      = 2,
++--                  r.VTA_FECHAPAREO       = sysdate,
++--                  r.DEP_TECHKEY          = xidbanco,
++--                  r.VTA_IDPAREO          = xidpareo,
++--                  r.VTA_USUARIOPAREO     = prt_usuario,
++--                  r.VTA_DESCRIPCIONPAREO = prt_fecha,
++--                  r.vta_cestado          = 3
++--            where r.vta_idregistro = xidrecuento;
++--            xcontador:= xcontador+1;
++--         end;
++--       end if;
++--     END LOOP;
++--
++--     CLOSE temp_cursor;
++--
++--
++--
++--     commit;
++--     respuesta := 'OK proceso terminado, N° pareado : ' || to_char(xcontador) ;
++--     OPEN temp_cursorsal FOR
++--       select respuesta , xcontador  from dual;
++--
++--   EXCEPTION
++--     WHEN OTHERS THEN
++--       rollback;
++--       respuesta := 'ERROR ' || sqlerrm;
++--       OPEN temp_cursorsal FOR
++--       select respuesta,-1 from dual;
++--
++--   end;
++-- FIN xintec-nruz 29-12-2026 FCDVT-45
+   
+ procedure proc_cmp_acceso(p_rut varchar2,  p_clave varchar2 , temp_cursor out types.ref_cursor) is
+  
